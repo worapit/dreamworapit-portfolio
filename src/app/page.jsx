@@ -6,7 +6,7 @@ import ProjectProgress from '../components/showcase/ProjectProgress';
 import AllProjectsButton from '../components/showcase/AllProjectsButton';
 import ContactSection from '../components/narrative/ContactSection';
 import StackedReveal from '../components/layout/StackedReveal';
-import HomeAtmosphere from '../components/layout/HomeAtmosphere';
+import WaterBackground from '../components/identity/WaterBackground';
 
 export const metadata = generateMeta({
   title: 'w0rapit | design',
@@ -18,7 +18,12 @@ const HOME_PROJECTS = PROJECTS.filter((p) => p.showOnHome);
 export default function HomePage() {
   return (
     <>
-      <HomeAtmosphere />
+      {/* ONE shared water canvas, fixed behind the whole page (Hero,
+          Projects, Contact, Footer) — replaces the old per-section
+          HomeAtmosphere/WaterBackground instances. Mounted once here so
+          it never unmounts/remounts while scrolling: no restarts, no
+          seams, no per-section opacity. */}
+      <WaterBackground fixed />
 
       {/* ── HERO ── */}
       <Hero />

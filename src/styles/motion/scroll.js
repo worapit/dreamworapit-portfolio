@@ -73,9 +73,13 @@ export async function fadeUp(targets, {
  *
  * scrub is a number (lag in seconds), not `true` — GSAP smooths the
  * tween's catch-up to the scroll position instead of snapping 1:1 to
- * it, which is what gives the motion its soft, inertial feel. This is
- * still 100% scroll-driven (no wheel/touch listeners, no
- * preventDefault) — native scroll stays the source of truth.
+ * it, which is what gives the motion its soft, inertial feel. This
+ * function itself is purely scroll-position-driven — no wheel/touch
+ * listeners, no preventDefault — so it keeps working unmodified whether
+ * the scroll position is moving via plain native scroll or an explicit
+ * scrollIntoView/scrollTo call (e.g. ProjectProgress's dot nav): both
+ * just move scrollY, and this only ever reacts to where scrollY
+ * currently is.
  *
  * @param {Element}      target — .proj-card
  * @param {Element|null} artEl  — .proj-card__art (image parallax), or null

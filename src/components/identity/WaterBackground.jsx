@@ -3,8 +3,75 @@
 import { useRef, useEffect } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-// ─── Config ───────────────────────────────────────────────────────────────────
-const N = 12; // max simultaneous ripples in the shader uniform array
+// ─── Quality tiers ──────────────────────────────────────────────────────────
+// One shader source is compiled per mount, tuned to the detected tier —
+// not a runtime branch inside a single "do everything" shader. WebGL1
+// GLSL loop bounds must be compile-time constants anyway (see CAUSTIC_
+// ITERS/RIPPLE_COUNT templating below), so a fixed-per-tier shader is
+// both the correct approach and the fastest one: a Low-tier device
+// genuinely never executes the Ultra-tier instruction count, instead of
+// executing it and discarding the result behind a branch.
+//
+//   causticIters — loop count in the ray-convergence caustic() function
+//                  (fine woven-net detail vs. GPU cost per pixel)
+//   rippleCount  — max simultaneous ripples (uniform array size + the
+//                  per-ripple loop in rippleH())
+//   dprCap       — backing-store resolution ceiling
+//   frameSkip    — 0 = draw every rAF tick; 1 = draw every other tick
+//                  (~half the display refresh rate, still time-correct
+//                  motion since elapsed uses real clock time, not frame
+//                  count — see loop() below)
+const TIERS = {
+  ultra:  { causticIters: 5, rippleCount: 12, dprCap: 2.5,  frameSkip: 0 },
+  high:   { causticIters: 5, rippleCount: 10, dprCap: 2,    frameSkip: 0 },
+  medium: { causticIters: 4, rippleCount: 8,  dprCap: 1.75, frameSkip: 0 },
+  low:    { causticIters: 3, rippleCount: 5,  dprCap: 1,    frameSkip: 1 },
+};
+
+/**
+ * Desktop → 'ultra'. iPhone/iPad → 'high' ("nearly identical to
+ * desktop" per spec — iOS Safari's WebGL driver is consistently solid
+ * across the whole device range, so it doesn't need the Android-style
+ * flagship/low-end split). Android has no official "is this a
+ * flagship" API, so hardwareConcurrency/deviceMemory (Chrome-only —
+ * undefined elsewhere, treated as capable rather than penalized) is a
+ * heuristic, not a lookup table.
+ */
+function detectQualityTier() {
+  if (typeof navigator === 'undefined') return 'high';
+
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua)
+    || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1); // iPadOS reports as Mac
+  const isAndroid = /Android/i.test(ua);
+  const isMobile  = isAndroid || isIOS || /Mobi/i.test(ua);
+
+  if (!isMobile) return 'ultra';
+  if (isIOS) return 'high';
+
+  const cores = navigator.hardwareConcurrency || 8;
+  const mem   = navigator.deviceMemory; // undefined on non-Chrome
+  const isLowEnd = cores <= 4 || (mem !== undefined && mem <= 3);
+  return isLowEnd ? 'low' : 'medium';
+}
+
+// Known low-end mobile GPU families, matched against
+// WEBGL_debug_renderer_info when available (many browsers now mask or
+// omit this for privacy — a miss just means we keep the navigator-based
+// tier, so this only ever downgrades, never upgrades, and is purely a
+// bonus signal, not a requirement). Checked once, before shader
+// compilation, so there's never a need to recompile mid-session.
+const WEAK_GPU_RE = /(mali-4|mali-t6|mali-t7|adreno\s*(2|3)\d\d|powervr\s*sgx|videocore\s*iv)/i;
+function isKnownWeakGPU(gl) {
+  try {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (!ext) return false;
+    const renderer = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '';
+    return WEAK_GPU_RE.test(renderer);
+  } catch {
+    return false;
+  }
+}
 
 // ─── Vertex shader ────────────────────────────────────────────────────────────
 const VERT = `
@@ -17,12 +84,20 @@ void main() {
 `;
 
 // ─── Fragment shader ──────────────────────────────────────────────────────────
-// #ifdef GL_FRAGMENT_PRECISION_HIGH — defined as 1 on hardware that supports
-// 32-bit highp floats in the fragment stage. Android mediump is genuinely
-// 16-bit on Mali/Adreno: at |x| > ~100 the sin/cos arguments used in the
-// caustic loop lose 0.2–0.4 rad of precision, turning the fine caustic net
-// into visible banding. highp fixes this with no extra shader cost.
-const FRAG = `
+// causticIters/rippleCount are templated in as GLSL literals (not
+// uniforms) — WebGL1 GLSL ES requires `for` loop bounds to be
+// compile-time constant expressions, so this is the only way to
+// actually shrink the instruction count per tier rather than just
+// branching around unused work.
+//
+// #ifdef GL_FRAGMENT_PRECISION_HIGH — defined as 1 on hardware that
+// supports 32-bit highp floats in the fragment stage. Android mediump
+// is genuinely 16-bit on Mali/Adreno: at |x| > ~100 the sin/cos
+// arguments used in the caustic loop lose 0.2–0.4 rad of precision,
+// turning the fine caustic net into visible banding. highp fixes this
+// with no extra shader cost.
+function buildFragmentShader({ causticIters, rippleCount }) {
+  return `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
   precision highp float;
 #else
@@ -33,7 +108,7 @@ varying vec2 v_uv;
 uniform float u_time;
 uniform vec2  u_res;
 uniform float u_dark;
-uniform vec4  u_rip[${N}];
+uniform vec4  u_rip[${rippleCount}];
 
 vec2 h2(vec2 p) {
   p = vec2(dot(p, vec2(127.1,311.7)), dot(p, vec2(269.5,183.3)));
@@ -64,12 +139,12 @@ float caustic(vec2 uv, float t) {
   vec2  i   = p;
   float c   = 1.0;
   float inten = 0.005;
-  for (int n = 0; n < 5; n++) {
+  for (int n = 0; n < ${causticIters}; n++) {
     float tn = t * (1.0 - (3.5 / float(n + 1)));
     i = p + vec2(cos(tn - i.x) + sin(tn + i.y), sin(tn - i.y) + cos(tn + i.x));
     c += 1.0 / length(vec2(p.x / (sin(i.x + tn) / inten), p.y / (cos(i.y + tn) / inten)));
   }
-  c /= 5.0;
+  c /= ${causticIters}.0;
   c = 1.17 - pow(c, 1.4);
   return clamp(pow(abs(c), 8.0), 0.0, 1.0);
 }
@@ -90,7 +165,7 @@ float rippleH(vec2 uv, float t) {
   float ar = u_res.x / u_res.y;
   vec2 sc  = vec2(ar, 1.0);
   float h  = 0.0;
-  for (int i = 0; i < ${N}; i++) {
+  for (int i = 0; i < ${rippleCount}; i++) {
     vec4  r   = u_rip[i];
     float age = t - r.z;
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
@@ -138,6 +213,7 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }
 `;
+}
 
 // ─── WebGL helpers ─────────────────────────────────────────────────────────────
 function makeShader(gl, type, src) {
@@ -170,7 +246,16 @@ function makeProgram(gl, vert, frag) {
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
-export default function WaterBackground({ strength = 0.72 }) {
+/**
+ * @param {{ strength?: number; fixed?: boolean }} props
+ * - strength: desktop mouse-ripple intensity (0–1).
+ * - fixed: true for the single page-level shared instance (Home —
+ *   position:fixed, covers the whole viewport, behind Hero/Projects/
+ *   Contact/Footer continuously). false (default) for a local instance
+ *   scoped to its own positioned parent (the compact Contact variant on
+ *   every other page) — position:absolute, matches the parent's box.
+ */
+export default function WaterBackground({ strength = 0.72, fixed = false }) {
   const canvasRef      = useRef(null);
   const prefersReduced = useReducedMotion();
   const strengthRef    = useRef(strength);
@@ -196,16 +281,24 @@ export default function WaterBackground({ strength = 0.72 }) {
 
     // ── WebGL context ─────────────────────────────────────────────────────────
     // alpha:true — canvas stays transparent on shader-compile failure so
-    // HomeAtmosphere shows through cleanly instead of going black.
-    // powerPreference omitted ('default') — 'low-power' on some Android
-    // drivers selects reduced-precision rendering paths.
+    // the page's own background shows through cleanly instead of going
+    // black. powerPreference intentionally left at 'default' — 'low-power'
+    // on some Android drivers selects reduced-precision rendering paths
+    // (found the hard way: don't reintroduce it as an Android "optimization").
     const ctxOpts = { alpha: true, antialias: false, depth: false, stencil: false };
     const gl = canvas.getContext('webgl', ctxOpts)
             || canvas.getContext('experimental-webgl', ctxOpts);
     if (!gl) return;
 
+    // ── Quality tier — settled once, before any shader compiles, so
+    // there's never a mid-session recompile. ──────────────────────────────────
+    let tierName = detectQualityTier();
+    if (isKnownWeakGPU(gl) && tierName !== 'low') tierName = 'low';
+    const tier = TIERS[tierName];
+    const N    = tier.rippleCount;
+
     const vert = makeShader(gl, gl.VERTEX_SHADER,   VERT);
-    const frag = makeShader(gl, gl.FRAGMENT_SHADER, FRAG);
+    const frag = makeShader(gl, gl.FRAGMENT_SHADER, buildFragmentShader(tier));
     if (!vert || !frag) return;
 
     const prog = makeProgram(gl, vert, frag);
@@ -222,12 +315,15 @@ export default function WaterBackground({ strength = 0.72 }) {
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
+    // Uniform locations — read once, reused every frame (never re-queried
+    // in the render loop).
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const uRes  = gl.getUniformLocation(prog, 'u_res');
     const uDark = gl.getUniformLocation(prog, 'u_dark');
     const uRip  = gl.getUniformLocation(prog, 'u_rip[0]');
 
-    // ── Ripple ring buffer ────────────────────────────────────────────────────
+    // ── Ripple ring buffer — one persistent, reused Float32Array; never
+    // reallocated per frame or per ripple. ─────────────────────────────────────
     const ripData = new Float32Array(N * 4);
     let   ripIdx  = 0;
     let   elapsed = 0;
@@ -242,14 +338,12 @@ export default function WaterBackground({ strength = 0.72 }) {
     }
 
     // ── Resize ────────────────────────────────────────────────────────────────
-    // DPR strategy:
-    //   desktop  → cap 2.5 (retina, never needed higher for this shader)
-    //   mobile   → cap 2   (matches DPR=2 Android cleanly, no upscale blur)
-    //   low-end  → cap 1.5 (≤4 CPU cores or ≤2 GB RAM, detected via Navigator)
-    // Rendering at DPR < device ratio previously caused the browser to upscale
-    // the small backing store over the CSS 100% size — the main source of
-    // blurriness on Android mid-range and flagship devices.
-    const mobileMq = window.matchMedia('(max-width: 767px)');
+    // DPR is capped per quality tier (see TIERS above) — this is the
+    // single biggest lever for Android GPU load, since fill-rate cost
+    // scales with the square of resolution. Rendering below the true
+    // device ratio previously caused browser upscale blur; the tiers are
+    // chosen high enough on each device class to stay crisp while
+    // capping the worst case (3x/4x DPR Android panels).
     function resize() {
       const rect = canvas.getBoundingClientRect();
       // Guard: ResizeObserver can fire before layout is complete on Android
@@ -258,14 +352,15 @@ export default function WaterBackground({ strength = 0.72 }) {
       const h = rect.height || canvas.offsetHeight || 0;
       if (!w || !h) return;
 
-      const isLowEnd =
-        (navigator.hardwareConcurrency || 8) <= 4 ||
-        (navigator.deviceMemory        || 8) <= 2;
-      const maxDpr = mobileMq.matches ? (isLowEnd ? 1.5 : 2) : 2.5;
-      const dpr    = Math.min(window.devicePixelRatio || 1, maxDpr);
+      // Fixed (page-level) instance always measures the full viewport —
+      // relevant on mobile browsers where getBoundingClientRect can
+      // under-report height by the address-bar's height during a resize.
+      const cssW = fixed ? Math.max(w, window.innerWidth)  : w;
+      const cssH = fixed ? Math.max(h, window.innerHeight) : h;
 
-      canvas.width  = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, tier.dprCap);
+      canvas.width  = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
     }
@@ -277,16 +372,43 @@ export default function WaterBackground({ strength = 0.72 }) {
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+    // ── Mobile autonomous drift ──────────────────────────────────────────────
+    // Mobile never simulates mouse movement (no ripple-on-tap mimicking a
+    // click) — instead 1–2 very slow, wandering sources emit gentle,
+    // low-strength ripples on their own. Reuses the exact same rippleH
+    // shader path real interaction uses, so it costs nothing extra on the
+    // GPU; the only added cost is a couple of Math.sin calls per second
+    // on the JS side.
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    let driftTimer = 0;
+    function scheduleDrift() {
+      const delay = 4200 + Math.random() * 3600; // 4.2–7.8s apart
+      driftTimer = window.setTimeout(() => {
+        const t  = elapsed * 0.15;
+        const x  = 0.3 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.7 + 1.3));
+        const y  = 0.3 + 0.4 * (0.5 + 0.5 * Math.cos(t * 0.5 + 0.6));
+        addRipple(x, y, 0.16 + Math.random() * 0.08);
+        scheduleDrift();
+      }, delay);
+    }
+
     // ── Animation loop ────────────────────────────────────────────────────────
-    let rafId  = 0;
-    let paused = false;
-    const t0   = performance.now();
+    let rafId    = 0;
+    let paused   = false;
+    let frameNum = 0;
+    const t0     = performance.now();
 
     function loop(nowMs) {
-      rafId   = requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
       if (paused) return;
 
       elapsed = (nowMs - t0) / 1000;
+
+      // Low tier draws every other frame (~30fps on a 60Hz display) —
+      // elapsed still uses wall-clock time, so motion speed stays
+      // correct; only the update *frequency* drops, not the pace.
+      frameNum++;
+      if (tier.frameSkip && (frameNum % (tier.frameSkip + 1) !== 0)) return;
 
       gl.uniform1f(uTime, elapsed);
       gl.uniform1f(uDark, isDark);
@@ -295,24 +417,12 @@ export default function WaterBackground({ strength = 0.72 }) {
     }
 
     // ── Events ────────────────────────────────────────────────────────────────
-    const isFine = window.matchMedia('(pointer: fine)').matches;
-
     function onMouseMove(e) {
       const rect = canvas.getBoundingClientRect();
       const x    = e.clientX - rect.left;
       const y    = e.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
       addRipple(x / rect.width, y / rect.height, strengthRef.current);
-    }
-
-    function onTouchStart(e) {
-      const rect = canvas.getBoundingClientRect();
-      const t    = e.touches[0];
-      if (!t) return;
-      const x = t.clientX - rect.left;
-      const y = t.clientY - rect.top;
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
-      addRipple(x / rect.width, y / rect.height, strengthRef.current * 0.55);
     }
 
     function onVisible() { paused = document.hidden; }
@@ -333,11 +443,15 @@ export default function WaterBackground({ strength = 0.72 }) {
     const onOrient = () => scheduleResize(200);
 
     const ro = new ResizeObserver(() => scheduleResize(80));
+    // Visibility pause — meaningful for the compact (position:absolute,
+    // scrolls normally) usage, which genuinely leaves the viewport. For
+    // the fixed page-level instance this just never reports false (a
+    // fixed element can't scroll out of the viewport by definition),
+    // which is harmless — "only render while visible" is naturally
+    // already true for it.
     const io = new IntersectionObserver(
       ([entry]) => {
         paused = !entry.isIntersecting;
-        // Kick a resize when the canvas first becomes visible — ensures
-        // viewport/u_res are correct after late layout (e.g. Android startup).
         if (entry.isIntersecting) scheduleResize(0);
       },
       { threshold: 0 }
@@ -349,19 +463,27 @@ export default function WaterBackground({ strength = 0.72 }) {
     resize();
     rafId = requestAnimationFrame(loop);
 
-    if (isFine) window.addEventListener('mousemove',  onMouseMove, { passive: true });
-    window.addEventListener('touchstart',         onTouchStart, { passive: true });
-    window.addEventListener('orientationchange',  onOrient);
+    if (isFine) {
+      window.addEventListener('mousemove', onMouseMove, { passive: true });
+    } else {
+      scheduleDrift();
+    }
+    window.addEventListener('orientationchange', onOrient);
     document.addEventListener('visibilitychange', onVisible);
+    // No separate window 'resize' listener needed even for the fixed
+    // (page-level) instance — its CSS is inset:0, so the canvas's own
+    // rendered box already changes size with the viewport, and the
+    // ResizeObserver above (which watches the canvas itself) already
+    // catches that.
 
     return () => {
       cancelAnimationFrame(rafId);
       clearTimeout(resizeTimer);
+      clearTimeout(driftTimer);
       ro.disconnect();
       mo.disconnect();
       io.disconnect();
-      if (isFine) window.removeEventListener('mousemove',  onMouseMove);
-      window.removeEventListener('touchstart',        onTouchStart);
+      if (isFine) window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('orientationchange', onOrient);
       document.removeEventListener('visibilitychange', onVisible);
       gl.deleteProgram(prog);
@@ -369,21 +491,13 @@ export default function WaterBackground({ strength = 0.72 }) {
       gl.deleteShader(frag);
       gl.deleteBuffer(quad);
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, fixed]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      style={{
-        position:      'absolute',
-        inset:         0,
-        width:         '100%',
-        height:        '100%',
-        display:       'block',
-        pointerEvents: 'none',
-        zIndex:        0,
-      }}
+      className={fixed ? 'water-bg water-bg--fixed' : 'water-bg'}
     />
   );
 }

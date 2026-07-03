@@ -6,10 +6,15 @@ import { getProjectSectionId } from '../../lib/projects';
 
 /**
  * Vertical dot progress indicator for the Home page's featured-project
- * sections. Native scroll is the source of truth — nothing here intercepts
- * wheel/touch input, calls preventDefault, or calls window.scrollTo.
- * The active dot follows whichever section is most visible, tracked
- * by IntersectionObserver.
+ * sections. Native scroll is the only source of truth here — this
+ * component never intercepts wheel/touch input, calls preventDefault,
+ * or calls window.scrollTo. Dot clicks use scrollIntoView (a direct
+ * user action, not a scroll listener); the active dot follows whichever
+ * section is most visible, tracked by its own independent
+ * IntersectionObserver. (A GSAP Observer-based wheel-paging controller
+ * was tried here and removed — it felt jumpy/sticky on trackpad and
+ * mouse wheel compared to plain native scroll, even though dot-click
+ * navigation via scrollIntoView was always fine.)
  */
 export default function ProjectProgress({ projects }) {
   const [activeIndex, setActiveIndex] = useState(0);

@@ -6,22 +6,24 @@ import WaterBackground from '../identity/WaterBackground';
 
 /**
  * @param {{ variant?: 'home' | 'compact' }} props
- * - 'home': full treatment with water background — used on the home page.
- * - 'compact': content-height CTA with subtle water background — shared on inner pages.
+ * - 'home': used on the home page — no water canvas of its own, the
+ *   shared page-level WaterBackground (mounted once in page.jsx,
+ *   position:fixed) already shows through its transparent background,
+ *   continuous with Hero and Projects above it.
+ * - 'compact': content-height CTA used on every other page, which has
+ *   no page-level water canvas — keeps its own local WaterBackground.
  */
 export default function ContactSection({ variant = 'home' }) {
   const isCompact      = variant === 'compact';
   const sectionRef     = useRef(null);
   const headlineRef    = useRef(null);
   const availRef       = useRef(null);
-  const waterWrapRef   = useRef(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     if (prefersReduced || !sectionRef.current) return;
 
     let trigEnter = null;
-    let trigExit  = null;
     let cancelled = false;
 
     (async () => {
@@ -31,7 +33,6 @@ export default function ContactSection({ variant = 'home' }) {
 
       const headline = headlineRef.current;
       const avail    = availRef.current;
-      const water    = isCompact ? null : waterWrapRef.current;
       const ease     = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
       gsap.set(avail,    { opacity: 0, y: 16 });
@@ -42,7 +43,6 @@ export default function ContactSection({ variant = 'home' }) {
         start: 'top 80%',
         once: true,
         onEnter() {
-          if (water) gsap.to(water, { opacity: 1, duration: 1.4, ease: 'power2.out' });
           gsap.to(avail,    { opacity: 1, y: 0, duration: 0.5, ease });
           gsap.to(headline, {
             opacity: 1, y: 0, filter: 'blur(0px)',
@@ -50,26 +50,13 @@ export default function ContactSection({ variant = 'home' }) {
           });
         },
       });
-
-      if (water) {
-        trigExit = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: 'bottom 55%',
-          end: 'bottom top',
-          scrub: 1.5,
-          onUpdate(self) {
-            water.style.opacity = String(Math.max(0, 1 - self.progress));
-          },
-        });
-      }
     })();
 
     return () => {
       cancelled = true;
       trigEnter?.kill();
-      trigExit?.kill();
     };
-  }, [prefersReduced, isCompact]);
+  }, [prefersReduced]);
 
   function openModal() {
     window.dispatchEvent(new CustomEvent('open-contact-modal'));
@@ -78,13 +65,15 @@ export default function ContactSection({ variant = 'home' }) {
   return (
     <section
       ref={sectionRef}
-      className={`contact-section${isCompact ? ' contact-section--compact' : ''}`}
+      className={`contact-section ${isCompact ? 'contact-section--compact' : 'contact-section--home'}`}
       id="contact"
       aria-labelledby="contact-title"
     >
-      <div ref={waterWrapRef} className="contact-water-wrap" aria-hidden="true">
-        <WaterBackground strength={isCompact ? 0.72 : 0.36} />
-      </div>
+      {isCompact && (
+        <div className="contact-water-wrap" aria-hidden="true">
+          <WaterBackground strength={0.72} />
+        </div>
+      )}
       <div className="wrap">
         <div className="contact-card">
           <div className="g12">

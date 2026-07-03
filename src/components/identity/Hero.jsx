@@ -3,7 +3,6 @@
 import { useRef, useEffect } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import RotatingWord from './RotatingWord';
-import WaterBackground from './WaterBackground';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 
 /**
@@ -85,7 +84,11 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-h1">
-      <WaterBackground />
+      {/* No water canvas here — Hero, Projects, and Contact all share
+          one WaterBackground instance mounted once at the page level
+          (see page.jsx), position:fixed behind everything. This
+          section's own background stays transparent so that shared
+          canvas shows through continuously while scrolling. */}
       {/* Atmospheric background glows */}
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__glow-br" />
