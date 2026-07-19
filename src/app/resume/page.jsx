@@ -46,7 +46,7 @@ const SKILLS = [
 export default function ResumePage() {
   return (
     <div className="pg-top">
-      <div className="wrap wrap--sm resume-pg__content">
+      <div className="wrap wrap--reading resume-pg__content">
 
         {/* Header */}
         <header className="resume-pg__header">

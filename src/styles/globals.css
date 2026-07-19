@@ -56,9 +56,6 @@
   --font-display: var(--f-display);
   --font-body:    var(--f-body);
 
-  --max-w-site:    1280px;
-  --max-w-content: 760px;
-
   --radius-full: 9999px;
   --radius-2xl:  20px;
 
@@ -170,11 +167,33 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 .loader__logo svg { display:block; width:100%; height:auto; }
 .loader__logo path { fill:currentColor; }
 
-/* 5. Navigation — migrated to Tailwind utility classes directly in
-   Nav.jsx (container, pill, logo, links, theme toggle, hamburger,
-   mobile panel). `.nav` / `.mobile-nav` class names remain on those
-   elements only as query hooks for the outside-click handler — no
-   styling lives here anymore. */
+/* 5. Navigation — deliberately its own layout system, not the content
+   grid (.wrap/.g12/--site-w). .nav-shell is full viewport width at
+   every breakpoint — no max-width cap, no centering — its own
+   padding-inline (--chrome-gutter*, tokens/primitives.css) is what
+   controls how close the logo/pill sit to the screen edges. That same
+   gutter also drives .proj-progress and .all-projects-btn's right
+   offset (section 8 below), so navbar + project indicator + all-
+   projects button all anchor to one shared viewport-level gutter
+   instead of the page's content padding — two intentionally separate
+   alignment systems. Everything else about the navbar (pill, logo,
+   links, theme toggle, hamburger, mobile panel) stays as Tailwind
+   utility classes directly in Nav.jsx — only the outer shell/row live
+   here. `.mobile-nav` remains a bare class name, used only as a query
+   hook for the outside-click handler. */
+.nav-shell {
+  width:100%;
+  padding-inline:var(--chrome-gutter-sm);
+}
+@media(min-width:768px)  { .nav-shell { padding-inline:var(--chrome-gutter-md); } }
+@media(min-width:1024px) { .nav-shell { padding-inline:var(--chrome-gutter); } }
+
+.nav-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+}
 
 /* 6. Buttons */
 .btn {
@@ -243,6 +262,7 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   position:absolute; inset:0;
   width:100%; height:100%;
   display:block;
+  overflow:hidden;
   pointer-events:none;
   z-index:0;
 }
@@ -253,34 +273,26 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 
 /* 7. Hero */
 .hero {
-  position:relative; min-height:100svh;
+  position:relative; min-height:var(--hero-min-h);
   display:flex; align-items:center;
   overflow:hidden;
   padding-top:var(--nav-total-h); padding-bottom:clamp(3rem,8vw,5rem);
 }
 .hero__wrap { position:relative; z-index:var(--z-2); width:100%; }
 .hero__bg { position:absolute; inset:0; pointer-events:none; }
-.hero__glow-br {
-  position:absolute; bottom:-8%; right:-4%; width:60vw; height:58vh;
-  background:radial-gradient(ellipse at bottom right,rgba(65,68,107,.10),transparent 64%);
-}
 .hero__glow-tl {
   position:absolute; top:8%; left:-4%; width:38vw; height:38vh;
   background:radial-gradient(ellipse at top left,rgba(65,68,107,.04),transparent 60%);
 }
-[data-theme="light"] .hero__glow-br { background:radial-gradient(ellipse at bottom right,rgba(65,68,107,.06),transparent 64%); }
 [data-theme="light"] .hero__glow-tl { background:radial-gradient(ellipse at top left,rgba(65,68,107,.03),transparent 60%); }
 
 
 .hero__body {
-  grid-column: 1 / span 10;
   max-width:64rem; /* generous enough for the 3 fixed headline lines at 88px */
   padding-block: clamp(2rem,5vw,4rem);
   display: flex; flex-direction: column; align-items: flex-start;
   text-align: left;
 }
-@media(max-width:1024px){ .hero__body{ grid-column: span 8; } }
-@media(max-width:640px) { .hero__body{ grid-column: span 4; } }
 .hero__identity {
   display:flex; flex-direction:column; align-items:flex-start; gap:.25rem;
   margin-bottom:1.25rem;
@@ -293,11 +305,24 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 .hero__h1 {
   display:flex; flex-direction:column; gap:.375rem; margin-bottom:0;
 }
+/* Plain mask boundary only — no typography, no fixed height (sizes to
+   the inner's content). overflow:hidden safely contains the inner's
+   GSAP clip-path wipe; it never crops real glyph ink itself, since it
+   never constrains height below what the inner needs. */
 .hero__headline-line {
+  display:block;
+  overflow:hidden;
+}
+.hero__headline-inner {
+  display:block;
   font-family:'Tiempos Text', Georgia, 'Times New Roman', serif;
   font-size:var(--fs-hero-headline); /* 36px mobile → 88px desktop, fluid */
   font-weight:500;
-  letter-spacing:-.02em; line-height:1.02; color:var(--tx-1);
+  letter-spacing:-.02em; color:var(--tx-1);
+  /* Generous enough for Tiempos Text's ascenders/descenders at any size
+     in the fluid clamp above — 1.02 (the old value) clipped glyph tops/
+     bottoms outright, independent of any animation. */
+  line-height:1.18;
   white-space:nowrap; /* exact 3-line break — see max-width above */
 }
 /* Matches .hero__body's own breakpoint above, not an independent
@@ -308,7 +333,7 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
    shrunken column would just disappear off-edge with no scrollbar to
    reveal it, instead of wrapping. */
 @media(max-width:1024px){
-  .hero__headline-line { white-space:normal; }
+  .hero__headline-inner { white-space:normal; }
 }
 /* Supporting paragraph — same typography as status, sits between h1 and status */
 .hero__support {
@@ -319,7 +344,7 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 }
 /* Status line — plain text, no chrome (not a tag/chip/pill) */
 .hero__status {
-  margin-top:1rem; /* 16px gap after support paragraph */
+  margin-top:.5rem; /* 8px gap after support paragraph — tight but not touching */
   font-size:var(--fs-xl); /* 18px */
   font-weight:500; letter-spacing:.01em; line-height:1.5;
   color:var(--tx-3);
@@ -335,45 +360,6 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 }
 .hero__status-link:hover {
   text-decoration-color:var(--c-accent);
-}
-
-/* Animated word — vertical carousel inside the headline.
-   - The outer element is the ONLY clipping boundary (overflow:hidden),
-     fixed to exactly one line's height — never animated.
-   - An invisible, normal-flow sizer (the longest candidate word) reserves
-     the box's width so swapping between words of different lengths never
-     reflows the surrounding sentence.
-   - Every word is absolutely positioned and animates only transform
-     (translateY) + opacity. The outgoing word is removed from the DOM
-     once its leave transition finishes — never left half-visible. */
-.hero__rotating-word {
-  position:relative;
-  display:inline-block;
-  height:1.1em;
-  line-height:1.1em;
-  overflow:hidden;
-  vertical-align:-0.18em;
-  white-space:nowrap;
-}
-.hero__rotating-word-sizer {
-  visibility:hidden;
-  white-space:nowrap;
-}
-.hero__rotating-word-item {
-  position:absolute;
-  top:0; left:0;
-  height:1.1em; line-height:1.1em;
-  color:var(--tx-accent);
-  white-space:nowrap;
-  transition:transform var(--dur-page) var(--ease-expo), opacity var(--dur-page) var(--ease-expo);
-  will-change:transform, opacity;
-}
-.hero__rotating-word-item--entering { transform:translateY(100%);  opacity:0; }
-.hero__rotating-word-item--active   { transform:translateY(0);     opacity:1; }
-.hero__rotating-word-item--leaving  { transform:translateY(-100%); opacity:0; }
-.hero__rotating-word--static { color:var(--tx-accent); }
-@media(prefers-reduced-motion:reduce){
-  .hero__rotating-word-item { transition:none; }
 }
 
 /* Scroll cue — "Featured Work" label, centered, over a single chevron.
@@ -424,22 +410,21 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   position:relative; z-index:var(--z-2);
 }
 
-/* Wraps the card list so it shares the same grid placement below. */
-.work-inner { grid-column:1 / -1; }
-/* Desktop: center content in 10 of 12 columns */
-@media(min-width:1025px){
-  .work .g12 > .work-inner { grid-column:2 / span 10; }
-}
-
 /* Full-screen case sections — each project is its own viewport-height
    "slide", edge to edge with no inter-card gap (the old editorial
    whitespace-between-cards approach doesn't apply once each one is a
-   full section in its own right). Plain native scroll end to end, no
-   CSS scroll-snap and no wheel-hijacking JS controller — a GSAP
-   Observer-based wheel-paging controller was tried and removed (felt
-   jumpy/sticky on trackpad and mouse wheel). ProjectProgress (dot nav)
-   does its own independent IntersectionObserver tracking for the
-   active-dot UI, and navigates via plain scrollIntoView on click. */
+   full section in its own right). Scrolling is always native — no CSS
+   scroll-snap, no wheel/touch interception, no scroll lock (a GSAP
+   Observer-based wheel-paging controller was built and removed here
+   more than once; it's not coming back). ProjectSnap.jsx adds one
+   purely passive touch: after scrolling settles, if it stopped in the
+   gap between two cards, it nudges the nearest one to center with a
+   short tween — it never listens to wheel/touch, never calls
+   preventDefault, and gets out of the way instantly if scrolling
+   resumes. ProjectProgress (dot nav) does its own independent
+   IntersectionObserver tracking for the active-dot UI — also purely
+   passive — and navigates via the shared scrollToCenter (scroll.js) on
+   click only, same helper the Hero "Featured Work" link uses. */
 .proj-list {
   display:flex; flex-direction:column;
 }
@@ -478,22 +463,13 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   overflow:clip;
   border:var(--bw-1) solid var(--glass-border);
   box-shadow:var(--glass-highlight);
-  /* Hover-lift animates the standalone `translate` property, not
-     `transform` — cardScrub (scroll.js) drives `transform` directly
-     (scale/y/rotateZ) via GSAP's scrubbed ScrollTrigger on this same
-     element; if hover also transitioned `transform`, every GSAP scrub
-     tick would restart this 350ms CSS transition and the scroll motion
-     would visibly lag behind the actual scroll position. `translate`
-     and `transform` are independent CSS properties that compose in the
-     final render, so the two animations never fight. */
-  transition:translate var(--dur-350) var(--ease-expo), box-shadow var(--dur-350) var(--ease-expo);
-}
-@media(min-width:768px){
-  .proj-card:hover,
-  .proj-card:focus-within {
-    translate:0 -4px;
-    box-shadow:var(--glass-highlight), var(--sh-lift);
-  }
+  /* No hover transform/box-shadow change on the card itself, and no
+     hover-triggered change on anything inside it, deliberate — the card
+     and its content must stay completely still on hover/focus. The
+     global cursor (Cursor.jsx) becoming the "View Project" pill is the
+     only hover effect anywhere; it's a fixed-position overlay rendered
+     once at the layout root, not part of this card's own DOM, so it
+     can never be clipped by this element's own overflow:clip below. */
 }
 @media(max-width:767px){
   /* Real card size, not a viewport-height slide — 1:1 keeps it a
@@ -502,32 +478,22 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   .proj-card { height:auto; aspect-ratio:1 / 1; }
 }
 
-/* Link fills the entire card — whole thing is clickable, and is the
-   containing block the oversized art layer's parallax buffer below
-   positions against. */
+/* Link fills the entire card — whole thing is clickable. */
 .proj-card__link {
   display:block; position:relative;
   width:100%; height:100%;
   text-decoration:none;
 }
 
-/* Art layer — GSAP parallax target (y -24→24, scale 1.03→1 over the
-   card's scroll transit). Oversized ±32px top/bottom so the parallax
-   range never uncovers an edge against .proj-card's overflow:hidden. */
+/* Art layer — oversized ±32px top/bottom so nothing uncovers an edge
+   against .proj-card's overflow:clip. */
 .proj-card__art {
   position:absolute; left:0; right:0; top:-32px; bottom:-32px;
-  will-change:transform;
 }
-/* Inner layer — CSS hover-zoom only, kept off the parallax element so
-   GSAP's inline transform (scroll-driven) and this CSS transform
-   (hover-driven) never overwrite each other. */
 .proj-card__art-inner {
   position:absolute; inset:0;
   background:var(--c-placeholder-bg);
-  transition:transform var(--dur-350) var(--ease-expo);
 }
-.proj-card:hover .proj-card__art-inner,
-.proj-card:focus-within .proj-card__art-inner { transform:scale(1.02); }
 
 /* Placeholder — centered icon + label */
 .proj-placeholder {
@@ -557,28 +523,6 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   pointer-events:none;
 }
 
-/* Proximity glow — Aceternity-style border glow, adapted to liquid
-   glass: a soft indigo ring (not a neon flood) masked to just the
-   border stroke via the content-box/exclude trick, centered on
-   --mx/--my (set on mousemove in ProjectCard.jsx). Visible only on
-   hover/focus — pointer-events:none so it never blocks the link. */
-.proj-card__glow {
-  position:absolute; inset:0;
-  border-radius:var(--r-3xl);
-  padding:1.5px;
-  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(65,68,107,.55), transparent 70%);
-  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-          mask-composite:exclude;
-  opacity:0;
-  transition:opacity var(--dur-base) var(--ease-std);
-  pointer-events:none;
-}
-.proj-card:hover .proj-card__glow,
-.proj-card:focus-within .proj-card__glow { opacity:1; }
-@media(prefers-reduced-motion:reduce){
-  .proj-card__glow { transition:none; }
-}
 
 /* Bottom-left text, bottom-right arrow — both inside the shaded area */
 .proj-card__content {
@@ -627,16 +571,14 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   line-clamp:3;
   -webkit-box-orient:vertical;
   overflow:hidden;
-  transition:transform var(--dur-340) var(--ease-expo);
 }
-.proj-card:hover .proj-card__desc,
-.proj-card:focus-within .proj-card__desc { transform:translateY(-4px); }
 @media(max-width:767px){
   .proj-card__desc { display:none; }
 }
 
-/* Arrow — bottom-right, icon only, subtle at rest and fuller on hover
-   (not fully hidden, per the "remains subtle by default" requirement). */
+/* Arrow — bottom-right, icon only. Static — no hover/focus state; the
+   global cursor (Cursor.jsx) becoming the "View Project" pill is the
+   only hover feedback anywhere on this card now. */
 .proj-card__arrow {
   display:flex; align-items:center; justify-content:center;
   flex-shrink:0; width:2.75rem; height:2.75rem;
@@ -645,36 +587,34 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   background:rgba(255,255,255,.14);
   border:var(--bw-1) solid rgba(255,255,255,.22);
   opacity:.55;
-  transition:opacity var(--dur-280) var(--ease-std), transform var(--dur-340) var(--ease-expo), background-color var(--dur-280) var(--ease-std);
-}
-.proj-card:hover .proj-card__arrow,
-.proj-card:focus-within .proj-card__arrow {
-  opacity:1;
-  background:rgba(255,255,255,.22);
-  transform:translateX(4px);
 }
 
-
-/* ── Project progress dots — fixed to the viewport's right edge,
-   vertically centered. Visible only while the project list wrapper is
-   intersecting (toggled via JS in ProjectProgress.jsx); hidden before
-   the first project and after the last one. Desktop ("lg") only. ── */
+/* ── Project progress indicator — slim horizontal pills, fixed to the
+   viewport's right edge, vertically centered. position:fixed and
+   removed from the grid/section flow entirely, so it overlays the
+   project section instead of taking up space or ever landing under a
+   card. Visible only while the project list wrapper is intersecting
+   (toggled via JS in ProjectProgress.jsx); hidden before the first
+   project and after the last one. 768px and up only. ── */
 .proj-progress {
   display:none;
   position:fixed;
   top:50%;
-  right:48px;
+  right:var(--chrome-gutter-sm);
   z-index:var(--z-sticky);
-  transform:translateY(-50%);
   flex-direction:column;
-  align-items:center;
-  gap:1.25rem;
+  align-items:flex-end;
+  gap:1rem;
   opacity:0;
   pointer-events:none;
+  transform:translateY(-50%);
   transition:opacity var(--dur-280) ease-out;
 }
+@media(min-width:768px){
+  .proj-progress { display:flex; right:var(--chrome-gutter-md); }
+}
 @media(min-width:1024px){
-  .proj-progress { display:flex; }
+  .proj-progress { right:var(--chrome-gutter); }
 }
 .proj-progress.is-visible {
   opacity:1;
@@ -684,36 +624,35 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   .proj-progress { transition:none; }
 }
 
+/* Fixed hit area sized to the widest (active) pill state, right-aligned
+   like the pill itself — only the ::before pill inside animates width,
+   so the active pill grows leftward off the right edge, not outward
+   from center, and neighboring items never shift. */
 .proj-progress__dot {
   position:relative;
-  display:flex; align-items:center; justify-content:center;
-  width:32px; height:32px;
-  background:none; border:1px solid transparent; padding:0; margin:0;
+  display:flex; align-items:center; justify-content:flex-end;
+  width:40px; height:20px;
+  background:none; border:none; padding:0; margin:0;
   cursor:pointer;
-  border-radius:var(--r-circle);
-  transition:background-color var(--dur-260) var(--ease-std), border-color var(--dur-260) var(--ease-std);
-}
-/* Tonal pill on active dot — matches the glass surface language of the nav */
-.proj-progress__dot.is-active {
-  background:var(--s2);
-  border-color:var(--bd-2);
 }
 .proj-progress__dot::before {
   content:'';
   display:block;
-  width:6px; height:6px;
-  border-radius:var(--r-circle);
-  background:var(--tx-3);
-  opacity:.4;
-  transition:opacity var(--dur-260) var(--ease-std), background-color var(--dur-260) var(--ease-std);
+  width:24px; height:3px;
+  border-radius:999px;
+  background:rgba(20,20,20,0.22);
+  opacity:.35;
+  transition:width 300ms cubic-bezier(0.22,1,0.36,1),
+             opacity 300ms cubic-bezier(0.22,1,0.36,1),
+             background-color 300ms cubic-bezier(0.22,1,0.36,1);
 }
-.proj-progress__dot:hover::before { opacity:.7; }
+[data-theme="dark"] .proj-progress__dot:not(.is-active)::before { background:rgba(255,255,255,0.22); }
 .proj-progress__dot.is-active::before {
-  background:var(--tx-accent);
+  width:40px;
+  background:var(--tx-1); /* --foreground equivalent in this codebase's token set */
   opacity:1;
 }
 @media(prefers-reduced-motion:reduce){
-  .proj-progress__dot,
   .proj-progress__dot::before { transition:none; }
 }
 
@@ -721,7 +660,7 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
    inside #work and before #contact (mirrors proj-progress logic). ── */
 .all-projects-btn {
   position:fixed;
-  bottom:48px; right:48px;
+  bottom:48px; right:var(--chrome-gutter);
   z-index:var(--z-sticky);
   pointer-events:none;
   opacity:0;
@@ -739,65 +678,11 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   padding-inline:1.125rem;
 }
 @media(max-width:767px) { .all-projects-btn { display:none; } }
-@media(max-width:1023px) { .all-projects-btn { bottom:32px; right:32px; } }
+@media(max-width:1023px) { .all-projects-btn { bottom:32px; right:var(--chrome-gutter-md); } }
 @media(prefers-reduced-motion:reduce) { .all-projects-btn { transition:none; } }
 
-/* 10. Testimonials */
-.testi { background:var(--bg); }
-
-/* ── Carousel wrapper ──────────────────────────────────────────── */
-.testi-carousel {
-  position:relative; /* anchor for fade overlays */
-}
-
-/* ── Scrollable track ─────────────────────────────────────────── */
-.testi-carousel__track {
-  display:flex;
-  align-items:stretch;
-  gap:1.25rem;
-  overflow-x:scroll;
-  scrollbar-width:none;           /* Firefox */
-  -ms-overflow-style:none;        /* IE 11 */
-  cursor:grab;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-  /* Match .wrap padding so first card aligns with page content */
-  padding-inline:var(--px-sm);
-  padding-block:.75rem;           /* clearance for hover-lift shadow */
-  user-select:none;
-}
-.testi-carousel__track::-webkit-scrollbar { display:none; }
-.testi-carousel__track.is-dragging        { cursor:grabbing; }
-
-@media(min-width:768px)  { .testi-carousel__track { padding-inline:var(--px-md); } }
-@media(min-width:1024px) { .testi-carousel__track { padding-inline:var(--px);    } }
-
-/* ── Card slot ────────────────────────────────────────────────── */
-.testi-carousel__item {
-  flex:0 0 360px;
-  min-width:0;
-}
-@media(max-width:600px) {
-  .testi-carousel__item { flex:0 0 min(320px, 85vw); }
-}
-
-/* ── Fade edge gradients ──────────────────────────────────────── */
-.testi-carousel__fade-l,
-.testi-carousel__fade-r {
-  position:absolute; top:0; bottom:0;
-  width:clamp(48px,7vw,96px);
-  pointer-events:none; z-index:var(--z-2);
-}
-.testi-carousel__fade-l {
-  left:0;
-  background:linear-gradient(to right, var(--bg) 0%, transparent 100%);
-}
-.testi-carousel__fade-r {
-  right:0;
-  background:linear-gradient(to left, var(--bg) 0%, transparent 100%);
-}
-
-/* ── Individual card ──────────────────────────────────────────── */
+/* 10. Testimonials — .testi-card, rendered by Testimonial.jsx, used in
+   About's static grid (.testi-grid, section 14). */
 .testi-card {
   background:var(--s1); border:var(--bw-1) solid var(--bd-2);
   border-radius:var(--r-2xl); padding:1.875rem;
@@ -1201,71 +1086,56 @@ body:has(.contact-section--home) .footer {
 /* ═══════════════════════════════════════════════════
    13. Work listing page (/work)
 ═══════════════════════════════════════════════════ */
-/* Lightweight tabs — plain text, no bar/background, just an active
-   underline. Sticky kicks in only once scroll carries them up to meet
-   the navbar; at rest they sit 72px below it with visible air. */
-.work-section-nav {
-  position:sticky; top:var(--nav-total-h);
-  z-index:var(--z-raised);
-  margin-top:72px;
-  background:var(--bg);
+.work-pg { padding-bottom:clamp(4rem,7vw,7rem); }
+.work-pg__hd {
+  padding-top:clamp(2.5rem,6vw,4rem);
+  padding-bottom:clamp(2rem,3.5vw,3rem);
+  border-bottom:var(--bw-1) solid var(--bd-1);
+  margin-bottom:clamp(2rem,3.5vw,3rem);
 }
-.work-section-nav__list {
-  display:flex; gap:clamp(1.5rem,2.5vw,2.25rem);
-  list-style:none;
-  overflow-x:auto; -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-}
-.work-section-nav__list::-webkit-scrollbar { display:none; }
-.work-section-nav__link {
-  display:inline-flex; align-items:center; gap:.25rem;
-  padding-block:.75rem;
-  font-size:var(--fs-base); font-weight:500; letter-spacing:.01em;
-  color:var(--tx-3); text-decoration:none; white-space:nowrap;
-  border-bottom:var(--bw-1) solid transparent;
-  transition:color var(--dur-base) var(--ease-std), border-color var(--dur-base) var(--ease-std);
-}
-.work-section-nav__link:hover { color:var(--tx-1); }
-.work-section-nav__link--active {
-  color:var(--tx-1); border-bottom-color:var(--tx-accent);
-}
-[data-theme="dark"] .work-section-nav__link--active { color:rgba(255,255,255,0.95); }
-
-/* Section group — "Product Work" / "Case Studies" */
-.work-section { padding-bottom:clamp(3rem,5vw,5rem); }
-/* Fluid, not a fixed 64px — every other section spacer on this page
-   (and its siblings on /about, /create) scales with clamp(); a frozen
-   px value here was the one spot that didn't, so it sat proportionally
-   too large on small phones and didn't grow on very wide desktops.
-   Ceiling matches the old fixed value exactly at common widths. */
-.work-section:first-of-type { padding-top:clamp(2.5rem,8vw,4rem); }
-/* Strong break before each new section after the first — reads as
-   entering a new part of the page, not a continuation of the grid above. */
-.work-section + .work-section {
-  margin-top:clamp(6rem,10vw,9rem);
-  padding-top:clamp(3.5rem,6vw,5rem);
-  border-top:var(--bw-1) solid var(--bd-1);
-}
-.work-section__hd {
-  margin-bottom:48px;
-}
-.work-section__title {
+/* Larger and more editorial now that it's a single short line, not a
+   two-line sentence — same family/weight/tracking, just a bigger step
+   on the same scale. */
+.work-pg__title {
   font-family:'Tiempos Text', Georgia, serif;
-  font-size:clamp(1.875rem,3vw,2.5rem);
-  font-weight:400; letter-spacing:-.015em;
-  color:var(--tx-1);
+  font-size:clamp(2.5rem,4.5vw,4rem);
+  font-weight:400; letter-spacing:-.02em;
+  color:var(--tx-1); line-height:1.15;
+  max-width:840px;
+  margin-top:.5rem;
 }
-[data-theme="dark"] .work-section__title { color:rgba(255,255,255,0.92); }
+[data-theme="dark"] .work-pg__title { color:rgba(255,255,255,0.92); }
 
-/* 2-column project grid */
+/* Section group — "Product Work" / "Case Studies". No tabs — a labeled
+   divider (before every section after the first) carries the next
+   group's eyebrow and is the only thing separating the two groups. */
+.work-section { padding-bottom:clamp(3rem,5vw,5rem); }
+.work-divider {
+  display:flex; align-items:center; gap:1.25rem;
+  margin:0 0 clamp(3rem,5vw,5rem);
+}
+.work-divider::before,
+.work-divider::after {
+  content:''; flex:1 1 auto;
+  height:var(--bw-1); background:var(--bd-1);
+}
+.work-divider__label {
+  flex-shrink:0;
+  font-size:.6875rem; font-weight:700; letter-spacing:.10em; text-transform:uppercase;
+  color:var(--tx-2);
+}
+
+/* Project grid — 1 col mobile (<640px), 2 col tablet (640–1023px),
+   3 col desktop (≥1024px). minmax(0,1fr) keeps columns equal-width and
+   stops long unbroken card content from forcing a column wider than
+   its share of the grid. */
 .work-grid {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(2rem,3vw,2.5rem);
 }
-/* 1 column for the full mobile range (<768px); tablet/desktop (≥768px)
-   keep the 2-column grid above. */
-@media(max-width:767px){ .work-grid{ grid-template-columns:1fr; } }
+@media(max-width:639px){ .work-grid{ grid-template-columns:minmax(0,1fr); } }
+@media(min-width:1024px){ .work-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; } }
 
 /* Work card — full-image card: the image fills the whole card and a
    bottom gradient overlay carries the title/meta (always visible) and
@@ -1274,7 +1144,7 @@ body:has(.contact-section--home) .footer {
 
 .work-card__link {
   position:relative; display:block;
-  aspect-ratio:4/3;
+  aspect-ratio:4/5; /* editorial portrait card — consistent across a 3-col desktop grid */
   border-radius:var(--r-3xl); overflow:hidden;
   border:var(--bw-1) solid var(--bd-1);
   text-decoration:none; color:inherit;
@@ -1345,6 +1215,53 @@ body:has(.contact-section--home) .footer {
   opacity:1; transform:translateY(0);
 }
 
+/* Coming-soon card — visible and polished, but inert: plain div (not a
+   link), so it never gets the hover-scale/border/shadow treatment above
+   in the first place from an interaction standpoint; these overrides
+   just neutralise the shared .work-card__link hover rules (same
+   specificity, later in source order wins) for the rare case a mouse
+   rests over it. Opacity is only slightly reduced and the overlay tint
+   is a neutral wash — not a heavy disabled gray. */
+.work-card__link--disabled {
+  cursor:default;
+}
+.work-card__link--disabled .work-card__art,
+.work-card__link--disabled .work-card__overlay {
+  opacity:.82;
+}
+.work-card__link--disabled::after {
+  content:'';
+  position:absolute; inset:0;
+  background:rgba(120,124,138,.10);
+  pointer-events:none;
+}
+.work-card__link--disabled:hover,
+.work-card__link--disabled:focus-visible {
+  border-color:var(--bd-1);
+  box-shadow:none;
+}
+[data-theme="dark"] .work-card__link--disabled:hover,
+[data-theme="dark"] .work-card__link--disabled:focus-visible {
+  border-color:rgba(255,255,255,0.06);
+}
+.work-card__link--disabled:hover .work-card__art,
+.work-card__link--disabled:focus-visible .work-card__art {
+  transform:none;
+}
+.work-card__link--disabled:hover .work-card__overlay,
+.work-card__link--disabled:focus-visible .work-card__overlay {
+  background:linear-gradient(to top, var(--thumb-to) 0%, rgba(17,21,31,.55) 38%, transparent 75%);
+}
+
+.work-card__badge {
+  position:absolute; top:1rem; left:1rem; z-index:2;
+  font-size:var(--fs-xs); font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:.3rem .7rem; border-radius:999px;
+  background:rgba(17,21,31,.6); color:rgba(237,241,247,.95);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+
 @media(prefers-reduced-motion:reduce) {
   .work-card__art,
   .work-card__overlay,
@@ -1389,57 +1306,122 @@ body:has(.contact-section--home) .footer {
 }
 
 /* ═══════════════════════════════════════════════════
-   14. About page (/about)
+   14. About page (/about) — "who Dream is", not a second résumé.
+   Reuses existing tokens/components throughout: .sec-title (the
+   Testimonials heading), .testi-card (Testimonial.jsx), and
+   --c-placeholder-bg/fg (.media-placeholder, same gray as
+   .proj-placeholder on Work). No new colors.
 ═══════════════════════════════════════════════════ */
-.about-pg { padding-bottom:clamp(4rem,7vw,7rem); }
-.about-pg__hd {
-  padding-block:clamp(3rem,5vw,5rem);
-  border-bottom:var(--bw-1) solid var(--bd-1);
+.about-pg { padding-bottom:140px; }
+
+/* ── Reusable gray mock (MediaPlaceholder.jsx) ──────────────────── */
+.media-placeholder {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.625rem;
+  width:100%;
+  border-radius:var(--r-2xl);
+  border:var(--bw-1) solid var(--bd-2);
+  background:var(--c-placeholder-bg);
+  color:var(--c-placeholder-fg);
+  overflow:hidden;
+}
+.media-placeholder__label {
+  font-size:var(--fs-xs); font-weight:600; letter-spacing:.10em; text-transform:uppercase;
+  text-align:center; padding-inline:1rem;
+}
+
+/* ── Hero — two-column; text left (~55%), portrait right (~45%). Same
+   height recipe as Home's .hero, sharing the --hero-min-h token (not a
+   second hardcoded value) so both feel equal at any viewport: same
+   min-height, same padding-top:var(--nav-total-h) navbar clearance,
+   same padding-bottom, same svh-based mobile handling (no mobile-only
+   override — matches Home exactly at every breakpoint). No divider —
+   .about-pg__body below supplies its own spacing before Creative
+   Playground. ── */
+.about-hero {
+  position:relative;
+  min-height:var(--hero-min-h);
+  display:grid; grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:clamp(2.5rem,5vw,4.5rem);
+  padding-top:var(--nav-total-h);
+  padding-bottom:clamp(3rem,8vw,5rem);
   margin-bottom:clamp(3rem,5vw,5rem);
 }
-.about-pg__title {
+/* Same corner radius as .proj-card (Work), not the smaller default
+   .media-placeholder radius — this is the one placeholder on the page
+   meant to read as a real, prominent portrait rather than a small mock. */
+.about-hero__portrait.media-placeholder { border-radius:var(--r-3xl); }
+.about-hero__title {
   font-family:'Tiempos Text', Georgia, serif;
-  font-size:clamp(2rem,3.5vw,3rem);
+  font-size:clamp(2.25rem,4vw,3.125rem);
   font-weight:400; letter-spacing:-.02em;
   color:var(--tx-1); line-height:1.15;
   margin-top:.5rem;
 }
+.about-hero__lede {
+  font-size:1.125rem; color:var(--tx-2); line-height:1.75;
+  max-width:46ch; margin-top:1rem;
+}
+/* Extra breathing room between the two hero paragraphs specifically —
+   bigger than the 1rem above (heading→first paragraph) so they read as
+   two separate thoughts instead of one continuous block. */
+.about-hero__lede + .about-hero__lede { margin-top:28px; }
+.about-hero__media { align-self:center; }
+@media(max-width:900px){
+  .about-hero { grid-template-columns:1fr; }
+  .about-hero__media { max-width:320px; }
+}
+
 .about-pg__body {
   display:flex; flex-direction:column;
-  gap:clamp(3rem,5vw,4.5rem);
-  max-width:760px;
+  gap:clamp(3.5rem,6vw,5.5rem);
 }
-.about-pg__section { display:flex; flex-direction:column; gap:1.25rem; }
+.about-section { display:flex; flex-direction:column; gap:1.75rem; }
+.about-section__head { display:flex; flex-direction:column; gap:1rem; max-width:640px; }
 .about-pg__section-label {
   font-size:var(--fs-xs); font-weight:700; letter-spacing:.10em;
   text-transform:uppercase; color:var(--tx-2);
 }
+/* Section heading — Creative Playground / Outside of Work. A real
+   heading (not the small uppercase eyebrow above) now that each
+   section reads text→heading→description before the imagery. */
+.about-section__title {
+  font-size:clamp(1.5rem,2.4vw,1.875rem); font-weight:600; letter-spacing:-.01em;
+  color:var(--tx-1); line-height:1.3;
+}
+.about-section__lede { font-size:1.125rem; color:var(--tx-2); line-height:1.75; }
 .about-pg__prose { display:flex; flex-direction:column; gap:1rem; }
-.about-pg__prose p { font-size:1.0625rem; color:var(--tx-2); line-height:1.8; }
-.about-skills {
-  display:flex; flex-wrap:wrap; gap:.5rem; list-style:none;
+.about-pg__prose p { font-size:1.125rem; color:var(--tx-2); line-height:1.8; }
+
+/* ── Two-column editorial sections (Creative Playground, Outside of
+   Work) — image-first: roughly a 2:3 text:image split so the mock
+   image carries noticeably more visual weight than the copy. Text
+   top-aligns to the image's top edge (align-items:start) rather than
+   centering against it. Text first in source order, so mobile stacking
+   already puts text before visuals with no extra rule needed. ── */
+.about-two-col {
+  display:grid; grid-template-columns:2fr 3fr;
+  align-items:start;
+  gap:clamp(2.5rem,5vw,4.5rem);
 }
-.about-skill {
-  padding:.375rem .875rem;
-  font-size:var(--fs-ssm); font-weight:500;
-  border:var(--bw-1) solid var(--bd-2); border-radius:var(--r-full);
-  color:var(--tx-2);
+@media(max-width:900px){ .about-two-col { grid-template-columns:1fr; } }
+
+/* ── Supporting 2-col mock grid — 4 placeholders, used below Creative
+   Playground's main image and beside Outside of Work's text. ── */
+.outside-grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:.75rem;
 }
-.about-exp { display:flex; flex-direction:column; gap:1.75rem; }
-.about-exp__item { display:flex; flex-direction:column; gap:.375rem; }
-.about-exp__header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.5rem; }
-.about-exp__role { font-size:var(--fs-lg); font-weight:600; color:var(--tx-1); }
-.about-exp__meta { font-size:var(--fs-ssm); color:var(--tx-3); font-weight:500; }
-.about-exp__note { font-size:var(--fs-md); color:var(--tx-2); }
-.about-pg__cta-section { padding-top:1rem; }
-/* Bumped one step (xl→2xl, 500→600) — this is the page's terminal CTA,
-   but at the old size/weight it read at the same visual weight as the
-   bio's supporting copy a few sections up, so the page just trailed
-   off instead of landing on a closing statement. Same type scale,
-   same color, no new color/shadow/effect — just a louder step on the
-   scale that already exists. */
-.about-pg__cta-text { font-size:var(--fs-2xl); color:var(--tx-1); font-weight:600; margin-bottom:1.25rem; }
-.about-pg__cta-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+/* ── 04 Testimonials — static grid (About), replaces the old
+   auto-scrolling carousel entirely. .testi-card itself is unchanged. ── */
+.testi-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.25rem;
+}
+@media(max-width:1023px){ .testi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:639px){ .testi-grid { grid-template-columns:1fr; } }
 
 /* ═══════════════════════════════════════════════════
    14b. Résumé page (/resume) — was 100% inline styles,
@@ -1549,7 +1531,9 @@ body:has(.contact-section--home) .footer {
 /* Small filled dot by default — the outer element above only ever
    carries position (JS, every frame); this inner dot is what scales
    and grows a ring on hover, entirely via CSS so the two transforms
-   never fight. */
+   never fight. Opacity is in the transition list so shrinking away
+   for the "View Project" pill state (below) reads as a smooth
+   crossfade, not an instant cut. */
 .custom-cursor__dot {
   display:block;
   width:8px; height:8px;
@@ -1561,11 +1545,53 @@ body:has(.contact-section--home) .footer {
   box-shadow:0 0 0 0 rgba(65,68,107,0);
   transition:
     transform var(--dur-220) var(--ease-out-quart),
-    box-shadow var(--dur-260) var(--ease-expo);
+    box-shadow var(--dur-260) var(--ease-expo),
+    opacity var(--dur-220) var(--ease-out-quart);
 }
 .custom-cursor.is-hover .custom-cursor__dot {
   transform:scale(1.6);
   box-shadow:0 0 0 7px rgba(65,68,107,.16);
+}
+
+/* "View Project" pill — the dot transforms into this over a project
+   card instead of the two ever showing together (Cursor.jsx keeps
+   is-hover/is-project mutually exclusive). Same fill/text colors as
+   .btn--pr (Get in Touch) — var(--c-primary)/var(--c-on-accent) — so it
+   reads as the same UI language, not a new accent. Offset diagonally
+   from the outer element's own tracked point (which is centered on the
+   pointer) so the pointer hotspot never sits on top of the text; the
+   offset is a plain static translate, since the outer element is
+   already doing all the real position tracking every frame. This is
+   the single global cursor layer (position:fixed, mounted once in
+   layout.jsx, z-index:var(--z-cursor)) — never a per-card element, so
+   no card's own overflow:clip can ever touch it. */
+.custom-cursor__label {
+  position:absolute;
+  top:0; left:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.625rem 1.25rem;
+  border-radius:var(--r-full);
+  background:var(--c-primary);
+  color:var(--c-on-accent);
+  font-family:var(--f-body);
+  font-size:var(--fs-base);
+  font-weight:500;
+  white-space:nowrap;
+  opacity:0;
+  box-shadow:var(--sh-lift);
+  transform:translate(18px,18px) scale(.85);
+  transition:opacity var(--dur-220) var(--ease-out-quart), transform var(--dur-220) var(--ease-out-quart);
+}
+.custom-cursor.is-project .custom-cursor__dot {
+  opacity:0;
+  transform:scale(.4);
+}
+.custom-cursor.is-project .custom-cursor__label {
+  opacity:1;
+  transform:translate(18px,18px) scale(1);
+}
+@media(prefers-reduced-motion:reduce){
+  .custom-cursor__label { transition:none; }
 }
 /* Hide native cursor only when custom cursor is active */
 .has-custom-cursor,

@@ -108,7 +108,11 @@ export async function runLoader(loaderEl, { onComplete } = {}) {
  * needed there): name → headline lines (clip-reveal) → rotating word
  * → supporting text → scroll cue. Each beat is a subtle y+opacity
  * move; the headline also unmasks via clip-path for a quieter,
- * premium "rising into place" read instead of a plain fade.
+ * premium "rising into place" read instead of a plain fade. The
+ * `[data-hero-headline]` target is the CHILD `.hero__headline-inner`
+ * span, not the `.hero__headline-line` text container itself (which is
+ * just a plain overflow:hidden mask boundary with no fixed height) —
+ * clipping the text container directly clipped real glyph ink.
  *
  * @returns {Promise<() => void>} cleanup function
  */

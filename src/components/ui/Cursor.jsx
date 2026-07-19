@@ -3,12 +3,23 @@
 import { useRef, useEffect } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
+const INTERACTIVE = 'a, button, [role="button"], label, input, textarea, select';
+
 /**
  * Custom cursor — small filled dot, desktop / fine-pointer only.
  * Hides the native cursor via `.has-custom-cursor` on <html>.
  * Outer element (JS) only ever sets position (lerped for a smooth
- * trailing follow); the inner dot's scale/ring on hover is plain CSS
- * on `.is-hover`, so the two never fight over `transform`.
+ * trailing follow); the inner dot's scale/ring on hover, and the
+ * "View Project" pill's fade/scale, are plain CSS on `.is-hover`/
+ * `.is-project`, so none of them ever fight the position transform.
+ *
+ * This is the ONE global cursor layer for the whole site (mounted once
+ * in layout.jsx, `position:fixed`) — project cards don't render their
+ * own hover tag; they're just one more thing this component detects
+ * and switches its own state for, the same way it already does for
+ * generic interactive elements. `.is-project` and `.is-hover` are
+ * mutually exclusive (the project-card check runs first and always
+ * wins), so the dot and the pill never show at once.
  */
 export default function Cursor() {
   const cursorRef = useRef(null);
@@ -51,13 +62,19 @@ export default function Cursor() {
       rafId = requestAnimationFrame(render);
     };
 
-    // Delegate hover detection — ring/scale on any interactive element
-    const INTERACTIVE = 'a, button, [role="button"], label, input, textarea, select';
+    // Delegate hover detection. Project cards are checked first and
+    // exclusively — hovering one never also triggers the generic
+    // interactive ring, even though the card's own <a> would otherwise
+    // match INTERACTIVE too.
     const onOver = (e) => {
-      if (e.target.closest(INTERACTIVE)) {
-        cursor.classList.add('is-hover');
-      } else {
+      if (e.target.closest('.proj-card')) {
+        cursor.classList.add('is-project');
         cursor.classList.remove('is-hover');
+      } else if (e.target.closest(INTERACTIVE)) {
+        cursor.classList.add('is-hover');
+        cursor.classList.remove('is-project');
+      } else {
+        cursor.classList.remove('is-hover', 'is-project');
       }
     };
 
@@ -76,6 +93,7 @@ export default function Cursor() {
   return (
     <div ref={cursorRef} className="custom-cursor" aria-hidden="true">
       <span className="custom-cursor__dot" />
+      <span className="custom-cursor__label">View Project</span>
     </div>
   );
 }

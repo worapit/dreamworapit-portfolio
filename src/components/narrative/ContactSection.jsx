@@ -5,16 +5,23 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import WaterBackground from '../identity/WaterBackground';
 
 /**
- * @param {{ variant?: 'home' | 'compact' }} props
+ * @param {{ variant?: 'home' | 'compact'; hasSharedWater?: boolean }} props
  * - 'home': used on the home page — no water canvas of its own, the
  *   shared page-level WaterBackground (mounted once in page.jsx,
  *   position:fixed) already shows through its transparent background,
  *   continuous with Hero and Projects above it.
- * - 'compact': content-height CTA used on every other page, which has
- *   no page-level water canvas — keeps its own local WaterBackground.
+ * - 'compact': content-height CTA used on every other page. Keeps its
+ *   own local WaterBackground by default (for pages with no page-level
+ *   canvas) — pass hasSharedWater when the page already mounts its own
+ *   `<WaterBackground fixed />` (About, Work), so Contact doesn't spin
+ *   up a second, fully redundant WebGL context + render loop. Visually
+ *   identical either way: .contact-card's background is opaque, so the
+ *   local instance was only ever visible in the margins beside the
+ *   card — pixels the shared fixed canvas already covers.
  */
-export default function ContactSection({ variant = 'home' }) {
+export default function ContactSection({ variant = 'home', hasSharedWater = false }) {
   const isCompact      = variant === 'compact';
+  const ownsWater      = isCompact && !hasSharedWater;
   const sectionRef     = useRef(null);
   const headlineRef    = useRef(null);
   const availRef       = useRef(null);
@@ -69,11 +76,15 @@ export default function ContactSection({ variant = 'home' }) {
       id="contact"
       aria-labelledby="contact-title"
     >
-      {isCompact && (
+      {ownsWater && (
         <div className="contact-water-wrap" aria-hidden="true">
           <WaterBackground strength={0.72} />
         </div>
       )}
+      {/* Plain .wrap — same container, same max-width, same responsive
+          padding as Hero, so Contact's outer edges align with Hero's on
+          every page. The contact-card inside may still constrain its
+          own content width; only the outer wrap must match Hero. */}
       <div className="wrap">
         <div className="contact-card">
           <div className="g12">

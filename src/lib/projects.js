@@ -39,10 +39,13 @@ export const PROJECTS = [
       'Listing creation was unified across platforms, reducing agent context-switching between tools. The design system shipped with 40+ components, giving the team a consistent foundation that accelerated future feature development.',
   },
 
-  /* ── 2. Livinginsider | Design System ──────────────────────── */
+  /* ── 2. LV Design System (title renamed from "Livinginsider |
+     Design System" — Work page only; editorialMeta below still uses the
+     fuller name for the Home page's overlay text, deliberately not
+     part of this rename). ─────────────────────────────────────── */
   {
     slug: 'livinginsider-design-system',
-    title: 'Livinginsider | Design System',
+    title: 'LV Design System',
     showOnHome: true,
     workSection: 'product',
     category: 'PropTech',
@@ -79,7 +82,7 @@ export const PROJECTS = [
     showOnHome: true,
     workSection: 'product',
     category: 'SaaS',
-    company: 'Freelance Project',
+    company: 'Chiang Mai University',
     role: 'Product Designer',
     year: '2025',
     tools: ['Figma', 'Principle', 'Miro'],
@@ -171,7 +174,35 @@ export const PROJECTS = [
       '800+ users were onboarded without formal training sessions. Assessment submission became a structured guided workflow, and compliance reporting was consolidated from fragmented email chains into a single audit-ready system.',
   },
 
-  /* ── 6. Giftiny — work page only ────────────────────────────── */
+  /* ── 6. AI Search & AI Assistance — work page only, coming soon.
+     Product Work, not Case Studies. Not linked anywhere in the UI
+     (WorkCard renders a plain non-clickable div for status:'coming-soon'),
+     but still gets a static /work/[slug] route via getAllSlugs, so the
+     detail fields below stay valid rather than empty in case that URL is
+     ever hit directly. ─────────────────────────────────────────── */
+  {
+    slug: 'ai-search-ai-assistance',
+    title: 'AI Search & AI Assistance',
+    showOnHome: false,
+    workSection: 'product',
+    status: 'coming-soon',
+    category: 'AI Product',
+    company: 'Livinginsider',
+    role: 'Product Designer',
+    year: '2025',
+    tools: [],
+    tags: ['AI', 'Search', 'Assistance'],
+    shortDesc: 'Exploring how AI-powered search and assistance can make complex product discovery feel effortless.',
+    outcome: 'Case study coming soon.',
+    gradient: 'linear-gradient(135deg,#0A0A12 0%,#1A1A30 50%,#33336B 100%)',
+    icon: null,
+    overview: 'This case study is currently in progress and will be published soon.',
+    challenge: '',
+    process: [],
+    result: '',
+  },
+
+  /* ── 7. Giftiny — work page only ────────────────────────────── */
   {
     slug: 'giftiny',
     title: 'Giftiny',
@@ -202,37 +233,6 @@ export const PROJECTS = [
       'The platform achieved a clear separation between creator-facing complexity and buyer-facing simplicity. Production and fulfilment were abstracted entirely into the system workflow — neither side needed to understand the other\'s domain to complete their task.',
   },
 
-  /* ── 7. Robinhood Redesign — work page only ─────────────────── */
-  {
-    slug: 'robinhood-redesign',
-    title: 'Robinhood Redesign',
-    showOnHome: false,
-    workSection: 'case-study',
-    category: 'Food Delivery',
-    company: 'Product Redesign Concept',
-    role: 'Product Designer',
-    year: '2024',
-    tools: ['Figma', 'Maze', 'Miro'],
-    tags: ['Food Delivery', 'Redesign', 'UX Research'],
-    shortDesc:
-      'Reframed a drop-off problem as an architecture failure and redesigned the ordering flow around observed user intent.',
-    outcome: 'Reduced ordering friction by redesigning navigation architecture around user intent',
-    gradient: 'linear-gradient(135deg,#140303 0%,#340808 50%,#8B0E0E 100%)',
-    icon: null,
-    overview:
-      'Robinhood is a Thai food delivery platform. This product redesign concept was driven by user research that identified navigation architecture failures causing high-intent users to abandon the ordering flow before checkout.',
-    challenge:
-      'Initial analysis suggested the drop-off was a UI styling issue. User research revealed the real problem: discovery paths were burying high-intent users under irrelevant content, and the information architecture was not aligned with how users actually make ordering decisions.',
-    process: [
-      'Conducted 10 user interviews and 6 usability sessions with existing Robinhood users',
-      'Built a journey map revealing 4 decision moments where users lost ordering confidence',
-      'Redesigned the information architecture to prioritise intent-matching over algorithmic promotion',
-      'Prototyped and tested 3 navigation paradigms with real users to validate the architectural direction',
-    ],
-    result:
-      'The redesigned architecture reduced steps between search and checkout, improved food discovery confidence, and directly addressed the primary drop-off points identified during research — demonstrating that the problem was structural, not cosmetic.',
-  },
-
   /* ── 8. PixelParade — work page only ─────────────────────────── */
   {
     slug: 'pixelparade',
@@ -240,7 +240,7 @@ export const PROJECTS = [
     showOnHome: false,
     workSection: 'case-study',
     category: 'Digital Signage',
-    company: 'Personal Project',
+    company: 'Case Study',
     role: 'Product Designer',
     year: '2024',
     tools: ['Figma', 'FigJam', 'Storybook'],

@@ -1,8 +1,9 @@
 import { generateMeta } from '../lib/seo';
-import { PROJECTS } from '../lib/projects';
+import { PROJECTS, getProjectSectionId } from '../lib/projects';
 import Hero from '../components/identity/Hero';
 import ProjectCard from '../components/showcase/ProjectCard';
 import ProjectProgress from '../components/showcase/ProjectProgress';
+import ProjectSnap from '../components/showcase/ProjectSnap';
 import AllProjectsButton from '../components/showcase/AllProjectsButton';
 import ContactSection from '../components/narrative/ContactSection';
 import StackedReveal from '../components/layout/StackedReveal';
@@ -26,21 +27,18 @@ export default function HomePage() {
       <WaterBackground fixed />
 
       {/* ── HERO ── */}
-      <Hero />
+      <Hero firstProjectId={getProjectSectionId(HOME_PROJECTS[0].slug)} />
 
       {/* ── WORK → CONTACT (layered reveal) ── */}
       <AllProjectsButton />
+      <ProjectSnap projects={HOME_PROJECTS} />
       <StackedReveal>
         <section className="section work" id="work" aria-label="Selected Work">
-          <div className="wrap">
-            <div className="g12">
-              <div className="work-inner">
-                <div className="proj-list">
-                  {HOME_PROJECTS.map((project, i) => (
-                    <ProjectCard key={project.slug} {...project} featured={i === 0} />
-                  ))}
-                </div>
-              </div>
+          <div className="wrap wrap--projects">
+            <div className="proj-list">
+              {HOME_PROJECTS.map((project, i) => (
+                <ProjectCard key={project.slug} {...project} featured={i === 0} />
+              ))}
             </div>
           </div>
           <ProjectProgress projects={HOME_PROJECTS} />

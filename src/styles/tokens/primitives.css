@@ -84,13 +84,23 @@
 
   /* ── Layout ── */
   --nav-h:   64px;
-  --site-w:  1280px;
-  --col-w:   760px;
+  --hero-min-h: 100svh;        /* shared full-screen floor — every page's Hero uses this one value */
+  --site-w:  1280px;          /* default content width — Hero, the widest section */
+  --site-w-projects: 1120px;  /* denser/focused width — Featured Projects + Contact */
+  --col-w:   760px;           /* reading width — long-form text */
   --px:      80px;
   --px-md:   24px;
   --px-sm:   16px;
   --sec-py:  120px;
   --col-gap: clamp(1rem, 1.5vw, 1.5rem);
+
+  /* ── Chrome gutter — viewport-level UI (navbar, project indicator,
+     all-projects button), deliberately separate from --px/--site-w
+     above (the content grid). Full-bleed edge padding, not a centered
+     container. ── */
+  --chrome-gutter-sm: 16px;
+  --chrome-gutter-md: 20px;
+  --chrome-gutter:    48px;
 
   /* ── Spacing scale (4px base) ── */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;

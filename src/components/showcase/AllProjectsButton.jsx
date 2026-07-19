@@ -7,13 +7,21 @@ export default function AllProjectsButton() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Observe the first proj-section (not #work) so the button only
-    // appears when actual project cards are in view — not during the
-    // work section's top padding while the hero is still visible.
-    const firstCard = document.querySelector('.proj-section');
-    const contact   = document.getElementById('contact');
-    const hero      = document.getElementById('home');
-    if (!firstCard) return;
+    // Observe the single .proj-list wrapper around ALL featured cards,
+    // not each .proj-section individually. Watching 5 separate cards via
+    // `entries.some(e => e.isIntersecting)` is fragile: a callback batch
+    // only contains entries whose status just changed, so if "card N
+    // leaving" and "card N+1 entering" land in two separate batches
+    // (common transitioning between adjacent full-viewport sections),
+    // there's a frame where the lone entry says isIntersecting:false and
+    // the button incorrectly flickers hidden — the exact "disappears and
+    // reappears around project 4 or 5" bug. .proj-list is one continuous
+    // box spanning card 1's top to the last card's bottom, so it never
+    // has a leave/enter gap while scrolling through the middle.
+    const wrapper = document.querySelector('.proj-list');
+    const contact = document.getElementById('contact');
+    const hero    = document.getElementById('home');
+    if (!wrapper) return;
 
     let workVisible    = false;
     let contactVisible = false;
@@ -25,7 +33,7 @@ export default function AllProjectsButton() {
     const contactObs = new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; update(); }, { threshold: 0 });
     const heroObs    = new IntersectionObserver(([e]) => { heroVisible    = e.isIntersecting; update(); }, { threshold: 0 });
 
-    workObs.observe(firstCard);
+    workObs.observe(wrapper);
     if (contact) contactObs.observe(contact);
     if (hero)    heroObs.observe(hero);
 

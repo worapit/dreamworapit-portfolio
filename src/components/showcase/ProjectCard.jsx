@@ -11,45 +11,23 @@ export default function ProjectCard({
   title, editorialMeta, headline, slug, featured = false,
 }) {
   const cardRef   = useRef(null);
-  const artRef    = useRef(null);
   const prefersReduced = useReducedMotion();
 
+  // Flat one-time fade-up entrance — no scroll-scrubbed tilt/scale/rotate.
   useEffect(() => {
     if (prefersReduced || !cardRef.current) return;
     let cancelled = false;
-    const cleanups = [];
+    let cleanup = null;
 
-    import('../../styles/motion/scroll').then(({ cardScrub, fadeUp }) => {
+    import('../../styles/motion/scroll').then(({ fadeUp }) => {
       if (cancelled) return;
-      if (window.matchMedia('(max-width: 767px)').matches) {
-        fadeUp(cardRef.current, { y: 20, duration: 0.5 }).then(
-          (fn) => { cancelled ? fn() : cleanups.push(fn); },
-        );
-      } else {
-        cardScrub(cardRef.current, artRef.current).then(
-          (fn) => { cancelled ? fn() : cleanups.push(fn); },
-        );
-      }
+      fadeUp(cardRef.current, { y: 24, duration: 0.5 }).then(
+        (fn) => { cancelled ? fn() : (cleanup = fn); },
+      );
     });
 
-    return () => { cancelled = true; cleanups.forEach((fn) => fn()); };
+    return () => { cancelled = true; cleanup?.(); };
   }, [prefersReduced]);
-
-  // Proximity glow
-  useEffect(() => {
-    if (prefersReduced || typeof window === 'undefined') return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const card = cardRef.current;
-    if (!card) return;
-    const onMove = (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-    };
-    card.addEventListener('mousemove', onMove);
-    return () => card.removeEventListener('mousemove', onMove);
-  }, [prefersReduced]);
-
 
   const cardClass = ['proj-card', featured && 'proj-card--featured']
     .filter(Boolean).join(' ');
@@ -62,7 +40,7 @@ export default function ProjectCard({
           className="proj-card__link"
           aria-label={`View ${title} case study`}
         >
-          <div ref={artRef} className="proj-card__art">
+          <div className="proj-card__art">
             <div className="proj-card__art-inner">
               <ProjectPlaceholder size={36} />
             </div>
@@ -72,14 +50,11 @@ export default function ProjectCard({
               not a hover-only effect (unlike the old below-image layout). */}
           <div className="proj-card__shade" aria-hidden="true" />
 
-          {/* Proximity glow ring — masked to just the border stroke,
-              radial-gradient centered on --mx/--my (set on mousemove
-              above), visible only on hover/focus. */}
-          <div className="proj-card__glow" aria-hidden="true" />
-
           {/* Overlay content — title/meta + description bottom-left,
-              arrow bottom-right. Text is always visible; only the arrow
-              eases from subtle to full on hover. */}
+              arrow bottom-right. Fully static — the only hover feedback
+              anywhere on this card is the global cursor (Cursor.jsx)
+              becoming the "View Project" pill; nothing in the card
+              itself moves, scales, or changes on hover/focus. */}
           <div className="proj-card__content">
             <div className="proj-card__text">
               <p className="proj-card__meta">{editorialMeta || title}</p>

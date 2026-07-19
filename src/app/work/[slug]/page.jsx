@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }) {
       </div>
 
       {/* Content */}
-      <div className="wrap wrap--sm case-study__content">
+      <div className="wrap wrap--reading case-study__content">
 
         {/* Back link */}
         <Link href="/#work" className="btn btn-glass btn--sm case-study__back">

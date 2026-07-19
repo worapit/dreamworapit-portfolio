@@ -12,13 +12,11 @@ const NAV_LINKS = [
   { label: 'Resume', href: '/resume' },
 ];
 
-// Inner row — purely a flex layout (logo left, pill right) now that
-// the <nav> element itself (below) carries the max-width/centering/
-// padding, sharing .wrap's exact --site-w + --px-sm/md/px tokens so
-// the navbar's left/right edges land exactly where Hero's and
-// Contact's content does. This row never carries a background,
-// border, or shadow of its own — only the pill does (PILL_GLASS).
-const ROW_BASE = 'relative z-10 flex h-16 w-full items-center justify-between';
+// Inner row — layout (flex, space-between, full width) comes from
+// .nav-inner (globals.css); this only adds what that class doesn't
+// cover. Never carries a background, border, or shadow of its own —
+// only the pill does (PILL_GLASS).
+const ROW_BASE = 'nav-inner relative z-10 h-16';
 
 // The action pill — Work / About / theme toggle / Get in Touch. Hugs
 // its own content tightly (uniform 8px padding, not a wide asymmetric
@@ -118,15 +116,20 @@ export default function Nav() {
   return (
     <header role="banner">
       <nav
-        className="nav fixed left-1/2 top-[var(--nav-offset)] z-[100] w-full max-w-[var(--site-w)]
-                   -translate-x-1/2 px-[var(--px-sm)] md:px-[var(--px-md)] lg:px-[var(--px)]"
+        // Full viewport width at every breakpoint — not .wrap, no
+        // max-width cap, no centering. .nav-shell (globals.css) is the
+        // navbar's own chrome-level layout system: its padding-inline
+        // (--chrome-gutter*) is the only thing controlling how close the
+        // logo/pill sit to the screen edges, shared with .proj-progress
+        // and .all-projects-btn so all three align to one gutter. Hero/
+        // Projects/Work/Contact/Footer all stay on .wrap, untouched.
+        className="nav nav-shell fixed left-0 right-0 top-[var(--nav-offset)] z-[100]"
         role="navigation"
         aria-label="Main navigation"
       >
         {/* Alignment row — logo sits at its left edge, the pill at its
             right edge; the row itself is always transparent, at rest
-            and on scroll alike. Centering/max-width/padding all live on
-            <nav> above (same .wrap tokens as Hero/Contact), not here. */}
+            and on scroll alike. */}
         <div className={ROW_BASE}>
 
           {/* Logo — always left, links to Home. Never wrapped in the

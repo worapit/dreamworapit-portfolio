@@ -2,16 +2,38 @@
 
 import { useRef, useEffect } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import RotatingWord from './RotatingWord';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 
 /**
  * Hero section — full-viewport intro with loader-coordinated entrance.
  * Listens for the 'w0rapit:loaded' event dispatched by PageWrapper.
+ *
+ * @param {{ firstProjectId?: string }} props - DOM id of the first
+ *   Featured Project's section (page.jsx), used as both the "Featured
+ *   Work" link's real href and its click target.
  */
-export default function Hero() {
+export default function Hero({ firstProjectId }) {
   const prefersReduced = useReducedMotion();
   const indicatorRef = useRef(null);
+
+  // A single, explicit, click-triggered smooth scroll to Project 1 —
+  // the same scrollToCenter() helper ProjectProgress's dot clicks use
+  // (scroll.js). This is the only scroll behaviour in Featured Projects
+  // besides plain native scrolling: it doesn't lock input, doesn't
+  // intercept wheel/touch, and autoKill:true (inside scrollToCenter)
+  // means a genuine scroll/wheel input from the user cancels it
+  // immediately rather than fighting them.
+  function onFeaturedWorkClick(e) {
+    if (!firstProjectId) return;
+    const el = document.getElementById(firstProjectId);
+    if (!el) return;
+    e.preventDefault();
+    if (prefersReduced) {
+      el.scrollIntoView({ behavior: 'auto', block: 'center' });
+      return;
+    }
+    import('../../styles/motion/scroll').then(({ scrollToCenter }) => scrollToCenter(el));
+  }
 
   useEffect(() => {
     // Direct inline-style toggle (not a CSS class) — the entrance
@@ -91,34 +113,38 @@ export default function Hero() {
           canvas shows through continuously while scrolling. */}
       {/* Atmospheric background glows */}
       <div className="hero__bg" aria-hidden="true">
-        <div className="hero__glow-br" />
         <div className="hero__glow-tl" />
       </div>
 
       <div className="wrap hero__wrap">
-        <div className="g12">
-          <div className="hero__body">
+        <div className="hero__body">
 
             {/* 1. Name */}
             <div className="hero__identity" data-gsap="" data-hero-name="">
               <span className="hero__name">Worapit M.</span>
             </div>
 
-            {/* 2. Headline — two fixed lines; "digital" is a live word
-                carousel (digital/PropTech/EdTech). */}
+            {/* 2. Headline — two fixed lines, exact break preserved.
+                .hero__headline-line is a plain overflow:hidden mask
+                boundary only; the actual text + GSAP entrance (y/opacity/
+                clip-path) all live on the child .hero__headline-inner so
+                nothing ever clips against the text's own tight box. */}
             <h1 className="hero__h1" id="hero-h1">
-              <span className="hero__headline-line" data-gsap="" data-hero-headline="">
-                Creating <RotatingWord />
+              <span className="hero__headline-line">
+                <span className="hero__headline-inner" data-gsap="" data-hero-headline="">
+                  Creating digital
+                </span>
               </span>
-              <span className="hero__headline-line" data-gsap="" data-hero-headline="">
-                products that drive value.
+              <span className="hero__headline-line">
+                <span className="hero__headline-inner" data-gsap="" data-hero-headline="">
+                  products that drive value.
+                </span>
               </span>
             </h1>
 
             {/* 3. Supporting paragraph */}
             <p className="hero__support" data-gsap="" data-hero-role="">
-              Building experiences that balance user needs and business goals
-              through creative problem-solving.
+              Designing intuitive experiences for complex digital platforms.
             </p>
 
             {/* 4. Current role — "Livinginsider" is underlined and
@@ -132,16 +158,20 @@ export default function Hero() {
               <span className="hero__status-link" role="button">Livinginsider</span>.
             </p>
 
-          </div>
         </div>
       </div>
 
       {/* 5. Scroll cue — "Featured Work" label + a single chevron.
-          href="#work" + global scroll-behavior:smooth (html, see
-          globals.css) already smooth-scrolls to the Work section. */}
+          href targets the first project's actual section id (not
+          "#work", the wrapper section's top) so a plain anchor jump —
+          no JS at all — still lands in the right place if scrollToCenter
+          fails to load for some reason. onFeaturedWorkClick is what
+          makes it a smooth, centered scroll to Project 1 specifically;
+          every scroll after that is plain native scrolling. */}
       <a
         ref={indicatorRef}
-        href="#work"
+        href={firstProjectId ? `#${firstProjectId}` : '#work'}
+        onClick={onFeaturedWorkClick}
         className="hero__indicator"
         data-gsap=""
         data-hero-scroll=""

@@ -17,130 +17,102 @@ export async function getGSAP() {
   const { default: gsap } = await import('gsap');
   const { ScrollTrigger }  = await import('gsap/ScrollTrigger');
   gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ force3D: true }); // hardware-accelerated transforms for every scroll-driven effect that uses this loader
   return { gsap, ScrollTrigger };
 }
 
 /**
- * Fade + slide-up entrance triggered on scroll.
+ * GSAP + ScrollToPlugin + ScrollTrigger + a registered "pagerEase"
+ * CustomEase matching cubic-bezier(0.22,1,0.36,1) — the shared engine
+ * for everything that programmatically animates scrollY or reads
+ * scroll position on this site (a ProjectProgress dot click, the Hero
+ * "Featured Work" link, ProjectSnap's settle-to-nearest-card). Module-
+ * level cached promise — CustomEase.create is only ever called once no
+ * matter how many times this is awaited.
+ */
+let pagerGSAP = null;
+export function getPagerGSAP() {
+  if (!pagerGSAP) {
+    pagerGSAP = (async () => {
+      const { default: gsap }   = await import('gsap');
+      const { ScrollToPlugin }  = await import('gsap/ScrollToPlugin');
+      const { ScrollTrigger }   = await import('gsap/ScrollTrigger');
+      const { CustomEase }      = await import('gsap/CustomEase');
+      gsap.registerPlugin(ScrollToPlugin, ScrollTrigger, CustomEase);
+      CustomEase.create('pagerEase', 'M0,0,C0.22,1,0.36,1,1,1'); // cubic-bezier(0.22,1,0.36,1)
+      return { gsap, ScrollTrigger };
+    })();
+  }
+  return pagerGSAP;
+}
+
+/**
+ * Smoothly centers `el` in the viewport — used by a ProjectProgress dot
+ * click. `autoKill: true` (ScrollToPlugin's default) lets a genuine
+ * manual scroll/wheel input during the animation kill it immediately
+ * instead of fighting the user for the rest of its duration — an
+ * explicit click-to-navigate should never block real scroll input.
+ *
+ * @param {Element} el
+ * @param {{ duration?: number }} [opts]
+ * @returns {Promise<void>} resolves when the scroll animation completes
+ */
+export async function scrollToCenter(el, { duration = 0.85 } = {}) {
+  if (!el) return;
+  const { gsap } = await getPagerGSAP();
+  const r = el.getBoundingClientRect();
+  const targetY = r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;
+  const prevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto'; // CSS scroll-behavior:smooth fights a JS scrollTo loop
+  return new Promise((resolve) => {
+    gsap.to(window, {
+      scrollTo: { y: targetY },
+      duration,
+      ease: 'pagerEase',
+      onComplete() {
+        document.documentElement.style.scrollBehavior = prevBehavior;
+        resolve();
+      },
+    });
+  });
+}
+
+/**
+ * Fade + slide-up (+ optional scale) entrance triggered on scroll. Fires
+ * once (`once: true`) when the target enters the viewport and never
+ * touches scroll position again — no scrub, no ongoing scroll-linked
+ * update. `clearProps: 'transform'` on completion means nothing here
+ * ever fights a later CSS hover transform on the same element.
  *
  * @param {Element | Element[]} targets
- * @param {{ start?: string; y?: number; duration?: number; stagger?: number }} [opts]
+ * @param {{ start?: string; y?: number; scale?: number; duration?: number; ease?: string; stagger?: number }} [opts]
  * @returns {Promise<() => void>} cleanup
  */
 export async function fadeUp(targets, {
   start    = 'top 86%',
   y        = 28,
+  scale    = 1,
   duration = 0.6,
+  ease     = 'power2.out',
   stagger  = 0,
 } = {}) {
   const { gsap, ScrollTrigger } = await getGSAP();
   const els = Array.isArray(targets) ? targets : [targets];
   if (!els[0]) return () => {};
 
-  gsap.set(els, { opacity: 0, y });
+  gsap.set(els, { opacity: 0, y, scale });
 
   const trigger = ScrollTrigger.create({
     trigger: els[0],
     start,
     once: true,
     onEnter() {
-      gsap.to(els, { opacity: 1, y: 0, duration, stagger, ease: 'power2.out', clearProps: 'transform' });
+      gsap.to(els, { opacity: 1, y: 0, scale: 1, duration, stagger, ease, clearProps: 'transform' });
     },
   });
 
   return () => {
     trigger.kill();
     gsap.set(els, { clearProps: 'all' });
-  };
-}
-
-/**
- * Full enter → center → leave scrub for featured project cards.
- *
- * Three-phase motion linked to scroll position via scrub lag for
- * inertial smoothing. `lag` is seconds — how long the visual animation
- * takes to catch up to scroll progress:
- *
- *   entering  y:+35vh  scale:0.72  rotateZ:+3°  (below, tilted right)
- *   center    y:0      scale:1     rotateZ: 0°   (settled, full size)
- *   leaving   y:-30vh  scale:0.78  rotateZ:-2°  (above, tilted left)
- *
- * Also manages inner-image parallax: image drifts -24px→+24px and
- * settles from 1.05→1 scale as the card transits the viewport.
- *
- * `will-change` is set only while the trigger is active and cleared on
- * both enter and leave to avoid promoting layers unnecessarily.
- *
- * scrub is a number (lag in seconds), not `true` — GSAP smooths the
- * tween's catch-up to the scroll position instead of snapping 1:1 to
- * it, which is what gives the motion its soft, inertial feel. This
- * function itself is purely scroll-position-driven — no wheel/touch
- * listeners, no preventDefault — so it keeps working unmodified whether
- * the scroll position is moving via plain native scroll or an explicit
- * scrollIntoView/scrollTo call (e.g. ProjectProgress's dot nav): both
- * just move scrollY, and this only ever reacts to where scrollY
- * currently is.
- *
- * @param {Element}      target — .proj-card
- * @param {Element|null} artEl  — .proj-card__art (image parallax), or null
- * @param {{ lag?: number }} [opts]
- * @returns {Promise<() => void>} cleanup
- */
-export async function cardScrub(target, artEl, { lag = 0.5 } = {}) {
-  if (!target) return () => {};
-  const { gsap, ScrollTrigger } = await getGSAP();
-
-  // ponytail: use the parent proj-section (100vh) as trigger so the
-  // 50%-progress mark maps exactly to section-center = card-center = viewport-center.
-  const triggerEl = target.parentElement || target;
-
-  gsap.set(target, { transformOrigin: 'center center' });
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: triggerEl,
-      start: 'top bottom',
-      end:   'bottom top',
-      scrub: lag,
-      onToggleActive(self) {
-        target.style.willChange = self.isActive ? 'transform, opacity' : 'auto';
-      },
-    },
-  });
-
-  // Enter: arrives from below, tilted clockwise
-  tl.fromTo(target,
-    { y: '35vh', scale: 0.72, rotateZ: 3,  opacity: 0.85 },
-    { y: 0,      scale: 1,    rotateZ: 0,  opacity: 1,   ease: 'none', duration: 1 },
-  );
-  // Leave: exits upward, tilted counter-clockwise
-  tl.to(target,
-    { y: '-30vh', scale: 0.78, rotateZ: -2, opacity: 0.85, ease: 'none', duration: 1 },
-  );
-
-  // Inner image parallax
-  let imageTween = null;
-  if (artEl) {
-    imageTween = gsap.fromTo(artEl,
-      { y: -24, scale: 1.05 },
-      {
-        y: 24, scale: 1, ease: 'none',
-        scrollTrigger: {
-          trigger: triggerEl,
-          start: 'top bottom',
-          end:   'bottom top',
-          scrub: true,
-        },
-      },
-    );
-  }
-
-  return () => {
-    tl.scrollTrigger?.kill();
-    tl.kill();
-    imageTween?.scrollTrigger?.kill();
-    imageTween?.kill();
-    gsap.set(target, { clearProps: 'all' });
-    if (artEl) gsap.set(artEl, { clearProps: 'transform' });
   };
 }

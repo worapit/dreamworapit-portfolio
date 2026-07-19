@@ -9,7 +9,10 @@
    inline `style={{ paddingTop: 'var(--nav-h)' }}` copies. */
 .pg-top     { padding-top:var(--nav-h); }
 .wrap       { width:100%; max-width:var(--site-w); margin-inline:auto; padding-inline:var(--px-sm); }
-.wrap--sm   { max-width:var(--col-w); }
+/* Semantic width variants — always paired with the base .wrap above
+   (same centering/responsive padding), only max-width differs. */
+.wrap--reading  { max-width:var(--col-w); }          /* long-form text — resume, case-study body */
+.wrap--projects { max-width:var(--site-w-projects); } /* denser/focused — Featured Projects, Contact */
 /* Responsive padding — mobile:16px  tablet:24px  desktop:80px */
 @media(min-width:768px)  { .wrap { padding-inline:var(--px-md); } }
 @media(min-width:1024px) { .wrap { padding-inline:var(--px);    } }
