@@ -104,15 +104,15 @@ export async function runLoader(loaderEl, { onComplete } = {}) {
  * Hero section entrance — called after the loader exits.
  * Respects prefers-reduced-motion (caller should check).
  *
- * Six-beat sequence (nav/logo are already visible, no animation
- * needed there): name → headline lines (clip-reveal) → rotating word
- * → supporting text → scroll cue. Each beat is a subtle y+opacity
- * move; the headline also unmasks via clip-path for a quieter,
- * premium "rising into place" read instead of a plain fade. The
- * `[data-hero-headline]` target is the CHILD `.hero__headline-inner`
- * span, not the `.hero__headline-line` text container itself (which is
- * just a plain overflow:hidden mask boundary with no fixed height) —
- * clipping the text container directly clipped real glyph ink.
+ * Five-beat sequence (nav/logo are already visible, no animation
+ * needed there): name → headline lines (clip-reveal) → supporting text
+ * → scroll cue. Each beat is a subtle y+opacity move; the headline
+ * also unmasks via clip-path for a quieter, premium "rising into
+ * place" read instead of a plain fade. The `[data-hero-headline]`
+ * target is the CHILD `.hero__headline-inner` span, not the
+ * `.hero__headline-line` text container itself (which is just a plain
+ * overflow:hidden mask boundary with no fixed height) — clipping the
+ * text container directly clipped real glyph ink.
  *
  * @returns {Promise<() => void>} cleanup function
  */
@@ -122,7 +122,6 @@ export async function heroReveal() {
   // Set initial states (opacity:0 is already in CSS via .js [data-gsap]).
   gsap.set('[data-hero-name]',     { y: 16 });
   gsap.set('[data-hero-headline]', { y: 26, clipPath: 'inset(0% 0% 100% 0%)' });
-  gsap.set('[data-hero-word]',     { y: 10 });
   gsap.set('[data-hero-role]',     { y: 18 });
   gsap.set('[data-hero-scroll]',   { y:  8 });
 
@@ -133,7 +132,6 @@ export async function heroReveal() {
       opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)',
       duration: 0.64, stagger: 0.1, ease: 'power3.out',
     }, 0.14)
-    .to('[data-hero-word]',     { opacity: 1, y: 0, duration: 0.4 }, 0.62)
     .to('[data-hero-role]',     { opacity: 1, y: 0, duration: 0.48, ease: 'power2.out' }, 0.74)
     .to('[data-hero-scroll]',   { opacity: 1, y: 0, duration: 0.40 }, 0.92);
 
@@ -170,53 +168,5 @@ export async function magneticButton(el, { maxX = 8, maxY = 4 } = {}) {
     el.removeEventListener('mousemove', onMove);
     el.removeEventListener('mouseleave', onLeave);
     gsap.set(el, { x: 0, y: 0 });
-  };
-}
-
-/**
- * Water-droplet cursor repulsion for the Hero background — droplets
- * within `radius` of the cursor ease away from it (gsap.quickTo, same
- * technique as magneticButton above), settling back to rest once the
- * cursor moves on. Only ever touches `.hero__droplet-inner` elements —
- * the ambient upward float lives on their parent `.hero__droplet` via
- * a separate CSS animation, so the two never fight over transform.
- *
- * @param {HTMLElement} container — wraps the `.hero__droplet` spans
- * @param {{ radius?: number; maxOffset?: number }} [opts]
- * @returns {Promise<() => void>} cleanup
- */
-export async function dropletRepulsion(container, { radius = 140, maxOffset = 16 } = {}) {
-  if (!container || typeof window === 'undefined') return () => {};
-  const { default: gsap } = await import('gsap');
-
-  const inners = Array.from(container.querySelectorAll('.hero__droplet-inner'));
-  if (!inners.length) return () => {};
-
-  const setters = inners.map((el) => ({
-    x: gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' }),
-    y: gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' }),
-  }));
-
-  const onMove = (e) => {
-    inners.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      const dx = (r.left + r.width / 2) - e.clientX;
-      const dy = (r.top + r.height / 2) - e.clientY;
-      const dist = Math.hypot(dx, dy);
-      if (dist < radius && dist > 0.01) {
-        const strength = (1 - dist / radius) * maxOffset;
-        setters[i].x((dx / dist) * strength);
-        setters[i].y((dy / dist) * strength);
-      } else {
-        setters[i].x(0);
-        setters[i].y(0);
-      }
-    });
-  };
-
-  document.addEventListener('mousemove', onMove, { passive: true });
-  return () => {
-    document.removeEventListener('mousemove', onMove);
-    gsap.set(inners, { clearProps: 'transform' });
   };
 }

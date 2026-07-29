@@ -5,9 +5,9 @@ const esc = (s) =>
 
 export async function POST(req) {
   try {
-    const { name, email, company, projectType, budget, message } = await req.json();
+    const { name, email, timeline, budget, scope } = await req.json();
 
-    if (!name?.trim() || !email?.trim() || !message?.trim()) {
+    if (!name?.trim() || !email?.trim() || !scope?.trim()) {
       return NextResponse.json({ error: 'Please fill in all required fields.' }, { status: 400 });
     }
 
@@ -32,13 +32,12 @@ export async function POST(req) {
         <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">
           <tr><td style="padding:4px 12px 4px 0;color:#666;font-weight:600">Name</td><td>${esc(name)}</td></tr>
           <tr><td style="padding:4px 12px 4px 0;color:#666;font-weight:600">Email</td><td>${esc(email)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0;color:#666;font-weight:600">Company</td><td>${esc(company) || '—'}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0;color:#666;font-weight:600">Project Type</td><td>${esc(projectType) || '—'}</td></tr>
+          <tr><td style="padding:4px 12px 4px 0;color:#666;font-weight:600">Timeline</td><td>${esc(timeline) || '—'}</td></tr>
           <tr><td style="padding:4px 12px 4px 0;color:#666;font-weight:600">Budget</td><td>${esc(budget) || '—'}</td></tr>
         </table>
         <hr style="margin:16px 0;border:none;border-top:1px solid #eee"/>
-        <h3 style="font-family:sans-serif;font-size:14px;font-weight:600;margin-bottom:8px">Message</h3>
-        <p style="font-family:sans-serif;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#333">${esc(message)}</p>
+        <h3 style="font-family:sans-serif;font-size:14px;font-weight:600;margin-bottom:8px">Scope</h3>
+        <p style="font-family:sans-serif;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#333">${esc(scope)}</p>
       `,
     });
 

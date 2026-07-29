@@ -37,12 +37,15 @@
 /* Section header */
 .sec-hd { margin-bottom:clamp(2.5rem,4vw,4rem); }
 
+/* Responsive: 12px mobile, 13px tablet, 14px desktop — tracking eased
+   off slightly at the top of that range so 14px doesn't read too wide. */
 .eyebrow {
-  display:inline-flex; align-items:center; gap:.625rem;
-  font-size:.6875rem; font-weight:700; letter-spacing:.10em; text-transform:uppercase;
+  display:block;
+  font-size:.75rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
   color:var(--tx-2); margin-bottom:.875rem;
 }
-.eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--c-accent); }
+@media(min-width:768px){ .eyebrow { font-size:.8125rem; letter-spacing:.08em; } }
+@media(min-width:1024px){ .eyebrow { font-size:.875rem; letter-spacing:.07em; } }
 
 .sec-title {
   font-size:clamp(1.875rem,3.8vw,2.5rem); font-weight:700;

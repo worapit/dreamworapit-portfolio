@@ -86,23 +86,24 @@
   --thumb-from: rgba(17,21,31,0);
   --thumb-to:   rgba(17,21,31,0.88);
 
+  /* Card-thumbnail placeholder — WorkCard/ProjectCard/MoreProjects all
+     sit a permanent dark scrim + white text over their art (a photo
+     vignette, same in both themes, same as --thumb-to above). The
+     placeholder art underneath has to stay just as dark regardless of
+     site theme, or light mode gets a jarring white-to-black seam where
+     the scrim starts — so this is deliberately NOT overridden in
+     dark.css, unlike --c-placeholder-bg/fg below. */
+  --c-thumb-bg: #161B29;
+  --c-thumb-fg: rgba(255,255,255,0.18);
+
   /* ── Tag backgrounds ── */
   --tag-a-bg: rgba(65,68,107,0.08);
   --tag-m-bg: var(--frost-300);
 
-  /* ── Placeholder art (no real image yet) ── */
+  /* ── Placeholder art (no real image yet, no dark scrim over it —
+     About/MyStock's MediaPlaceholder) ── */
   --c-placeholder-bg: var(--frost-200);
   --c-placeholder-fg: var(--slate-300);
-
-  /* ── Avatar accents ── */
-  --c-avatar-purple:        var(--violet-500);
-  --c-avatar-purple-bg:     rgba(139,111,199,.10);
-  --c-avatar-purple-bg-lt:  rgba(139,111,199,.08);
-  --c-avatar-purple-border: rgba(139,111,199,.22);
-  --c-avatar-teal:          #5E7052;
-  --c-avatar-teal-bg:       rgba(122,140,110,.10);
-  --c-avatar-teal-bg-lt:    rgba(122,140,110,.08);
-  --c-avatar-teal-border:   rgba(122,140,110,.22);
 
   /* ── Text-on-accent (button/arrow glyphs over a solid/colored fill) ── */
   --c-on-accent: #fff;

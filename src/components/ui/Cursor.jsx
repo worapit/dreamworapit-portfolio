@@ -67,7 +67,7 @@ export default function Cursor() {
     // interactive ring, even though the card's own <a> would otherwise
     // match INTERACTIVE too.
     const onOver = (e) => {
-      if (e.target.closest('.proj-card')) {
+      if (e.target.closest('.proj-card, .work-card__link:not(.work-card__link--disabled)')) {
         cursor.classList.add('is-project');
         cursor.classList.remove('is-hover');
       } else if (e.target.closest(INTERACTIVE)) {

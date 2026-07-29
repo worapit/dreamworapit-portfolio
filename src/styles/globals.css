@@ -10,6 +10,17 @@
 @import './tokens/component.css';
 @import './utilities.css';
 
+/* Mobile: same glass look, cheaper blur radius, in both themes.
+   backdrop-filter cost scales with blur radius, and every glass panel
+   (nav pill, contact pill, footer icons) recomputes it every frame the
+   water canvas behind it repaints — on phone GPUs that's the actual
+   scroll-jank source, not the WebGL shader itself. Placed after the
+   dark.css import so it wins the cascade tie against
+   [data-theme="dark"] (equal specificity to :root; last rule wins). */
+@media(max-width:767px) {
+  :root { --glass-blur: blur(10px) saturate(1.4); }
+}
+
 /* 1b. Tiempos Text — commercial licence required (Klim Type Foundry)
    Place woff2 files in /public/fonts/:
    TiemposText-Regular.woff2 · TiemposText-Semibold.woff2 · TiemposText-Bold.woff2 */
@@ -81,6 +92,13 @@ html {
   scroll-behavior:smooth;
   scroll-padding-top:calc(var(--nav-total-h) + 1rem);
   -webkit-text-size-adjust:100%;
+  /* proximity (never mandatory — same reasoning as the horizontal
+     carousel: mandatory fights an in-progress gesture). A no-op on
+     every page that has no scroll-snap-align target; .more-projects
+     is currently the only one, so this only ever engages on project
+     pages, gently settling the "Explore more of my work" section into
+     full view once you scroll close to it. */
+  scroll-snap-type:y proximity;
 }
 body {
   font-family:var(--f-body);
@@ -249,6 +267,12 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   box-shadow:var(--glass-highlight), var(--glow-m), 0 8px 28px rgba(17,21,31,0.12);
   transform:translateY(-2px);
 }
+@media(max-width:767px) {
+  .btn-glass:hover {
+    backdrop-filter:blur(12px) saturate(1.5);
+    -webkit-backdrop-filter:blur(12px) saturate(1.5);
+  }
+}
 
 /* 6.5 ── WaterBackground canvas. Default (compact usage, e.g. the
    inner-page Contact sections) is position:absolute, matching its own
@@ -335,32 +359,9 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 @media(max-width:1024px){
   .hero__headline-inner { white-space:normal; }
 }
-/* Supporting paragraph — same typography as status, sits between h1 and status */
-.hero__support {
-  margin-top:1.5rem;
-  font-size:var(--fs-xl); /* 18px */
-  font-weight:500; letter-spacing:.01em; line-height:1.5;
-  color:var(--tx-3);
-}
-/* Status line — plain text, no chrome (not a tag/chip/pill) */
-.hero__status {
-  margin-top:.5rem; /* 8px gap after support paragraph — tight but not touching */
-  font-size:var(--fs-xl); /* 18px */
-  font-weight:500; letter-spacing:.01em; line-height:1.5;
-  color:var(--tx-3);
-  text-decoration:none; cursor:default;
-}
-/* "Livinginsider" — underlined, prepared as a future link (no routing yet) */
-.hero__status-link {
-  text-decoration:underline;
-  text-decoration-color:var(--tx-3);
-  text-underline-offset:2px;
-  cursor:pointer;
-  transition:text-decoration-color var(--dur-220) var(--ease-std);
-}
-.hero__status-link:hover {
-  text-decoration-color:var(--c-accent);
-}
+/* Availability pill under the headline — .contact-avail supplies the
+   liquid-glass chrome; this just positions it under the h1. */
+.hero__avail { margin-top:1.5rem; }
 
 /* Scroll cue — "Featured Work" label, centered, over a single chevron.
    A larger invisible hit area (padding) keeps it comfortably clickable
@@ -383,7 +384,10 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 }
 .hero__indicator-chevron {
   color:var(--tx-2); opacity:.7;
-  animation:heroChevronLoop 2.2s ease-in-out infinite;
+  /* Two bounces (~4.4s), not an infinite loop — a quiet nudge toward
+     "scroll here", not a forever-attention-grabbing motion. Settles on
+     the keyframe's own 0%/100% resting state once done. */
+  animation:heroChevronLoop 2.2s ease-in-out 2;
   transition:color var(--dur-240) var(--ease-std), opacity var(--dur-240) var(--ease-std);
 }
 .hero__indicator:hover .hero__indicator-label,
@@ -492,15 +496,17 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 }
 .proj-card__art-inner {
   position:absolute; inset:0;
-  background:var(--c-placeholder-bg);
+  background:var(--c-thumb-bg);
 }
 
-/* Placeholder — centered icon + label */
+/* Placeholder — centered icon + label. Always sits under a permanent
+   dark shade (.proj-card__shade below), so this uses the theme-
+   independent --c-thumb-fg, not --c-placeholder-fg. */
 .proj-placeholder {
   position:absolute; inset:0;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:.75rem;
-  color:var(--c-placeholder-fg);
+  color:var(--c-thumb-fg);
   pointer-events:none; user-select:none;
 }
 .proj-placeholder__label {
@@ -656,6 +662,29 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   .proj-progress__dot::before { transition:none; }
 }
 
+/* Hover/focus label — only present on CaseStudySectionProgress's dots
+   (Home's ProjectProgress renders plain buttons with no such child, so
+   this never appears there). Floats to the left of the dot so it never
+   gets clipped by the viewport's right edge. */
+.proj-progress__tooltip {
+  position:absolute; right:calc(100% + .625rem); top:50%;
+  transform:translateY(-50%) translateX(4px);
+  white-space:nowrap;
+  font-size:var(--fs-xs); font-weight:600; color:var(--c-on-accent);
+  background:var(--c-primary); border-radius:var(--r-full);
+  padding:.3rem .7rem;
+  opacity:0; pointer-events:none;
+  transition:opacity var(--dur-220) var(--ease-std), transform var(--dur-220) var(--ease-std);
+}
+.proj-progress__dot:hover .proj-progress__tooltip,
+.proj-progress__dot:focus-visible .proj-progress__tooltip {
+  opacity:1;
+  transform:translateY(-50%) translateX(0);
+}
+@media(prefers-reduced-motion:reduce){
+  .proj-progress__tooltip { transition:none; }
+}
+
 /* ── All Projects button — fixed bottom-right, visible only while
    inside #work and before #contact (mirrors proj-progress logic). ── */
 .all-projects-btn {
@@ -680,37 +709,6 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 @media(max-width:767px) { .all-projects-btn { display:none; } }
 @media(max-width:1023px) { .all-projects-btn { bottom:32px; right:var(--chrome-gutter-md); } }
 @media(prefers-reduced-motion:reduce) { .all-projects-btn { transition:none; } }
-
-/* 10. Testimonials — .testi-card, rendered by Testimonial.jsx, used in
-   About's static grid (.testi-grid, section 14). */
-.testi-card {
-  background:var(--s1); border:var(--bw-1) solid var(--bd-2);
-  border-radius:var(--r-2xl); padding:1.875rem;
-  display:flex; flex-direction:column; gap:1.5rem;
-  position:relative; height:100%;
-  transition:border-color var(--dur-250), box-shadow var(--dur-250);
-  will-change:transform;
-}
-.testi-card:hover { border-color:var(--bd-a); box-shadow:var(--glow-s); }
-.testi-card__qmark {
-  position:absolute; top:1.125rem; right:1.5rem;
-  font-family:var(--f-display); font-size:var(--fs-3xl); line-height:1;
-  color:var(--bd-2); font-weight:800; user-select:none; pointer-events:none;
-}
-.testi-card__quote { font-size:var(--fs-md); line-height:1.78; color:var(--tx-2); position:relative; z-index:var(--z-1); }
-.testi-card__author { display:flex; align-items:center; gap:.875rem; margin-top:auto; }
-.testi-card__avatar {
-  width:42px; height:42px; border-radius:var(--r-circle); flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  font-size:var(--fs-sm); font-weight:700; border:var(--bw-1) solid transparent;
-}
-.av-blue   { background:var(--tag-a-bg); color:var(--tx-2); border-color:var(--bd-a); }
-.av-purple { background:var(--c-avatar-purple-bg); color:var(--c-avatar-purple); border-color:var(--c-avatar-purple-border); }
-.av-teal   { background:var(--c-avatar-teal-bg); color:var(--c-avatar-teal); border-color:var(--c-avatar-teal-border); }
-[data-theme="light"] .av-purple { background:var(--c-avatar-purple-bg-lt); }
-[data-theme="light"] .av-teal   { background:var(--c-avatar-teal-bg-lt); }
-.testi-card__name { font-size:var(--fs-base); font-weight:600; color:var(--tx-1); font-family:var(--f-display); }
-.testi-card__role { font-size:var(--fs-sm); color:var(--tx-3); }
 
 /* ═══════════════════════════════════════════════════
    11. Contact section
@@ -832,6 +830,15 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   overflow:hidden;
   opacity:0; pointer-events:none; /* GSAP sets pointer-events:auto on open */
 }
+@media(max-width:767px) {
+  /* Full-viewport scrim over the still-animating water canvas — the
+     single most expensive blur on the page since it's the whole
+     screen, not a small pill. */
+  .cmodal-bg {
+    backdrop-filter:blur(8px) saturate(1.3);
+    -webkit-backdrop-filter:blur(8px) saturate(1.3);
+  }
+}
 
 /* Panel — 100vw bottom sheet, slides up from below */
 .cmodal {
@@ -927,7 +934,6 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 .cmodal__field { display:flex; flex-direction:column; gap:.375rem; }
 .cmodal__label { font-size:var(--fs-sm); font-weight:500; color:var(--tx-2); }
 .cmodal__input,
-.cmodal__select,
 .cmodal__textarea {
   font-family:var(--f-body); font-size:var(--fs-md); color:var(--tx-1);
   background:var(--s1);
@@ -940,19 +946,10 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
 .cmodal__input::placeholder,
 .cmodal__textarea::placeholder { color:var(--tx-4); }
 .cmodal__input:focus-visible,
-.cmodal__select:focus-visible,
 .cmodal__textarea:focus-visible { outline:none; border-color:var(--c-accent); }
-.cmodal__select { appearance:none; -webkit-appearance:none; cursor:pointer; }
 .cmodal__textarea { resize:vertical; min-height:110px; }
-/* Custom select wrapper with chevron */
-.cmodal__sel-wrap {
-  position:relative;
-}
-.cmodal__sel-wrap .cmodal__select { padding-right:2.5rem; }
-.cmodal__chevron {
-  position:absolute; right:.875rem; top:50%; transform:translateY(-50%);
-  pointer-events:none; color:var(--tx-3);
-}
+/* Submit button hugs its own text instead of filling the form's width. */
+.cmodal__form > .btn { align-self:flex-start; }
 /* Toast notifications */
 .cmodal__toast {
   display:flex; align-items:center; gap:.5rem;
@@ -986,10 +983,6 @@ button { cursor:pointer; font-family:var(--f-body); background:none; border:none
   margin-top:1.5rem;
   text-align:center;
 }
-
-/* Hide manual <br> below 860px so text wraps naturally on mobile */
-.contact-br--hide-mobile            { display:none; }
-@media(min-width:860px) { .contact-br--hide-mobile { display:inline; } }
 
 /* ── Availability tag — static liquid-glass pill ── */
 .contact-avail {
@@ -1121,7 +1114,7 @@ body:has(.contact-section--home) .footer {
 }
 .work-divider__label {
   flex-shrink:0;
-  font-size:.6875rem; font-weight:700; letter-spacing:.10em; text-transform:uppercase;
+  font-size:1.125rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   color:var(--tx-2);
 }
 
@@ -1149,23 +1142,23 @@ body:has(.contact-section--home) .footer {
   border:var(--bw-1) solid var(--bd-1);
   text-decoration:none; color:inherit;
   background:var(--s1);
-  transition:box-shadow var(--dur-320) var(--ease-std), border-color var(--dur-320) var(--ease-std);
 }
 [data-theme="dark"] .work-card__link { border-color:rgba(255,255,255,0.06); }
-.work-card__link:hover,
-.work-card__link:focus-visible {
-  border-color:var(--bd-2);
-  box-shadow:var(--card-hover-shadow);
-}
 
+/* 4-6px drift + clarity/contrast lift on the art, not a scale/zoom.
+   Overscan inset (-6px) so the drift never reveals an edge against
+   the card's own rounded corners; the parent link's overflow:hidden
+   does the actual clipping. */
 .work-card__art {
-  position:absolute; inset:0;
-  width:100%; height:100%;
-  background:var(--c-placeholder-bg);
-  transition:transform var(--dur-xslow) var(--ease-expo);
+  position:absolute; inset:-6px;
+  background:var(--c-thumb-bg);
+  transition:transform var(--dur-xslow) var(--ease-std), filter var(--dur-xslow) var(--ease-std);
 }
 .work-card__link:hover .work-card__art,
-.work-card__link:focus-visible .work-card__art { transform:scale(1.03); }
+.work-card__link:focus-visible .work-card__art {
+  transform:translateY(-5px);
+  filter:brightness(1.06) contrast(1.06);
+}
 
 /* Bottom gradient — transparent at the top, dark at the bottom, just
    enough to keep the always-visible title/meta readable over any image */
@@ -1175,11 +1168,24 @@ body:has(.contact-section--home) .footer {
   display:flex; align-items:flex-end; justify-content:space-between;
   gap:1rem;
   padding:1.25rem 1.5rem;
-  transition:background var(--dur-350) var(--ease-std);
 }
-.work-card__link:hover .work-card__overlay,
-.work-card__link:focus-visible .work-card__overlay {
-  background:linear-gradient(to top, var(--thumb-to) 0%, rgba(17,21,31,.68) 45%, transparent 80%);
+/* Desktop only — the card reads as pure image until you engage with
+   it; title/meta hidden until hover/focus. Tablet and mobile keep the
+   text always visible, since neither reliably has hover. Same rule
+   everywhere .work-card__link is used (Work page grid, the Explore
+   More Work carousel) — one component, one behavior. */
+@media(min-width:1024px){
+  .work-card__overlay {
+    opacity:0;
+    transition:opacity var(--dur-320) var(--ease-std);
+  }
+  .work-card__link:hover .work-card__overlay,
+  .work-card__link:focus-visible .work-card__overlay {
+    opacity:1;
+  }
+}
+@media(min-width:1024px) and (prefers-reduced-motion:reduce){
+  .work-card__overlay { transition:none; }
 }
 
 .work-card__overlay-text {
@@ -1200,7 +1206,8 @@ body:has(.contact-section--home) .footer {
   color:rgba(237,241,247,.72);
 }
 
-/* Corner arrow — hidden until hover/focus, fades in and slides up slightly */
+/* Corner arrow — hidden until hover/focus, fades in and slides up
+   slightly while also swapping to the accent color. */
 .work-card__arrow {
   display:flex; align-items:center; justify-content:center;
   flex-shrink:0; width:2.25rem; height:2.25rem;
@@ -1208,20 +1215,22 @@ body:has(.contact-section--home) .footer {
   color:rgba(237,241,247,.95);
   background:rgba(237,241,247,.14);
   opacity:0; transform:translateY(6px);
-  transition:opacity var(--dur-320) var(--ease-std), transform var(--dur-320) var(--ease-std);
+  transition:opacity var(--dur-320) var(--ease-std), transform var(--dur-320) var(--ease-std),
+             background var(--dur-320) var(--ease-std), color var(--dur-320) var(--ease-std);
 }
 .work-card__link:hover .work-card__arrow,
 .work-card__link:focus-visible .work-card__arrow {
   opacity:1; transform:translateY(0);
+  background:var(--c-accent); color:var(--c-on-accent);
 }
 
 /* Coming-soon card — visible and polished, but inert: plain div (not a
-   link), so it never gets the hover-scale/border/shadow treatment above
-   in the first place from an interaction standpoint; these overrides
-   just neutralise the shared .work-card__link hover rules (same
-   specificity, later in source order wins) for the rare case a mouse
-   rests over it. Opacity is only slightly reduced and the overlay tint
-   is a neutral wash — not a heavy disabled gray. */
+   link), so it never gets the hover treatment above in the first place
+   from an interaction standpoint; these overrides just neutralise the
+   shared .work-card__link hover rules (same specificity, later in
+   source order wins) for the rare case a mouse rests over it. Opacity
+   is only slightly reduced and the overlay tint is a neutral wash —
+   not a heavy disabled gray. */
 .work-card__link--disabled {
   cursor:default;
 }
@@ -1235,22 +1244,9 @@ body:has(.contact-section--home) .footer {
   background:rgba(120,124,138,.10);
   pointer-events:none;
 }
-.work-card__link--disabled:hover,
-.work-card__link--disabled:focus-visible {
-  border-color:var(--bd-1);
-  box-shadow:none;
-}
-[data-theme="dark"] .work-card__link--disabled:hover,
-[data-theme="dark"] .work-card__link--disabled:focus-visible {
-  border-color:rgba(255,255,255,0.06);
-}
 .work-card__link--disabled:hover .work-card__art,
 .work-card__link--disabled:focus-visible .work-card__art {
-  transform:none;
-}
-.work-card__link--disabled:hover .work-card__overlay,
-.work-card__link--disabled:focus-visible .work-card__overlay {
-  background:linear-gradient(to top, var(--thumb-to) 0%, rgba(17,21,31,.55) 38%, transparent 75%);
+  transform:none; filter:none;
 }
 
 .work-card__badge {
@@ -1267,32 +1263,46 @@ body:has(.contact-section--home) .footer {
   .work-card__overlay,
   .work-card__arrow,
   .work-card__link { transition:none; }
-  .work-card__link:hover .work-card__art { transform:none; }
+  .work-card__link:hover .work-card__art,
+  .work-card__link:focus-visible .work-card__art { transform:none; filter:none; }
 }
 
 /* ═══════════════════════════════════════════════════
    13b. Case study page (/work/[slug])
 ═══════════════════════════════════════════════════ */
-.case-study__hero {
-  width:100%; aspect-ratio:21/9; position:relative; overflow:hidden;
-}
-.case-study__hero-pattern { position:absolute; inset:0; opacity:.07; }
-.case-study__hero-icon {
-  position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:center;
-}
 .case-study__content { padding-block:clamp(3rem,8vw,6rem); }
-.case-study__back { margin-bottom:2.5rem; display:inline-flex; }
-.case-study__header { margin-bottom:3rem; }
-.case-study__tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
-.case-study__title {
-  font-family:'Tiempos Text', Georgia, 'Times New Roman', serif;
-  font-size:clamp(2rem,4vw,3rem); font-weight:400;
-  letter-spacing:-.02em; margin-bottom:1rem; line-height:1.15;
+/* .wrap's own padding-inline (80px at this breakpoint) was eating
+   into the already-narrow 760px reading column, leaving only 600px
+   for actual text. The column is already capped and centered by
+   max-width:var(--col-w) + margin-inline:auto, so it doesn't need its
+   own gutter on top of that once there's room to spare — mobile/
+   tablet keep .wrap's padding (16px/24px), where the box is closer to
+   full viewport width and still needs breathing room from the edge. */
+@media(min-width:1024px){
+  .case-study__content { padding-inline:0; }
 }
-.case-study__meta-row { display:flex; flex-wrap:wrap; gap:.375rem; align-items:center; }
-.case-study__role { font-size:var(--fs-base); color:var(--tx-2); margin-right:.5rem; }
-.case-study__outcome { margin-bottom:3rem; max-width:320px; }
+
+/* Meta row — Timeline/Tools as a row of cards right under the hero,
+   replacing the old plain title+tags header. Wraps to multiple lines
+   below the row's own min-card-width on narrow viewports. */
+.case-study-meta {
+  display:flex; flex-wrap:wrap; gap:1rem;
+  margin-bottom:clamp(2.5rem,5vw,4rem);
+}
+.case-study-meta__card {
+  flex:1 1 160px;
+  background:var(--s2);
+  border:var(--bw-1) solid var(--bd-1);
+  border-radius:var(--r-3xl);
+  padding:1.25rem 1.5rem;
+}
+.case-study-meta__label {
+  font-size:var(--fs-xs); font-weight:600; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--tx-3);
+  margin-bottom:.5rem;
+}
+.case-study-meta__value { font-size:var(--fs-base); font-weight:600; color:var(--tx-1); line-height:1.4; }
+
 .case-study__section { margin-bottom:2.5rem; }
 .case-study__section-title { font-size:var(--fs-2xl); font-weight:700; margin-bottom:.875rem; }
 .case-study__section-body { font-size:var(--fs-lg); color:var(--tx-2); line-height:1.78; }
@@ -1300,24 +1310,248 @@ body:has(.contact-section--home) .footer {
 .case-study__process-title { font-size:var(--fs-2xl); font-weight:700; margin-bottom:1rem; }
 .case-study__process-list { padding-left:1.5rem; display:flex; flex-direction:column; gap:.75rem; }
 .case-study__process-item { font-size:var(--fs-lg); color:var(--tx-2); line-height:1.7; }
-.case-study__next {
-  margin-top:4rem; padding-top:2.5rem; border-top:var(--bw-1) solid var(--bd-1);
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+
+/* Gray mockup images inside a section — every /work/[slug] page uses
+   these now, not just MyStock. Single big 16:9 shot, or a 4:3 pair
+   side by side. */
+.case-study__mock { margin-top:2rem; width:100%; }
+.case-study__mock .media-placeholder { aspect-ratio:16/9; }
+.case-study__mock-grid {
+  margin-top:2rem;
+  display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;
+}
+.case-study__mock-grid .media-placeholder { aspect-ratio:4/3; }
+@media(max-width:639px){ .case-study__mock-grid { grid-template-columns:1fr; } }
+
+/* ═══════════════════════════════════════════════════
+   13c. Case study hero — the shared scroll-expanding hero every
+   /work/[slug] page uses (CaseStudyHero.jsx, MyStock included),
+   driven by useScrollExpandHero. Reuses .media-placeholder
+   (MediaPlaceholder.jsx) rather than inventing parallel styles.
+═══════════════════════════════════════════════════ */
+
+/* ── Scroll-expanding hero — useScrollExpandHero tweens width/height/
+   border-radius on .case-study-hero__card and y/opacity on
+   .case-study-hero__meta during a short pinned scrub; these rules are
+   only the resting (pre-scroll / reduced-motion) state. overflow:hidden
+   on the section guards against the card's own 100vw end-width ever
+   causing horizontal scroll.
+   .case-study-hero__meta is position:absolute, NOT a flex sibling of
+   the card — it has to be out of flow, otherwise its own (still fully
+   occupied) layout box keeps competing with the card for space inside
+   the pinned section's fixed-height box, and the card can never
+   actually reach its full end height no matter what the tween targets
+   (found this the hard way: opacity/transform don't free up layout
+   space, only removing the element from flow does). The card is
+   centered by the section's own flex centering once meta is out of
+   the way. ── */
+.case-study-hero {
+  position:relative;
+  min-height:100svh;
+  display:flex; align-items:center; justify-content:center;
+  padding-top:var(--nav-total-h);
+  overflow:hidden;
+}
+.case-study-hero__meta {
+  position:absolute; top:calc(var(--nav-total-h) + clamp(1rem,3vw,2rem));
+  left:clamp(1.5rem,5vw,4rem); right:clamp(1.5rem,5vw,4rem);
+  max-width:54rem; z-index:1;
+}
+.case-study-hero__eyebrow {
+  font-family:var(--f-body); font-size:clamp(.8125rem,1.1vw,.9375rem);
+  font-weight:500; color:var(--tx-3); margin-bottom:.625rem;
+}
+.case-study-hero__title {
+  font-family:var(--f-display);
+  font-size:clamp(1.375rem,2.6vw,2rem); font-weight:700;
+  letter-spacing:-.02em; color:var(--tx-1); line-height:1.15;
+}
+.case-study-hero__card {
+  position:relative;
+  width:52vw; aspect-ratio:16/10;
+  border-radius:var(--r-3xl);
+  border:var(--bw-1) solid var(--bd-2);
+  overflow:hidden;
+}
+.case-study-hero__card .media-placeholder { height:100%; border:none; border-radius:0; }
+@media(max-width:767px){
+  .case-study-hero__card { width:92vw; }
+}
+
+/* ── MyStock-only intro — short description ahead of the shared
+   Overview/Challenge/Result body, sitting in the same reading-width
+   column as every other project page (no separate grid or sticky nav
+   anymore — layout matches the plain template). The full headline
+   sentence runs big in the hero above instead of repeating here. ── */
+.mystock-desc { font-size:var(--fs-lg); color:var(--tx-2); line-height:1.78; margin-bottom:2.5rem; }
+
+/* ═══════════════════════════════════════════════════
+   13d. More Projects carousel (MoreProjects.jsx) — dropped into
+   every /work/[slug] page (both the plain template and MyStock's)
+   right before the Contact CTA, filling at least one viewport and
+   vertically centered so it reads as its own complete section, not a
+   footnote. Cards are plain <WorkCard>, completely unmodified — this
+   block never touches .work-card* itself, only builds the rail shell
+   around it. .more-projects__card's width formula below deliberately
+   mirrors .work-grid's own column math (13b, above: same --site-w,
+   same --px/--px-md/--px-sm breakpoints, same 32px gap, same
+   639px/1024px column-count breakpoints) so a card here is pixel-
+   identical to its Work-page counterpart at any viewport width,
+   instead of an independently-tuned size.
+
+   .more-projects__track is the real native scroll container at every
+   breakpoint (overflow-x:auto) — trackpad/touch/shift+wheel all just
+   work. Prev/Next and the post-scroll settle both animate that same
+   real scrollLeft via GSAP ScrollToPlugin (getPagerGSAP, scroll.js) —
+   not a transform-only fake carousel, and not raw
+   `gsap.to(el,{scrollLeft})`, which doesn't reliably drive a live
+   scroll position.
+═══════════════════════════════════════════════════ */
+.more-projects {
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-block:clamp(3rem,6vw,5rem);
+  scroll-snap-align:start;
+}
+
+.more-projects__head { margin-bottom:clamp(2rem,4vw,3rem); }
+.more-projects__title {
+  font-family:'Tiempos Text', Georgia, serif;
+  font-size:clamp(1.75rem,3.2vw,2.75rem);
+  font-weight:400; letter-spacing:-.02em;
+  color:var(--tx-1); line-height:1.2;
+  margin-top:.5rem;
+}
+
+/* Full-bleed — breaks out of .wrap's max-width so the track can reach
+   the right edge of the screen; only this element clips (never the
+   section or page). */
+.more-projects__viewport {
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  overflow:hidden;
+}
+
+/* The actual native scroller. `proximity`, never `mandatory` — the
+   latter forces a snap resolution on every micro-pause mid-gesture,
+   which reads as "stuck"/fighting the swipe on real trackpads (found
+   the hard way in an earlier pass at this component). `overscroll-
+   behavior-x:contain` stops a scroll-past-the-edge gesture here from
+   also triggering the browser's back/forward swipe navigation.
+   padding-inline-start pins the first card to the same content inset
+   the heading above uses; padding-inline-end is the (smaller) chrome
+   gutter, giving the very last card some breathing room at the
+   viewport edge without capping how far the track can reach. */
+.more-projects__track {
+  --gap:1rem;
+  --carousel-content-inset:calc(max(var(--px-sm), calc((100vw - var(--site-w)) / 2 + var(--px-sm))) - var(--gap));
+  --carousel-end-inset:calc(var(--chrome-gutter-sm) - var(--gap));
+  display:flex;
+  gap:var(--gap);
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  touch-action:pan-x pan-y;
+  scroll-snap-type:x proximity;
+  padding-block:.5rem;
+}
+.more-projects__track::-webkit-scrollbar { display:none; }
+
+@media(min-width:768px){
+  .more-projects__track {
+    --gap:1.25rem;
+    --carousel-content-inset:calc(max(var(--px-md), calc((100vw - var(--site-w)) / 2 + var(--px-md))) - var(--gap));
+    --carousel-end-inset:calc(var(--chrome-gutter-md) - var(--gap));
+  }
+}
+@media(min-width:1024px){
+  .more-projects__track {
+    --gap:2rem;
+    --carousel-content-inset:calc(max(var(--px), calc((100vw - var(--site-w)) / 2 + var(--px))) - var(--gap));
+    --carousel-end-inset:calc(var(--chrome-gutter) - var(--gap));
+  }
+}
+
+/* Real flex children, not padding — padding-inline-start on a
+   scrolling flex container isn't reliably part of the visible content
+   at scrollLeft:0 across browsers (confirmed here: the browser was
+   silently starting the scroll already past it). A spacer is
+   unambiguous — it's just another child, always onscreen at rest. */
+.more-projects__spacer { flex:0 0 auto; }
+/* scroll-snap-align:start here too — without it, the browser's own
+   initial snap resolution treats the first *card* (the nearest actual
+   snap target) as the resting position and silently scrolls past this
+   spacer before first paint, defeating the whole offset. */
+.more-projects__spacer--start { flex-basis:max(0px, var(--carousel-content-inset)); scroll-snap-align:start; }
+.more-projects__spacer--end { flex-basis:max(0px, var(--carousel-end-inset)); }
+/* The first real card would otherwise carry its own scroll-snap-align
+   too (every .more-projects__card does, further down), sitting just
+   one `gap` after the spacer's own snap point above — two valid start
+   targets only a few px apart. Any organic scroll (trackpad/touch)
+   that settles between them can resolve to the card's point instead of
+   the spacer's, resting the rail flush against the viewport edge
+   instead of aligned under the heading. Removing it here leaves the
+   spacer as the only snap target for "the start", so that's the only
+   place a scroll gesture can ever rest before the second card. */
+.more-projects__spacer--start + .more-projects__card { scroll-snap-align:none; }
+
+/* Card width — same formula .work-grid uses to size .work-card__link,
+   just replicated in calc() form since this rail lives outside .wrap
+   entirely. WorkCard's own aspect-ratio (globals.css 13b, untouched)
+   turns this width into the exact same height it has on /work. */
+.more-projects__card {
+  --wc-container:min(100vw, var(--site-w));
+  flex:0 0 auto;
+  width:calc(var(--wc-container) - 2 * var(--px-sm));
+  min-width:0;
+  scroll-snap-align:start;
+}
+@media(min-width:640px) and (max-width:767px){
+  .more-projects__card { width:calc((var(--wc-container) - 2 * var(--px-sm) - 32px) / 2); }
+}
+@media(min-width:768px) and (max-width:1023px){
+  .more-projects__card { width:calc((var(--wc-container) - 2 * var(--px-md) - 32px) / 2); }
+}
+@media(min-width:1024px){
+  .more-projects__card { width:calc((var(--wc-container) - 2 * var(--px) - 64px) / 3); }
+}
+
+/* Controls — own .wrap row below the rail, right-aligned to the same
+   content edge the heading uses on the left. */
+.more-projects__controls { display:flex; gap:.75rem; justify-content:flex-end; margin-top:clamp(1.25rem,2.5vw,2rem); }
+.more-projects__btn {
+  display:flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border-radius:var(--r-circle);
+  border:var(--bw-1) solid var(--bd-2);
+  background:var(--s2); color:var(--tx-1);
+  cursor:pointer;
+  transition:background var(--dur-base) var(--ease-std), border-color var(--dur-base) var(--ease-std), opacity var(--dur-base) var(--ease-std);
+}
+.more-projects__btn:hover:not(:disabled) { background:var(--s3); border-color:var(--bd-1); }
+.more-projects__btn:focus-visible { outline:2px solid var(--c-accent); outline-offset:2px; }
+.more-projects__btn:disabled { opacity:.35; cursor:not-allowed; }
+
+@media(prefers-reduced-motion:reduce){
+  .more-projects__btn { transition:none; }
 }
 
 /* ═══════════════════════════════════════════════════
    14. About page (/about) — "who Dream is", not a second résumé.
-   Reuses existing tokens/components throughout: .sec-title (the
-   Testimonials heading), .testi-card (Testimonial.jsx), and
-   --c-placeholder-bg/fg (.media-placeholder, same gray as
-   .proj-placeholder on Work). No new colors.
+   Reuses existing tokens/components throughout: --c-placeholder-bg/fg
+   (.media-placeholder, same gray as .proj-placeholder on Work). No
+   new colors. No water canvas on this page (see about/page.jsx) — a
+   flat var(--bg) shows through everywhere except the Contact CTA,
+   which mounts its own local water instance.
 ═══════════════════════════════════════════════════ */
 .about-pg { padding-bottom:140px; }
 
 /* ── Reusable gray mock (MediaPlaceholder.jsx) ──────────────────── */
 .media-placeholder {
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:.625rem;
+  position:relative;
   width:100%;
   border-radius:var(--r-2xl);
   border:var(--bw-1) solid var(--bd-2);
@@ -1325,52 +1559,247 @@ body:has(.contact-section--home) .footer {
   color:var(--c-placeholder-fg);
   overflow:hidden;
 }
+/* Same flex centering the outer box used to do itself — split out so
+   About's scroll motion can translate just this layer (parallax)
+   without moving the card's own border/background. */
+.media-placeholder__content {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.625rem;
+  width:100%; height:100%;
+}
 .media-placeholder__label {
   font-size:var(--fs-xs); font-weight:600; letter-spacing:.10em; text-transform:uppercase;
   text-align:center; padding-inline:1rem;
 }
-
-/* ── Hero — two-column; text left (~55%), portrait right (~45%). Same
-   height recipe as Home's .hero, sharing the --hero-min-h token (not a
-   second hardcoded value) so both feel equal at any viewport: same
-   min-height, same padding-top:var(--nav-total-h) navbar clearance,
-   same padding-bottom, same svh-based mobile handling (no mobile-only
-   override — matches Home exactly at every breakpoint). No divider —
-   .about-pg__body below supplies its own spacing before Creative
-   Playground. ── */
-.about-hero {
-  position:relative;
-  min-height:var(--hero-min-h);
-  display:grid; grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:clamp(2.5rem,5vw,4.5rem);
-  padding-top:var(--nav-total-h);
-  padding-bottom:clamp(3rem,8vw,5rem);
-  margin-bottom:clamp(3rem,5vw,5rem);
+/* Transparent no-op by default — About's motion fades this in/out for
+   the "film developing" reveal; every other caller never touches it. */
+.media-placeholder__overlay {
+  position:absolute; inset:0;
+  background:#0a0a0a;
+  opacity:0;
+  pointer-events:none;
 }
-/* Same corner radius as .proj-card (Work), not the smaller default
-   .media-placeholder radius — this is the one placeholder on the page
-   meant to read as a real, prominent portrait rather than a small mock. */
-.about-hero__portrait.media-placeholder { border-radius:var(--r-3xl); }
+
+/* ── Hero — heading spans the full hero width on its own row (so it
+   never has to share width with the object the way the previous
+   layout did); below it, a row with the Dream Archive object fixed at
+   400px on the left and the intro paragraphs filling the rest on the
+   right. ── */
+.about-hero {
+  /* Same padding-top as .work-pg__hd — <main> now carries .pg-top (the
+     same var(--nav-h) clearance Work's <main> uses), so this only
+     needs to match .work-pg__hd's own additional padding, giving both
+     pages' content the same top position when switching tabs. Bottom
+     padding kept deliberately small — the gallery grid below should
+     peek into the first screen as a "there's more" cue, not sit
+     entirely below the fold. */
+  padding-top:clamp(2.5rem,6vw,4rem);
+  padding-bottom:clamp(1rem,2vw,1.5rem);
+}
+/* More breathing room on desktop specifically. */
+@media(min-width:1024px){
+  .about-hero { padding-bottom:var(--sp-16); }
+}
+.about-hero__heading { margin-bottom:clamp(2rem,4vw,3rem); }
 .about-hero__title {
   font-family:'Tiempos Text', Georgia, serif;
-  font-size:clamp(2.25rem,4vw,3.125rem);
+  font-size:clamp(2.5rem,4.5vw,4rem);
   font-weight:400; letter-spacing:-.02em;
   color:var(--tx-1); line-height:1.15;
   margin-top:.5rem;
 }
-.about-hero__lede {
-  font-size:1.125rem; color:var(--tx-2); line-height:1.75;
-  max-width:46ch; margin-top:1rem;
+
+.about-hero__row {
+  display:grid;
+  grid-template-columns:400px 1fr;
+  column-gap:var(--sp-12); row-gap:var(--sp-8);
+  align-items:start;
 }
-/* Extra breathing room between the two hero paragraphs specifically —
-   bigger than the 1rem above (heading→first paragraph) so they read as
-   two separate thoughts instead of one continuous block. */
-.about-hero__lede + .about-hero__lede { margin-top:28px; }
-.about-hero__media { align-self:center; }
-@media(max-width:900px){
-  .about-hero { grid-template-columns:1fr; }
-  .about-hero__media { max-width:320px; }
+/* Tighter gap by default (paragraphs 2 & 3 — the "outside of work"
+   pair — read as one connected thought); the 1st paragraph gets its
+   own larger margin-top on the sibling after it, since it's a
+   separate topic (professional identity) from the two that follow. */
+.about-hero__paragraphs { display:flex; flex-direction:column; gap:.75rem; }
+.about-hero__paragraphs .about-hero__lede:nth-child(2) { margin-top:1rem; }
+.about-hero__lede { font-size:1.125rem; color:var(--tx-2); line-height:1.75; max-width:620px; }
+
+/* Object first in the DOM, so it stays on top when stacked.
+   1150, not the usual 767 — measured directly: below ~1145px the
+   paragraph column (400px camera + gap eating into the row's width)
+   gets narrow enough to wrap onto extra lines and grow taller than
+   the camera (up to 86px over at 1024px); at 1150px+ it already fits
+   with room to spare (confirmed down to 1145px). Stacking clears the
+   side-by-side height comparison entirely rather than chasing it with
+   ever-tighter paragraph spacing. Re-measure before changing this
+   number — it's a measured constraint, not a stylistic choice. */
+@media(max-width:1149px){
+  .about-hero__row { grid-template-columns:1fr; }
+  .about-hero__object { max-width:400px; }
+}
+
+/* ── Dream Archive — the Hero's original interactive object (an
+   invented half-frame-camera-style device, not a real product and not
+   a portrait). Fixed hardware palette (graphite / warm silver /
+   off-white) regardless of site theme — a physical object doesn't
+   recolor for dark mode, same reasoning the printable résumé's fixed
+   black-on-white palette used earlier this project. Pure HTML/CSS +
+   inline SVG glyphs; the grain texture is a tiny inline feTurbulence
+   SVG data-URI, not an image asset. ── */
+.dream-archive {
+  width:100%; max-width:400px; /* must match .about-hero's fixed right-column width above */
+  border-radius:var(--r-3xl);
+  background:linear-gradient(155deg,#232323 0%,#141414 60%,#0d0d0d 100%);
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.4), 0 2px 10px rgba(0,0,0,.18);
+  overflow:hidden;
+  font-family:var(--f-body);
+  transition:transform var(--dur-slow) var(--ease-std), box-shadow var(--dur-slow) var(--ease-std);
+}
+.dream-archive:hover {
+  transform:translateY(-6px);
+  box-shadow:0 32px 56px -20px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.2);
+}
+[data-theme="dark"] .dream-archive {
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07), 0 2px 10px rgba(0,0,0,.3);
+}
+[data-theme="dark"] .dream-archive:hover {
+  box-shadow:0 32px 56px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.09), 0 4px 14px rgba(0,0,0,.35);
+}
+@media(prefers-reduced-motion:reduce){
+  .dream-archive { transition:none; }
+  .dream-archive:hover { transform:none; }
+}
+
+/* Top plate — warm brushed silver: lens, engraved brand, status LED */
+.dream-archive__top {
+  display:flex; align-items:center; gap:.875rem;
+  padding:.875rem 1.125rem;
+  background:linear-gradient(170deg,#d8d4cb 0%,#bcb7ac 55%,#a8a399 100%);
+  border-bottom:1px solid rgba(0,0,0,.18);
+}
+.dream-archive__lens {
+  position:relative; flex-shrink:0;
+  width:2.25rem; height:2.25rem; border-radius:var(--r-circle);
+  background:radial-gradient(circle at 35% 30%,#3a3a3a,#0a0a0a 70%);
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.35), inset 0 1px 2px rgba(255,255,255,.08);
+}
+.dream-archive__lens-ring { position:absolute; inset:3px; border-radius:50%; border:1px solid rgba(255,255,255,.12); }
+.dream-archive__lens-glass {
+  position:absolute; top:22%; left:26%; width:30%; height:30%; border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);
+}
+.dream-archive__brand { display:flex; flex-direction:column; gap:.125rem; margin-right:auto; }
+.dream-archive__brand-title {
+  font-size:.6875rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:#3a3730;
+}
+.dream-archive__brand-sub {
+  font-size:.5625rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
+  color:rgba(58,55,48,.55);
+}
+.dream-archive__led {
+  flex-shrink:0; width:6px; height:6px; border-radius:50%;
+  background:#f2efe8;
+  box-shadow:0 0 4px 1px rgba(255,255,255,.6);
+}
+
+/* Main chassis — matte black; viewer label, screen, switch + bolt */
+.dream-archive__body { display:flex; align-items:stretch; gap:.75rem; padding:1rem; }
+.dream-archive__viewer-label {
+  flex-shrink:0;
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-size:.5625rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.28);
+  padding-block:.25rem;
+}
+
+.dream-archive__screen {
+  position:relative; flex:1 1 auto; min-width:0;
+  aspect-ratio:4/3;
+  border-radius:var(--r-xl);
+  padding:6px; /* off-white bezel thickness */
+  background:#e9e6de;
+  overflow:hidden; /* clips the 300%-wide sliding track to the bezel */
+}
+.dream-archive__frame-index {
+  position:absolute; top:.75rem; left:.75rem; z-index:2;
+  font-size:.6875rem; font-weight:600; letter-spacing:.04em;
+  color:rgba(255,255,255,.75);
+}
+.dream-archive__track {
+  display:flex; width:300%; height:100%;
+  border-radius:calc(var(--r-xl) - 6px); overflow:hidden;
+  transition:transform var(--dur-xslow) var(--ease-std);
+}
+.dream-archive__frame {
+  position:relative; flex:0 0 calc(100% / 3);
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(155deg,#8a8d92 0%,#6b6e73 55%,#54565a 100%);
+}
+/* Minimal film grain — an inline feTurbulence filter, not an image. */
+.dream-archive__frame-grain {
+  position:absolute; inset:0;
+  opacity:.5; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.dream-archive__frame-label {
+  position:relative; z-index:1;
+  font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:rgba(255,255,255,.65);
+}
+
+.dream-archive__switch {
+  position:relative; flex-shrink:0; width:1.125rem;
+  display:flex; flex-direction:column; align-items:center; gap:.25rem;
+  padding-top:.25rem;
+}
+.dream-archive__switch-knob {
+  width:.875rem; height:.875rem; border-radius:50%;
+  background:linear-gradient(160deg,#d8d4cb,#a8a399);
+  box-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.dream-archive__switch-label { font-size:.5rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.3); }
+.dream-archive__switch-label--off { color:rgba(255,255,255,.16); }
+.dream-archive__bolt { flex-shrink:0; align-self:center; margin-top:auto; color:rgba(255,255,255,.3); }
+
+/* Bottom control bar — same warm silver as the top plate */
+.dream-archive__bottom {
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  padding:.75rem 1.125rem;
+  background:linear-gradient(190deg,#d8d4cb 0%,#bcb7ac 55%,#a8a399 100%);
+  border-top:1px solid rgba(0,0,0,.18);
+}
+.dream-archive__frame-count,
+.dream-archive__collection {
+  font-size:.5625rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+  color:rgba(58,55,48,.65); line-height:1.4;
+}
+.dream-archive__collection { text-align:right; }
+.dream-archive__controls { display:flex; align-items:center; gap:.625rem; }
+.dream-archive__btn {
+  display:flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%;
+  border:none; outline:none; cursor:pointer; flex-shrink:0;
+  background:linear-gradient(165deg,#efece5,#c7c2b7);
+  color:#3a3730;
+  box-shadow:0 1px 2px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform var(--dur-fast) var(--ease-std), box-shadow var(--dur-fast) var(--ease-std);
+}
+.dream-archive__btn:hover { box-shadow:0 2px 4px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.4); }
+.dream-archive__btn:active { transform:translateY(1px) scale(.96); box-shadow:inset 0 1px 3px rgba(0,0,0,.25); }
+.dream-archive__btn:focus-visible { outline:2px solid rgba(58,55,48,.6); outline-offset:2px; }
+.dream-archive__dots { display:flex; align-items:center; gap:.3125rem; }
+.dream-archive__dot { width:5px; height:5px; border-radius:50%; background:rgba(58,55,48,.3); transition:width var(--dur-fast) var(--ease-std); }
+.dream-archive__dot--active { background:#3a3730; width:14px; border-radius:3px; }
+
+@media(prefers-reduced-motion:reduce){
+  .dream-archive__track,
+  .dream-archive__btn,
+  .dream-archive__dot { transition:none; }
+}
+
+@media(max-width:479px){
+  .dream-archive__brand-sub,
+  .dream-archive__viewer-label { display:none; }
 }
 
 .about-pg__body {
@@ -1378,85 +1807,32 @@ body:has(.contact-section--home) .footer {
   gap:clamp(3.5rem,6vw,5.5rem);
 }
 .about-section { display:flex; flex-direction:column; gap:1.75rem; }
-.about-section__head { display:flex; flex-direction:column; gap:1rem; max-width:640px; }
-.about-pg__section-label {
-  font-size:var(--fs-xs); font-weight:700; letter-spacing:.10em;
-  text-transform:uppercase; color:var(--tx-2);
-}
-/* Section heading — Creative Playground / Outside of Work. A real
-   heading (not the small uppercase eyebrow above) now that each
-   section reads text→heading→description before the imagery. */
-.about-section__title {
-  font-size:clamp(1.5rem,2.4vw,1.875rem); font-weight:600; letter-spacing:-.01em;
-  color:var(--tx-1); line-height:1.3;
-}
-.about-section__lede { font-size:1.125rem; color:var(--tx-2); line-height:1.75; }
-.about-pg__prose { display:flex; flex-direction:column; gap:1rem; }
-.about-pg__prose p { font-size:1.125rem; color:var(--tx-2); line-height:1.8; }
 
-/* ── Two-column editorial sections (Creative Playground, Outside of
-   Work) — image-first: roughly a 2:3 text:image split so the mock
-   image carries noticeably more visual weight than the copy. Text
-   top-aligns to the image's top edge (align-items:start) rather than
-   centering against it. Text first in source order, so mobile stacking
-   already puts text before visuals with no extra rule needed. ── */
-.about-two-col {
-  display:grid; grid-template-columns:2fr 3fr;
-  align-items:start;
-  gap:clamp(2.5rem,5vw,4.5rem);
-}
-@media(max-width:900px){ .about-two-col { grid-template-columns:1fr; } }
-
-/* ── Supporting 2-col mock grid — 4 placeholders, used below Creative
-   Playground's main image and beside Outside of Work's text. ── */
+/* ── Media gallery — Creative Playground + Outside of Work merged
+   into one image-only grid, no headings/copy: 4 columns x 2 rows on
+   desktop/tablet, 2 columns x 4 rows on mobile. ── */
 .outside-grid {
-  display:grid; grid-template-columns:repeat(2,1fr);
+  display:grid; grid-template-columns:repeat(4,1fr);
   gap:.75rem;
 }
-
-/* ── 04 Testimonials — static grid (About), replaces the old
-   auto-scrolling carousel entirely. .testi-card itself is unchanged. ── */
-.testi-grid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:1.25rem;
+@media(max-width:767px){
+  .outside-grid { grid-template-columns:repeat(2,1fr); }
 }
-@media(max-width:1023px){ .testi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:639px){ .testi-grid { grid-template-columns:1fr; } }
-
-/* ═══════════════════════════════════════════════════
-   14b. Résumé page (/resume) — was 100% inline styles,
-   bypassing every token; rebuilt as the same kind of BEM block as
-   .about-pg/.case-study so it shares one consistent heading voice,
-   spacing rhythm, and type scale with the rest of the site.
-═══════════════════════════════════════════════════ */
-.resume-pg__content { padding-block:clamp(3rem,8vw,6rem); }
-.resume-pg__header {
-  margin-bottom:3rem; padding-bottom:2rem;
-  border-bottom:var(--bw-1) solid var(--bd-2);
+/* Shadow-only hover feedback — no transform here on purpose: these
+   cards get their own scroll-driven reveal/rotation from
+   AboutPageMotion.jsx (inline transform), and the cards must stay
+   stationary on hover (only the inner .media-placeholder__content
+   layer ever moves, for the internal parallax). Same shadow token
+   Work's cards use on hover (--card-hover-shadow). */
+.outside-grid__item {
+  transition:box-shadow var(--dur-slow) var(--ease-std);
 }
-.resume-pg__title {
-  font-family:'Tiempos Text', Georgia, 'Times New Roman', serif;
-  font-size:clamp(2rem,4vw,3rem); font-weight:400;
-  letter-spacing:-.02em; line-height:1.15; margin-bottom:.75rem;
+.outside-grid__item:hover {
+  box-shadow:var(--card-hover-shadow);
 }
-.resume-pg__role { font-size:1.0625rem; color:var(--tx-2); margin-bottom:1.5rem; }
-.resume-pg__links { display:flex; flex-wrap:wrap; gap:.625rem; }
-.resume-pg__section { margin-bottom:3rem; }
-.resume-pg__section-title { font-size:var(--fs-xl); font-weight:700; margin-bottom:1.5rem; color:var(--tx-1); }
-.resume-pg__exp-list { display:flex; flex-direction:column; gap:2.5rem; }
-.resume-pg__exp-item { display:grid; grid-template-columns:1fr auto; gap:1rem; }
-.resume-pg__exp-role { font-size:var(--fs-lg); font-weight:700; color:var(--tx-1); margin-bottom:.25rem; }
-.resume-pg__exp-company { font-size:var(--fs-base); color:var(--tx-2); font-weight:600; margin-bottom:.75rem; }
-.resume-pg__exp-desc { font-size:var(--fs-base); color:var(--tx-2); margin-bottom:.75rem; line-height:1.7; }
-.resume-pg__exp-highlights { padding-left:1rem; display:flex; flex-direction:column; gap:.25rem; }
-.resume-pg__exp-highlight { font-size:var(--fs-ssm); color:var(--tx-3); }
-.resume-pg__exp-period { font-size:var(--fs-sm); color:var(--tx-3); font-weight:500; white-space:nowrap; }
-.resume-pg__skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.5rem; }
-.resume-pg__skill-cat {
-  font-size:var(--fs-2xs); font-weight:700; letter-spacing:.10em;
-  text-transform:uppercase; color:var(--tx-3); margin-bottom:.625rem;
+@media(prefers-reduced-motion:reduce){
+  .outside-grid__item { transition:none; }
 }
-.resume-pg__skill-tags { display:flex; flex-wrap:wrap; gap:.375rem; }
 
 /* ═══════════════════════════════════════════════════
    15. Create page (/create)
@@ -1601,3 +1977,23 @@ body:has(.contact-section--home) .footer {
   .loader,.nav,.hamburger,.hero__indicator{ display:none!important; }
   body{ background:#fff!important; color:#000!important; }
 }
+
+/* ── /resume-print — a document, not a page. Same :has() technique as
+   the home-page Footer overlay above: the global chrome (Nav, Footer,
+   custom cursor, loader) is rendered once in layout.jsx with no way to
+   know which route it's on, so this detects the resume page's own
+   .resume-print marker instead of needing route-aware logic in each
+   of those components. Unconditional (not just @media print) — a
+   human previewing this route in a normal browser tab should see the
+   same clean, chrome-free document Playwright captures, not the site
+   shell around it. !important is deliberate: this must always win
+   over each component's own base display, regardless of specificity
+   creep elsewhere later. ── */
+body:has(.resume-print) header[role="banner"],
+body:has(.resume-print) .loader,
+body:has(.resume-print) .custom-cursor,
+body:has(.resume-print) .footer,
+body:has(.resume-print) .skip-link {
+  display:none !important;
+}
+body:has(.resume-print) { background:#fff; }

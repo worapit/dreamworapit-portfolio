@@ -23,8 +23,6 @@ export const PROJECTS = [
     shortDesc:
       'Simplified property listing workflows across web and mobile while building a scalable design system for a growing PropTech platform.',
     outcome: 'Unified listing and inventory workflow across web and mobile',
-    gradient: 'linear-gradient(135deg,#06101E 0%,#0C2340 50%,#174B7A 100%)',
-    icon: null,
     overview:
       'MyStock is a property listing and inventory management platform for Livinginsider, one of Thailand\'s leading property portals. Agents managing large portfolios needed a single place to create, update, and monitor listings across web and mobile without losing context between platforms.',
     challenge:
@@ -59,8 +57,6 @@ export const PROJECTS = [
     shortDesc:
       'Building a scalable design system to make product development faster and more consistent.',
     outcome: 'A shared component library that cut design-to-dev handoff time across product teams',
-    gradient: 'linear-gradient(135deg,#0A0A12 0%,#1A1A30 50%,#33336B 100%)',
-    icon: null,
     overview:
       'As Livinginsider\'s product surfaces grew across MyStock and other internal tools, every new feature was re-solving the same foundational UI problems. This project consolidated those patterns into a single, scalable design system shared across web and mobile.',
     challenge:
@@ -92,8 +88,6 @@ export const PROJECTS = [
     shortDesc:
       'Reduced customer walkouts by giving service businesses real-time queue visibility on both sides of the counter.',
     outcome: 'Real-time queue visibility for customers and operational control for staff',
-    gradient: 'linear-gradient(135deg,#140800 0%,#321400 50%,#7A3000 100%)',
-    icon: null,
     overview:
       'SDQueue is a real-time queue management system for service businesses operating at high volume. The platform serves two audiences simultaneously: customers waiting in queues who need position transparency, and staff who need operational control during peak demand.',
     challenge:
@@ -125,8 +119,6 @@ export const PROJECTS = [
     shortDesc:
       'Drove catering enquiries through a premium single-scroll campaign with a clear, low-friction conversion path.',
     outcome: 'Single-scroll conversion page optimised from awareness to enquiry',
-    gradient: 'linear-gradient(135deg,#140800 0%,#3A1A08 50%,#7A3A10 100%)',
-    icon: null,
     overview:
       'Puff & Pi is a catering brand operating in Thailand\'s premium food and events market. The project was a seasonal campaign landing page designed to convert first-time visitors into catering enquiries through a single, focused experience.',
     challenge:
@@ -158,8 +150,6 @@ export const PROJECTS = [
     shortDesc:
       'Turned a complex accreditation framework into navigable workflows for 800+ students, instructors, and administrators.',
     outcome: '800+ users across three academic roles onboarded without formal training',
-    gradient: 'linear-gradient(135deg,#031008 0%,#072818 50%,#0A5530 100%)',
-    icon: null,
     overview:
       'ScoreOBE+ is an outcome-based education platform for Chiang Mai University, serving 800+ students, instructors, and administrators. The platform manages academic planning, assessment, and compliance reporting required by Thailand\'s higher-education accreditation framework.',
     challenge:
@@ -194,8 +184,6 @@ export const PROJECTS = [
     tags: ['AI', 'Search', 'Assistance'],
     shortDesc: 'Exploring how AI-powered search and assistance can make complex product discovery feel effortless.',
     outcome: 'Case study coming soon.',
-    gradient: 'linear-gradient(135deg,#0A0A12 0%,#1A1A30 50%,#33336B 100%)',
-    icon: null,
     overview: 'This case study is currently in progress and will be published soon.',
     challenge: '',
     process: [],
@@ -217,8 +205,6 @@ export const PROJECTS = [
     shortDesc:
       'Helped creators launch and sell custom products by abstracting print-on-demand complexity from both sides of the marketplace.',
     outcome: 'End-to-end two-sided marketplace with production complexity abstracted from both sides',
-    gradient: 'linear-gradient(135deg,#140308 0%,#300818 50%,#6B0F30 100%)',
-    icon: null,
     overview:
       'Giftiny is a print-on-demand marketplace case study exploring the design of a two-sided platform connecting independent creators with buyers seeking custom products. The platform manages the full lifecycle from creator product setup through to buyer purchase and order fulfilment.',
     challenge:
@@ -250,8 +236,6 @@ export const PROJECTS = [
     shortDesc:
       'Scaled content publishing across multi-location display networks without exposing operational complexity to everyday users.',
     outcome: 'Multi-location scheduling made accessible to non-technical operators',
-    gradient: 'linear-gradient(135deg,#030814 0%,#060F30 50%,#0B1E78 100%)',
-    icon: null,
     overview:
       'PixelParade is a digital signage content management system that supports operators managing content across distributed networks of screens. The platform is designed to serve two audiences: non-technical coordinators who need simple publishing, and experienced operators who need advanced scheduling control.',
     challenge:
@@ -289,4 +273,14 @@ export function getProjectSectionId(slug) {
 /** All slugs — used in generateStaticParams. */
 export function getAllSlugs() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
+}
+
+/**
+ * Every other linkable project, in dataset order — the single source
+ * of truth for "Explore more of my work" (MoreProjects). Excludes the
+ * project currently being viewed and any coming-soon project (nothing
+ * to link to yet).
+ */
+export function getOtherProjects(slug) {
+  return PROJECTS.filter((p) => p.slug !== slug && p.status !== 'coming-soon');
 }

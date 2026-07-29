@@ -26,7 +26,12 @@ export default function PageWrapper({ children }) {
 
     document.body.style.overflow = 'hidden';
 
+    let finished = false;
+    let safetyId = 0;
     const done = () => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(safetyId);
       document.body.style.overflow = '';
       loader.style.visibility    = 'hidden';
       loader.style.pointerEvents = 'none';
@@ -52,14 +57,26 @@ export default function PageWrapper({ children }) {
 
     let cleanup = () => {};
     let cancelled = false;
+    // Safety net: never leave the page stuck behind this full-screen,
+    // scroll-locking loader if the GSAP chunk fails to load or run —
+    // flaky mobile network, blocked request, slow low-end CPU parse.
+    // Same class of risk Hero's own fallback timeout guards against,
+    // just applied here where scrolling is actually blocked.
+    safetyId = window.setTimeout(done, 6000);
+
     (async () => {
-      const { runLoader } = await import('../../styles/motion/presets');
-      if (cancelled) return;
-      cleanup = await runLoader(loader, { onComplete: done });
+      try {
+        const { runLoader } = await import('../../styles/motion/presets');
+        if (cancelled) return;
+        cleanup = await runLoader(loader, { onComplete: done });
+      } catch {
+        done();
+      }
     })();
 
     return () => {
       cancelled = true;
+      window.clearTimeout(safetyId);
       cleanup();
       document.body.style.overflow = '';
     };

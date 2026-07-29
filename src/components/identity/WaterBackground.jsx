@@ -344,6 +344,20 @@ export default function WaterBackground({ strength = 0.72, fixed = false }) {
     // device ratio previously caused browser upscale blur; the tiers are
     // chosen high enough on each device class to stay crisp while
     // capping the worst case (3x/4x DPR Android panels).
+    let lastCssW = 0, lastCssH = 0;
+    // Android Chrome's address bar collapses *while the page is being
+    // scrolled*, which keeps changing the fixed canvas's box (inset:0 —
+    // it IS the viewport) mid-gesture. Every settled resize() call below
+    // reallocates the GL drawing buffer, a real GPU-side stall — on
+    // Samsung/Mali that reads as the scroll freezing. iOS's dynamic
+    // toolbar doesn't drive resize the same way, so it never hits this.
+    // A height-only change under one toolbar's worth of pixels is
+    // treated as toolbar motion, not a real resize: skipped, and the
+    // browser just stretches the existing raster to fill the new CSS
+    // box in the meantime — invisible on a pattern with no straight
+    // edges or text. A real orientation change or resize always changes
+    // width too, so it's never caught by this skip.
+    const TOOLBAR_SLOP_PX = 150;
     function resize() {
       const rect = canvas.getBoundingClientRect();
       // Guard: ResizeObserver can fire before layout is complete on Android
@@ -357,6 +371,11 @@ export default function WaterBackground({ strength = 0.72, fixed = false }) {
       // under-report height by the address-bar's height during a resize.
       const cssW = fixed ? Math.max(w, window.innerWidth)  : w;
       const cssH = fixed ? Math.max(h, window.innerHeight) : h;
+
+      if (fixed && cssW === lastCssW && Math.abs(cssH - lastCssH) < TOOLBAR_SLOP_PX) {
+        return;
+      }
+      lastCssW = cssW; lastCssH = cssH;
 
       const dpr = Math.min(window.devicePixelRatio || 1, tier.dprCap);
       canvas.width  = Math.round(cssW * dpr);

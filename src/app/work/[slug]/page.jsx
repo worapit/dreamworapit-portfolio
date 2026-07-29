@@ -1,9 +1,13 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { getProject, getAllSlugs } from '../../../lib/projects';
 import { generateMeta } from '../../../lib/seo';
 import { projectSchema } from '../../../lib/jsonld';
 import ContactSection from '../../../components/narrative/ContactSection';
+import MyStockCaseStudy from '../../../components/showcase/MyStockCaseStudy';
+import MoreProjects from '../../../components/showcase/MoreProjects';
+import CaseStudyHero from '../../../components/showcase/CaseStudyHero';
+import CaseStudySectionProgress from '../../../components/showcase/CaseStudySectionProgress';
+import MediaPlaceholder from '../../../components/ui/MediaPlaceholder';
 
 /** Pre-render all known project slugs at build time */
 export function generateStaticParams() {
@@ -27,11 +31,28 @@ export default async function CaseStudyPage({ params }) {
   const project = getProject(paramSlug);
   if (!project) notFound();
 
-  const { title, category, role, year, tools, outcome, gradient,
-          overview, challenge, process, result, icon, slug } = project;
+  // MyStock only: scroll-expanding hero + wider editorial layout. Every
+  // other project keeps the plain template below, unchanged.
+  if (project.slug === 'mystock') {
+    return <MyStockCaseStudy project={project} />;
+  }
+
+  const { title, category, year, tools,
+          overview, challenge, process, result, slug,
+          headline, shortDesc } = project;
+
+  const SECTIONS = [
+    { id: 'overview',  label: 'Overview',      content: overview,  mock: 'single' },
+    { id: 'challenge', label: 'The Challenge', content: challenge, mock: 'grid' },
+    { id: 'result',    label: 'The Result',    content: result,    mock: 'single' },
+  ];
+  const progressSections = [
+    ...SECTIONS.map(({ id, label }) => ({ id, label })),
+    ...(process?.length > 0 ? [{ id: 'process', label: 'Process' }] : []),
+  ];
 
   return (
-    <div className="pg-top">
+    <div>
       {/* Structured data */}
       <script
         type="application/ld+json"
@@ -45,60 +66,43 @@ export default async function CaseStudyPage({ params }) {
         }}
       />
 
-      {/* Hero image */}
-      <div className="case-study__hero" style={{ background: gradient }}>
-        <svg width="100%" height="100%" className="case-study__hero-pattern" aria-hidden="true">
-          <defs>
-            <pattern id="cs-pat" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path d="M32 0L0 0 0 32" fill="none" stroke="white" strokeWidth=".5"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#cs-pat)"/>
-        </svg>
-        {icon && (
-          <div className="case-study__hero-icon"
-            dangerouslySetInnerHTML={{ __html: icon }} />
-        )}
-      </div>
+      {/* Scroll-expanding hero — no .pg-top wrapper here, same as
+          MyStockCaseStudy: the hero applies its own nav clearance. */}
+      <CaseStudyHero title={title} category={category} headline={headline || shortDesc} />
 
       {/* Content */}
       <div className="wrap wrap--reading case-study__content">
 
-        {/* Back link */}
-        <Link href="/#work" className="btn btn-glass btn--sm case-study__back">
-          ← Back to Work
-        </Link>
-
-        {/* Title block */}
-        <header className="case-study__header">
-          <div className="case-study__tags">
-            <span className="tag tag-a">{category}</span>
-            <span className="tag tag-m">{year}</span>
-          </div>
-          <h1 className="case-study__title">
-            {title}
-          </h1>
-          <div className="case-study__meta-row">
-            <span className="case-study__role">{role}</span>
-            {(tools ?? []).map((t) => <span key={t} className="tag tag-m">{t}</span>)}
-          </div>
-        </header>
-
-        {/* Outcome stat */}
-        <div className="info-card case-study__outcome">
-          <span className="info-card__label">Key Outcome</span>
-          <span className="info-card__value">{outcome}</span>
+        {/* Meta row — Timeline/Tools */}
+        <div className="case-study-meta">
+          {[
+            { label: 'Timeline', value: year },
+            { label: 'Tools', value: (tools ?? []).join(', ') },
+          ].map(({ label, value }) => (
+            <div key={label} className="case-study-meta__card">
+              <p className="case-study-meta__label">{label}</p>
+              <p className="case-study-meta__value">{value}</p>
+            </div>
+          ))}
         </div>
 
-        {/* Body sections */}
-        {[
-          { id: 'overview',  label: 'Overview',        content: overview  },
-          { id: 'challenge', label: 'The Challenge',   content: challenge },
-          { id: 'result',    label: 'The Result',      content: result    },
-        ].map(({ id, label, content }) => (
+        {/* Body sections — each with a gray mockup image, same
+            treatment MyStock's own sections use. */}
+        {SECTIONS.map(({ id, label, content, mock }) => (
           <section key={id} aria-labelledby={id} className="case-study__section">
             <h2 id={id} className="case-study__section-title">{label}</h2>
             <p className="case-study__section-body">{content}</p>
+            {mock === 'single' && (
+              <div className="case-study__mock">
+                <MediaPlaceholder label={label.toUpperCase()} ratio="16 / 9" size={36} />
+              </div>
+            )}
+            {mock === 'grid' && (
+              <div className="case-study__mock-grid">
+                <MediaPlaceholder label="PROJECT SCREENSHOT" ratio="4 / 3" size={32} />
+                <MediaPlaceholder label="PROJECT SCREENSHOT" ratio="4 / 3" size={32} />
+              </div>
+            )}
           </section>
         ))}
 
@@ -114,13 +118,11 @@ export default async function CaseStudyPage({ params }) {
           </section>
         )}
 
-        {/* Next project */}
-        <div className="case-study__next">
-          <Link href="/#work" className="btn btn--out">← All Projects</Link>
-          <Link href="/#contact" className="btn btn--pr">Start a Project →</Link>
-        </div>
       </div>
 
+      <CaseStudySectionProgress sections={progressSections} />
+
+      <MoreProjects currentProjectSlug={slug} />
       <ContactSection variant="compact" />
     </div>
   );

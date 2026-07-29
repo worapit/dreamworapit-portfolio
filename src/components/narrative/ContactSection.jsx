@@ -97,9 +97,9 @@ export default function ContactSection({ variant = 'home', hasSharedWater = fals
                 </p>
 
                 <h2 ref={headlineRef} className="contact-headline" id="contact-title">
-                  Ready to build
-                  <br className="contact-br--hide-mobile" />
-                  {' '}something meaningful?
+                  Let&rsquo;s build something
+                  <br />
+                  meaningful together.
                 </h2>
               </div>
 

@@ -142,20 +142,11 @@ export default function Hero({ firstProjectId }) {
               </span>
             </h1>
 
-            {/* 3. Supporting paragraph */}
-            <p className="hero__support" data-gsap="" data-hero-role="">
-              Designing intuitive experiences for complex digital platforms.
-            </p>
-
-            {/* 4. Current role — "Livinginsider" is underlined and
-                prepared as a future link; no routing wired up yet.
-                role="button" registers it with the site's custom-cursor
-                hover affordance (native `cursor` is suppressed globally
-                via .has-custom-cursor, so CSS `cursor:pointer` alone
-                wouldn't be visible — see Cursor.jsx's INTERACTIVE list). */}
-            <p className="hero__status" data-gsap="" data-hero-role="">
-              Currently designing PropTech products at{' '}
-              <span className="hero__status-link" role="button">Livinginsider</span>.
+            {/* 3. Availability — same static liquid-glass pill as
+                ContactSection's .contact-avail (reused class, not a copy). */}
+            <p className="contact-avail hero__avail" data-gsap="" data-hero-role="">
+              <span className="contact-avail__dot" aria-hidden="true" />
+              Available for Freelance • Collaborations
             </p>
 
         </div>

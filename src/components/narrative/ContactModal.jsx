@@ -5,20 +5,12 @@ import Link from 'next/link';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import {
   EnvelopeIcon, DocumentTextIcon, CheckIcon,
-  ChevronDownIcon, XMarkIcon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const FOCUSABLE =
   'button:not([disabled]),[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
-
-const BUDGETS = [
-  'Under ฿10,000',
-  '฿10,000 – ฿30,000',
-  '฿30,000 – ฿50,000',
-  '฿50,000 – ฿100,000',
-  'Over ฿100,000',
-];
 
 // ─── Brand icons (not in heroicons) ──────────────────────────────────────────
 const IconLinkedIn = () => (
@@ -42,7 +34,7 @@ const SOCIALS = [
   { label: 'Email',    href: 'mailto:worapit.m@gmail.com',      Icon: IconEmail    },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/worapit', external: true, Icon: IconLinkedIn },
   { label: 'GitHub',   href: 'https://github.com/worapit',      external: true, Icon: IconGitHub   },
-  { label: 'Resume',   href: '/resume',                                          Icon: IconResume   },
+  { label: 'Resume',   href: '/resume.pdf',                     external: true, Icon: IconResume   },
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -217,7 +209,7 @@ export default function ContactModal({ open, onClose }) {
 
           <nav className="cmodal__socials" aria-label="Contact links" data-m>
             {SOCIALS.map(({ label, href, external, Icon }) =>
-              href.startsWith('/') ? (
+              href.startsWith('/') && !external ? (
                 <Link key={label} href={href} className="cmodal__social" aria-label={label}>
                   <Icon />
                 </Link>
@@ -274,35 +266,30 @@ export default function ContactModal({ open, onClose }) {
               </div>
             </div>
 
-            {/* Row 2: Company + Budget */}
+            {/* Row 2: Timeline + Budget */}
             <div className="cmodal__row" data-m>
               <div className="cmodal__field">
-                <label className="cmodal__label" htmlFor={`${titleId}c`}>Company</label>
-                <input id={`${titleId}c`} className="cmodal__input" type="text"
-                  name="company" autoComplete="organization" placeholder="Your company" />
+                <label className="cmodal__label" htmlFor={`${titleId}t`}>Timeline</label>
+                <input id={`${titleId}t`} className="cmodal__input" type="text"
+                  name="timeline" placeholder="e.g. 4–6 weeks" />
               </div>
               <div className="cmodal__field">
                 <label className="cmodal__label" htmlFor={`${titleId}b`}>Budget</label>
-                <div className="cmodal__sel-wrap">
-                  <select id={`${titleId}b`} className="cmodal__select" name="budget" defaultValue="">
-                    <option value="" disabled>Select budget</option>
-                    {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
-                  </select>
-                  <ChevronDownIcon className="cmodal__chevron" width={12} height={12} aria-hidden="true" />
-                </div>
+                <input id={`${titleId}b`} className="cmodal__input" type="text"
+                  name="budget" placeholder="e.g. $5,000 or ฿150,000" />
               </div>
             </div>
 
             <div className="cmodal__field" data-m>
-              <label className="cmodal__label" htmlFor={`${titleId}m`}>Message *</label>
-              <textarea id={`${titleId}m`} className="cmodal__textarea"
-                name="message" required rows={4}
-                placeholder="Tell me about your project, timeline, and goals…" />
+              <label className="cmodal__label" htmlFor={`${titleId}s`}>Scope *</label>
+              <textarea id={`${titleId}s`} className="cmodal__textarea"
+                name="scope" required rows={4}
+                placeholder="Tell me about the project and what you’re looking to build…" />
             </div>
 
             <button
               type="submit"
-              className="btn btn--pr btn--w btn--lg"
+              className="btn btn--pr btn--lg"
               disabled={status === 'loading' || status === 'success'}
               data-m
             >

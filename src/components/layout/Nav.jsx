@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useTheme } from '../../hooks/useTheme';
@@ -9,8 +9,13 @@ import { SunIcon, MoonIcon, Bars3Icon } from '@heroicons/react/24/outline';
 const NAV_LINKS = [
   { label: 'Work',   href: '/work'   },
   { label: 'About',  href: '/about'  },
-  { label: 'Resume', href: '/resume' },
 ];
+
+// Resume opens the PDF directly in a new tab — plain <a>, not <Link>,
+// so Next never tries to route it internally. Kept out of NAV_LINKS
+// since it doesn't participate in isActive()/aria-current the way a
+// real route does.
+const RESUME_PDF_HREF = '/worapit-resume.pdf';
 
 // Inner row — layout (flex, space-between, full width) comes from
 // .nav-inner (globals.css); this only adds what that class doesn't
@@ -18,17 +23,19 @@ const NAV_LINKS = [
 // only the pill does (PILL_GLASS).
 const ROW_BASE = 'nav-inner relative z-10 h-16';
 
-// The action pill — Work / About / theme toggle / Get in Touch. Hugs
+// The action pill — theme toggle / Work / About / Get in Touch. Hugs
 // its own content tightly (uniform 8px padding, not a wide asymmetric
 // one) and is the ONLY element that ever gets a visible surface — on
 // desktop only once scrolled, on mobile/tablet from the start (see
-// showGlass below). No `gap` here — each child carries its own
-// margin instead, so the three internal relationships (links→divider,
-// divider→actions, within actions) can each have a different,
-// deliberate amount of breathing room instead of one uniform number.
+// showGlass below). A flat gap-6 (24px) between the pill's three direct
+// children (toggle / links list / CTA+hamburger group) — no divider,
+// whitespace alone marks the groups apart. Within the links list itself
+// (Work/About/Resume) that's still its own steady gap-8 (32px); within
+// the CTA+hamburger group, gap-3 (12px) — each nesting level keeps its
+// own, tighter-toward-the-center rhythm.
 const PILL_BASE =
-  'flex w-fit items-center rounded-full border p-2 ' +
-  'transition-[background-color,border-color,box-shadow] duration-300 ease-std';
+  'flex w-fit items-center gap-6 rounded-full border p-2 ' +
+  'transition-[background-color,border-color,box-shadow,opacity,transform] duration-300 ease-std';
 const PILL_AT_REST = 'bg-transparent border-transparent [box-shadow:none]';
 // Same surface shown once scrolled (desktop) or always (mobile/tablet,
 // where there's no "top of page" transparent moment worth having —
@@ -56,10 +63,28 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
   const [open, setOpen]    = useState(false);
+  const [inHero, setInHero] = useState(false);
 
   // Active link: exact match or prefix match (e.g. /work/[slug] → Work active)
   const isActive = (href) =>
     pathname === href || pathname.startsWith(href + '/');
+
+  // A route change should land at the very top of the new page
+  // instantly, not visibly scroll up from wherever the previous page
+  // had been scrolled to. `html` has scroll-behavior:smooth globally
+  // (used for real same-page anchor jumps elsewhere), and Next's own
+  // post-navigation scroll reset inherits that CSS property unless
+  // told otherwise — an explicit `behavior:'instant'` here overrides
+  // it for just this jump, same override mechanism scrollToCenter
+  // (scroll.js) already relies on. useLayoutEffect, not useEffect, so
+  // this runs before the browser paints the new route at all.
+  // Skipped when the URL carries a hash (e.g. not-found's "View Work"
+  // → /#work) — that navigation is deliberately going to a specific
+  // in-page anchor, not the top.
+  useLayoutEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
 
   // Scroll state (rAF throttled)
   useEffect(() => {
@@ -74,6 +99,22 @@ export default function Nav() {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Hide the action pill (links + CTA) for as long as any part of a
+  // page's hero is on screen — case-study heroes (CaseStudyHero, used
+  // by every /work/[slug] page) mark themselves with [data-nav-gate];
+  // pages without one never set inHero, so the pill behaves exactly as
+  // before there.
+  useEffect(() => {
+    const gate = document.querySelector('[data-nav-gate]');
+    if (!gate || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInHero(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(gate);
+    return () => { observer.disconnect(); setInHero(false); };
+  }, [pathname]);
 
   // Desktop vs mobile/tablet — the pill's glass surface is always on
   // below this breakpoint (no transparent "top of page" state there),
@@ -172,13 +213,33 @@ export default function Nav() {
           {/* The pill — hugs its own content, sits at the right edge of
               the row. Background/border/blur/shadow only appear here,
               and only once scrolled. */}
-          <div className={`${PILL_BASE} ${showGlass ? PILL_GLASS : PILL_AT_REST} !p-2 `}>
-            {/* Nav links group — its own 8px padding (hover/focus
-                breathing room) plus a 12px margin before the divider;
-                combined that's a 20px gap from "About" to the divider
-                line — the action-wrapper gap. Work↔About itself stays
-                a steady 24px via this gap-6. */}
-            <ul className="hidden md:flex items-center gap-8 list-none !p-2 !mx-3 " role="list">
+          <div
+            className={`${PILL_BASE} ${showGlass ? PILL_GLASS : PILL_AT_REST} ` +
+              `${inHero ? 'opacity-0 -translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'} !p-2 `}
+            aria-hidden={inHero}
+            inert={inHero}
+          >
+            {/* Theme toggle — first item in the pill, to the left of
+                "Work". Not inside the <ul> (it's not a nav link) and
+                deliberately not `hidden md:flex` like the links are,
+                so it stays visible at every breakpoint same as before. */}
+            <button
+              onClick={toggle}
+              type="button"
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={isDark}
+              className={ICON_BTN_BASE}
+            >
+              <SunIcon  className="block dark:hidden h-[14px] w-[14px]" aria-hidden="true" />
+              <MoonIcon className="hidden dark:block h-[14px] w-[14px]" aria-hidden="true" />
+            </button>
+
+            {/* Nav links group — its own 8px padding for hover/focus
+                breathing room; separation from the toggle and the
+                CTA+hamburger group either side comes from the pill's
+                own gap-6. Work↔About↔Resume itself stays a steady 32px
+                via this gap-8. */}
+            <ul className="hidden md:flex items-center gap-8 list-none !p-2 " role="list">
               {NAV_LINKS.map(({ label, href }) => {
                 const active = isActive(href);
                 return (
@@ -198,32 +259,29 @@ export default function Nav() {
                   </li>
                 );
               })}
+              <li className="flex">
+                <a
+                  href={RESUME_PDF_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative inline-flex items-center gap-[3px] text-sm font-medium no-underline
+                    text-tx2 transition-colors duration-150 hover:text-tx1
+                    after:absolute after:-bottom-0.5 after:left-0 after:h-px after:bg-accent after:content-['']
+                    after:transition-[width] after:duration-[220ms] after:ease-expo after:w-0 hover:after:w-full"
+                >
+                  Resume
+                  <span aria-hidden="true" className="text-[1.05em] leading-none opacity-55">↗</span>
+                </a>
+              </li>
             </ul>
 
-            {/* Divider — a tight 6px margin of its own before the
-                action group, deliberately smaller than the 20px gap
-                it just had on its other side. */}
-            <span aria-hidden="true" className="hidden md:block h-[18px] w-px shrink-0 bg-[var(--bd-2)] !mx-3" />
-
             <div className="flex items-center gap-3">
-              {/* Theme toggle */}
-              <button
-                onClick={toggle}
-                type="button"
-                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                aria-pressed={isDark}
-                className={ICON_BTN_BASE}
-              >
-                <SunIcon  className="block dark:hidden h-[14px] w-[14px]" aria-hidden="true" />
-                <MoonIcon className="hidden dark:block h-[14px] w-[14px]" aria-hidden="true" />
-              </button>
-
               {/* Desktop CTA — primary action. Hash link to the Home
                   page's contact section: same-page smooth-scroll on
                   Home (global `scroll-behavior:smooth`), or navigate
                   to "/" and land on #contact from any other page.
                   Hidden below `sm` (640px): at that width the pill is
-                  already carrying the logo + toggle + CTA + hamburger
+                  already carrying the toggle + links + CTA + hamburger
                   in one row with no wrap, and this exact CTA is one
                   tap away in the mobile panel below — showing it
                   twice in <640px of width was the crowding risk, not
@@ -285,6 +343,19 @@ export default function Nav() {
               </Link>
             </li>
           ))}
+          <li>
+            <a
+              href={RESUME_PDF_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-1 rounded-2xl px-4 py-3 text-[0.9375rem] font-medium text-tx2 no-underline
+                         transition-colors duration-[140ms] hover:text-tx1 hover:bg-surface-2"
+            >
+              Resume
+              <span aria-hidden="true" className="text-[1.1em] leading-none opacity-55">↗</span>
+            </a>
+          </li>
         </ul>
         <div className="mt-3 border-t border-[var(--bd-1)] pt-3">
           <button

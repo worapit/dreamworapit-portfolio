@@ -1,0 +1,108 @@
+/**
+ * Resume print stylesheet — deliberately self-contained, not built on
+ * the site's own design tokens (globals.css). This is a document, not
+ * a page: black-on-white only, no glass/indigo/gradient anywhere, so
+ * it can never accidentally drift when the live site's palette
+ * changes later. Only DM Sans is shared (already loaded site-wide via
+ * next/font on <html> in layout.jsx — var(--font-dm-sans) is already
+ * available here for free, no separate font load needed).
+ *
+ * @page/A4 sizing is real print CSS, respected by Chromium's
+ * print-to-PDF (what scripts/generate-resume.js drives via
+ * Playwright) — not an approximation.
+ */
+
+@page {
+  size: A4;
+  margin: 15mm 16mm;
+}
+
+/* On-screen preview only (e.g. opening /resume-print directly in a
+   browser tab to sanity-check edits) — centers the sheet on a neutral
+   backdrop so its true A4 edges are visible. Print/PDF output ignores
+   this entirely: @page's own margin is what actually applies there. */
+@media screen {
+  .resume-print {
+    background: #e9e9e9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .resume-print__page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 15mm 16mm;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media print {
+  .resume-print__page { width: auto; min-height: 0; padding: 0; box-shadow: none; }
+}
+
+.resume-print__page {
+  background: #fff;
+  color: #111;
+  font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  font-size: 10.25pt;
+  line-height: 1.48;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume-print__page a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.resume-print__page strong { font-weight: 700; }
+
+/* ── Header — one left-aligned block: big name, role, then a single
+   contact line directly below. A prior version spread contact details
+   into side columns next to the name, which left a wide gap of empty
+   space in between; a single compact column reads tighter and is one
+   less thing an ATS parser could misread as multi-column content. ── */
+.r-header { margin-bottom: 14pt; }
+.r-header__block { padding-bottom: 8pt; }
+.r-header__bigname { font-size: 22pt; font-weight: 700; letter-spacing: -0.01em; }
+.r-header__contact-row { margin-top: 6pt; font-size: 9pt; color: #333; }
+
+/* ── Section shell — label on its own line, divider rule directly
+   below it on the next line (not an inline rule filling the rest of
+   the same row). ── */
+.r-section { margin-bottom: 12pt; break-inside: avoid; }
+.r-section:last-child { margin-bottom: 0; }
+.r-section__title {
+  font-size: 10pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  color: #000; margin-bottom: 7pt; padding-bottom: 5pt;
+  border-bottom: 0.75pt solid #ccc;
+}
+
+/* Shared hanging-bullet list — a real "•" character in the text content
+   (not a ::before pseudo-element) so the PDF's text stream keeps every
+   bullet in true document order; a pseudo-element bullet on a
+   position:relative <li> was pushing Chromium to paint/stream these list
+   items out of order in the generated PDF (confirmed by extracting the
+   PDF's text layer — headings and paragraphs stayed in order, but every
+   bullet list was deferred to the very end), which is exactly what an ATS
+   parser reading the raw text stream would also see. The marker sits in a
+   fixed-width inline-block (r-bullets__marker) pulled back over the li's
+   own padding-left, instead of the old text-indent:-10pt hack — that
+   relied on the "• " glyph happening to measure ~10pt wide, which it
+   doesn't exactly, so wrapped second lines landed slightly off from where
+   the first line's real text started. A fixed-width box guarantees both
+   line 1 (after the marker) and any wrapped line start at the same x. */
+.r-bullets { list-style: none; padding: 0; margin: 4pt 0 0; display: flex; flex-direction: column; gap: 2.5pt; }
+.r-bullets li { font-size: 9.5pt; padding-left: 10pt; }
+.r-bullets__marker { display: inline-block; width: 10pt; margin-left: -10pt; }
+
+/* ── Experience — one head row (company+role, date), bullets below.
+   Education reuses the same head row (degree, date) plus a subhead row
+   for the school name. ── */
+.r-exp-list { display: flex; flex-direction: column; gap: 10pt; }
+.r-exp-item { break-inside: avoid; }
+.r-exp-item__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; font-size: 10.25pt; }
+.r-exp-item__date { color: #555; font-size: 9pt; white-space: nowrap; }
+.r-exp-item__subhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; margin-top: 1pt; }
+.r-exp-item__role { font-style: italic; font-size: 9.25pt; color: #555; }
+
+/* ── Skills — inline "Label: comma, list" lines, not a column grid. ──── */
+.r-skills { display: flex; flex-direction: column; gap: 5pt; }
+.r-skills p { font-size: 9.5pt; }
