@@ -103,15 +103,15 @@ export default function ComponentsPage() {
             <StateRow
               render={(s, cls) => (
                 <IconButton label={`Example ${s}`} bordered className={cls} disabled={s === 'disabled'}>
-                  <EnvelopeSimple weight="fill" size={20} />
+                  <EnvelopeSimple size={20} />
                 </IconButton>
               )}
             />
             <div style={{ height: 'var(--space-24)' }} />
             <div className="dev-states">
-              <IconButton label="Plain"><ArrowUpRight weight="fill" size={20} /></IconButton>
-              <IconButton label="Navbar size" size="sm"><ArrowUpRight weight="fill" size={20} /></IconButton>
-              <IconButton label="Carousel" bordered><CaretLeft weight="fill" size={20} /></IconButton>
+              <IconButton label="Plain"><ArrowUpRight size={20} /></IconButton>
+              <IconButton label="Navbar size" size="sm"><ArrowUpRight size={20} /></IconButton>
+              <IconButton label="Carousel" bordered><CaretLeft size={20} /></IconButton>
             </div>
           </ThemePair>
         </Section>

@@ -17,15 +17,15 @@ export const WORK_PAGE = {
 /**
  * Six cards, three per row.
  *
- * SDQueue has an arrow in the Figma frame, but you told me you have no
- * URL for it yet and asked for no arrow and no link — so it ships with
- * neither. Give me a URL and it becomes a normal card.
+ * SDQueue shows the arrow, matching the Figma frame, but has no href
+ * yet so the card is not clickable. Add `href` here the moment you
+ * have a URL and it becomes a normal card — nothing else to change.
  */
 export const WORK_PROJECTS: ProjectCardProps[] = [
   { title: 'Create/Edit Post', client: 'Livinginsider', href: '/work/create-edit-post' },
   { title: 'Design System', client: 'Livinginsider', href: '/work/design-system' },
   { title: 'Credit & Package', client: 'Livinginsider', href: '/work/credit-package' },
-  { title: 'SDQueue', client: 'Student Development Unit, CMU' },
+  { title: 'SDQueue', client: 'Student Development Unit, CMU', showArrow: true },
   { title: 'AI Search', client: 'Livinginsider', comingSoon: true },
   { title: 'Property Detail', client: 'Livinginsider', comingSoon: true },
 ];

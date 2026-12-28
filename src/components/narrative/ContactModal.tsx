@@ -14,10 +14,13 @@ const FOCUSABLE =
   'button:not([disabled]),[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 /* TODO(content): real handles — question 9 on your list. */
+/* brand: true renders the mark solid — an outlined company logo reads
+   as a drawing of a logo rather than the logo itself. Everything that
+   is not a brand stays Regular weight, per DESIGN.md → ICONS. */
 const SOCIALS = [
-  { label: 'Email', href: 'mailto:worapit.m@gmail.com', Icon: EnvelopeSimple },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/worapit', external: true, Icon: LinkedinLogo },
-  { label: 'Instagram', href: 'https://instagram.com/', external: true, Icon: InstagramLogo },
+  { label: 'Email', href: 'mailto:worapit.m@gmail.com', Icon: EnvelopeSimple, brand: false },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/worapit', external: true, Icon: LinkedinLogo, brand: true },
+  { label: 'Instagram', href: 'https://instagram.com/', external: true, Icon: InstagramLogo, brand: true },
 ] as const;
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
@@ -153,7 +156,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           onClick={onClose}
           aria-label="Close"
         >
-          <X weight="fill" size={20} />
+          <X size={20} />
         </button>
 
         {/* ── Left: editorial panel ── */}
@@ -169,7 +172,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           </p>
 
           <nav className="cmodal__socials" aria-label="Contact links">
-            {SOCIALS.map(({ label, href, Icon, ...rest }) => (
+            {SOCIALS.map(({ label, href, Icon, brand, ...rest }) => (
               <a
                 key={label}
                 href={href}
@@ -179,7 +182,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
               >
-                <Icon weight="fill" size={20} />
+                <Icon size={20} weight={brand ? 'fill' : 'regular'} />
               </a>
             ))}
           </nav>
@@ -200,7 +203,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
           {status === 'success' && (
             <p className="cmodal__toast cmodal__toast--ok t-body-sm" role="status">
-              <Check weight="fill" size={16} aria-hidden /> Message sent — I&rsquo;ll be in
+              <Check size={16} aria-hidden /> Message sent — I&rsquo;ll be in
               touch soon.
             </p>
           )}

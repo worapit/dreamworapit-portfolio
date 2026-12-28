@@ -11,6 +11,12 @@ export type ProjectCardProps = {
   href?: string;
   /** Frosted cover, "Coming soon" badge, no arrow, no link. */
   comingSoon?: boolean;
+  /**
+   * Show the arrow independently of the link. Defaults to "whenever
+   * there is an href". SDQueue sets it true while its URL is still
+   * missing, so the card matches the Figma frame.
+   */
+  showArrow?: boolean;
   /** The picture. Falls back to the plain surface-2 thumbnail. */
   media?: ReactNode;
   className?: string;
@@ -19,20 +25,22 @@ export type ProjectCardProps = {
 /**
  * The 352×440 grid card used on Work and in the More Projects carousel.
  *
- * Three states, all driven by the props rather than by a variant name:
+ * States are driven by the props rather than by a variant name:
  *   link        — href given: arrow shown, whole card clickable
- *   plain       — no href: no arrow, not clickable (SDQueue)
- *   coming soon — frosted cover and a badge, never a link
+ *   plain       — no href: not clickable; arrow only if showArrow
+ *   coming soon — frosted cover and a badge, never a link or arrow
  */
 export default function ProjectCard({
   title,
   client,
   href,
   comingSoon = false,
+  showArrow,
   media,
   className = '',
 }: ProjectCardProps) {
   const isLink = Boolean(href) && !comingSoon;
+  const hasArrow = (showArrow ?? Boolean(href)) && !comingSoon;
 
   const inner = (
     <>
@@ -52,16 +60,20 @@ export default function ProjectCard({
           <span className="pcard__meta t-label-overline">{client}</span>
         </span>
 
-        {isLink && (
+        {hasArrow && (
           <GlassSurface variant="arrow" as="span" className="pcard__arrow" aria-hidden>
-            <ArrowUpRight weight="fill" size={20} />
+            <ArrowUpRight size={20} />
           </GlassSurface>
         )}
       </span>
     </>
   );
 
-  const cls = `pcard pcard--grid ${className}`.trim();
+  /* Any card showing an arrow gets the hover lift, so SDQueue behaves
+     like its neighbours while it waits for a URL. */
+  const cls = `pcard pcard--grid ${hasArrow ? 'pcard--interactive' : ''} ${className}`
+    .replace(/\s+/g, ' ')
+    .trim();
 
   if (isLink) {
     return (

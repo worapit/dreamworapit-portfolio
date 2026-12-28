@@ -27,11 +27,10 @@ export default function WorkPage() {
             <p className="t-body-xl page__intro">{WORK_PAGE.intro}</p>
           </header>
 
-          <section className="work__section" aria-labelledby="professional">
-            <h2 id="professional" className="t-label-section work__label">
-              {WORK_PAGE.sectionLabel}
-            </h2>
-
+          {/* The "Professional Work" heading was dropped on request.
+              The section keeps the name for screen readers, which
+              would otherwise reach an unlabelled group of cards. */}
+          <section className="work__section" aria-label={WORK_PAGE.sectionLabel}>
             <div className="work__grid">
               {WORK_PROJECTS.map((p) => (
                 <ProjectCard

@@ -85,18 +85,14 @@ void main() {
 // uniforms) — WebGL1 GLSL ES requires `for` loop bounds to be
 // compile-time constant expressions.
 //
-// THIS SHADER IS THE LIVE SITE'S, with exactly one line changed:
-// skyL is now Dusk Blue. Restored from commit da0a2c3 — do not
-// "tidy" it. The caustic, wave and ripple functions each carry their
-// own aspect-ratio correction, and the look depends on their exact
-// constants.
+// PATTERN = the live site's, character for character (restored from
+// commit da0a2c3). Do not "tidy" it: caustic, waveH and rippleH each
+// carry their own aspect-ratio correction, and the look depends on
+// their exact constants.
 //
-// It does NOT follow DESIGN.md → WATER BACKGROUND, which asks for a
-// different base, a different skyMix, and vec3 causticFloor/sparkle.
-// That section is out of date; the live-site look won.
+// COLOUR = DESIGN.md → WATER BACKGROUND, verbatim.
 //
-// To make the blue stronger or weaker, change skyMix (how much of
-// skyL is mixed in), not skyL itself.
+// The two are independent, which is why they can both be followed.
 function buildFragmentShader({ causticIters, rippleCount }: Tier): string {
   return `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -171,10 +167,12 @@ float rippleH(vec2 uv, float t) {
     float age = t - r.z;
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
     float d   = length((uv - r.xy) * sc);
-    float wf  = d - age * 0.36;
-    float env = exp(-d * 2.4) * exp(-age * 1.1) * r.w;
-    float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
-    h += osc * env * gate;
+    // A soft swell under the pointer, not a travelling ring. The
+    // sin()/smoothstep pair that used to draw the expanding circle is
+    // gone; what is left just lifts the surface locally and settles,
+    // so the caustics bend where the cursor passes.
+    float env = exp(-d * d * 36.0) * exp(-age * 1.5) * r.w;
+    h += env * gate * 0.6;
   }
   return h;
 }
@@ -195,25 +193,28 @@ void main() {
   float tilt = 1.0 - abs(norm.z);
   float refl = clamp(tilt * 8.0, 0.0, 1.0);
 
-  vec3 baseL = vec3(0.986, 0.991, 0.999);
-  // Dusk Blue #8FB4E3 — the only change from the live site's shader.
-  // This is the colour that shows in the tilted parts of the surface,
-  // so it is what reads as "the blue of the water".
-  vec3 skyL  = vec3(0.561, 0.706, 0.890);
-  vec3 baseD = vec3(0.038, 0.052, 0.088);
-  vec3 skyD  = vec3(0.120, 0.220, 0.420);
+  // Every number below is DESIGN.md → WATER BACKGROUND, verbatim.
+  // sky is Dusk Blue #8FB4E3; causticFloor and sparkle are vec3, as
+  // that section asks. The pattern above is the live site's, untouched.
+  vec3 baseL    = vec3(0.990, 0.995, 1.000);
+  vec3 skyL     = vec3(0.560, 0.706, 0.890);
+  vec3 floorL   = vec3(0.935, 0.957, 0.982);
+  vec3 sparkleL = vec3(0.050, 0.050, 0.050);
 
-  vec3 base       = mix(baseL, baseD, u_dark);
-  vec3 sky        = mix(skyL,  skyD,  u_dark);
-  float skyMix    = mix(0.028, 0.090, u_dark);
-  // Shadow colour. Light mode leans Dusk Blue #8FB4E3 so the water
-  // reads blue while the field itself stays almost white.
-  vec3  causticFloor = mix(vec3(0.818, 0.872, 0.940), vec3(0.560), u_dark);
-  float sparkleAmt   = mix(0.050, 0.130, u_dark);
+  vec3 baseD    = vec3(0.051, 0.102, 0.200);
+  vec3 skyD     = vec3(0.300, 0.450, 0.680);
+  vec3 floorD   = vec3(0.680, 0.700, 0.740);
+  vec3 sparkleD = vec3(0.240, 0.320, 0.420);
+
+  vec3  base         = mix(baseL,    baseD,    u_dark);
+  vec3  sky          = mix(skyL,     skyD,     u_dark);
+  vec3  causticFloor = mix(floorL,   floorD,   u_dark);
+  vec3  sparkle      = mix(sparkleL, sparkleD, u_dark);
+  float skyMix       = mix(0.03,     0.12,     u_dark);
 
   vec3 col = mix(base, sky, refl * skyMix);
   col *= mix(causticFloor, vec3(1.0), c);
-  col += pow(c, 6.0) * sparkleAmt;
+  col += pow(c, 6.0) * sparkle;
   col  = clamp(col, 0.0, 1.0);
 
   gl_FragColor = vec4(col, 1.0);

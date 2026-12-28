@@ -288,8 +288,14 @@
 }
 .pcard--grid { aspect-ratio: 352 / 440; }
 
-/* Links lift a little; a card with no link does not pretend to. */
-a.pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+/* Cards that show an arrow lift on hover — including SDQueue, which
+   has the arrow but no URL yet. A coming-soon card never does. */
+a.pcard:hover,
+.pcard--interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+a.pcard:focus-visible { transform: translateY(-4px); }
 
 .pcard__media { position: absolute; inset: 0; z-index: -2; }
 /* Whatever goes in — a photo or an ImageTile placeholder — fills the
@@ -341,7 +347,8 @@ a.pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
 }
 .pcard--featured .pcard__arrow { width: 44px; height: 44px; }
 .pcard--grid .pcard__arrow { width: 36px; height: 36px; }
-a.pcard:hover .pcard__arrow { background: rgb(255 255 255 / 0.34); }
+a.pcard:hover .pcard__arrow,
+.pcard--interactive:hover .pcard__arrow { background: rgb(255 255 255 / 0.34); }
 
 /* Coming soon — frosted sheet over the whole card, badge, no arrow */
 .pcard__veil {

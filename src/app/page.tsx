@@ -55,7 +55,7 @@ function Chip({ size, label }: { size: 'a' | 'b' | 'c'; label: string }) {
       role="img"
       aria-label={`Placeholder: ${label}`}
     >
-      <ImageIcon weight="fill" size={20} aria-hidden />
+      <ImageIcon size={20} aria-hidden />
     </span>
   );
 }
@@ -101,7 +101,7 @@ export default function HomePage() {
 
         <a className="home__hint t-label-lead" href="#work">
           Featured Work
-          <CaretDown weight="fill" size={16} aria-hidden />
+          <CaretDown size={16} aria-hidden />
         </a>
 
         <section id="work" className="home__featured" aria-label="Featured work">
