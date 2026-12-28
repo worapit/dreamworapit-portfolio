@@ -1,112 +1,89 @@
 /* ═══════════════════════════════════════════════════
-   SEMANTIC — light-mode intent tokens (default).
-   All components consume ONLY these names.
+   SEMANTIC — light theme (default).
+   Names match the Figma variables exactly: accent/default
+   in Figma is --accent-default here. Components use ONLY
+   these names, never a raw hex.
+   Source: DESIGN.md → SEMANTIC COLOURS / SHADOWS.
 ═══════════════════════════════════════════════════ */
 :root {
-  /* ── Brand colours (same in both modes) — luxury editorial, not SaaS.
-     primary = near-black graphite, the only color most UI (buttons,
-     primary actions) ever shows; indigo is a quiet supporting accent —
-     borders, glass edges, glows, hover highlights, cursor, background
-     atmosphere — never a fill color of its own. */
-  --c-primary:    var(--graphite-900);
-  --c-primary-h:  var(--graphite-800);  /* hover — subtle lighten, not brighter-blue */
-  --c-primary-a:  var(--graphite-950);  /* active/pressed — deeper */
-  --c-accent:     var(--indigo-500);
-  --c-accent-h:   var(--indigo-400);  /* hover — brighter */
-  --c-success:    #7A8C6E;
-  --c-warning:    #C4873E;
-  --c-error:      #9B4A3A;
+  /* ── Surfaces ── */
+  --bg-default: #F7F9FD;
+  --surface-1:  #FFFFFF;
+  --surface-2:  #EAF0F9;
+  --surface-3:  #DCE6F4;
+  --band-dark:  #0D1A33;  /* dark sections inside case studies */
 
-  /* ── Surface hierarchy — cool, very subtly blue-tinted ── */
-  --bg:      var(--frost-100); /* page background      */
-  --s1:      var(--frost-50);  /* cards, panels         */
-  --s2:      var(--frost-200); /* raised elements       */
-  --s3:      var(--frost-50);  /* highest surface       */
-  --glass:   rgba(245,247,250,0.92);
-  --overlay: rgba(17,21,31,0.48);
+  /* ── Text ── */
+  --text-primary:   #0D1A33;
+  --text-secondary: #3D4A66;
+  --text-tertiary:  #566381;
+  --text-disabled:  #A9B4C8;  /* never for text people need to read */
 
-  /* ── Glass surfaces — Apple-style translucent panels. Consumed by
-     the navbar action pill, availability pill, contact link/footer
-     icon buttons, and .btn-glass; nothing hardcodes its own rgba. ── */
-  --glass-bg:        rgba(255,255,255,0.55);
-  --glass-border:    var(--bd-a);   /* faint indigo edge highlight */
-  --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.45);
-  --glass-shadow:    0 4px 20px rgba(17,21,31,0.06), var(--glow-s);
-  --glass-blur:      blur(20px) saturate(1.5);
+  /* ── Accent — rose. Max ~10% of any screen. ── */
+  --accent-default: #B8325F;
+  --accent-hover:   #9F2950;
+  --accent-active:  #872243;
+  --on-accent:      #FFFFFF;
+  --accent-soft:    #F9E9EF;  /* tag background */
 
-  /* ── Availability pill dot ── */
-  --avail-dot:      var(--indigo-500);   /* #41446B — muted indigo */
-  --avail-dot-halo: rgba(65,68,107,.12);
-
-  /* ── Text — cool navy/slate, same contrast discipline as before:
-     tx-3 stays in the range that clears WCAG AA's 4.5:1 against both
-     --bg and --s1 (same muted role — footer copy, nav tabs, testimonial
-     roles, resume meta — just a cool hue instead of warm brown now). */
-  --tx-1:    var(--slate-800); /* primary               */
-  --tx-2:    var(--slate-500); /* secondary             */
-  --tx-3:    var(--slate-400); /* muted / captions      */
-  --tx-4:    var(--frost-400); /* disabled              */
-  --tx-link: var(--tx-2);
-  /* Foreground-safe indigo — reserved for ACTIVE/current-state marks
-     (hero rotating word, the active project-progress dot, active nav
-     tab) where indigo has to be a solid, readable mark instead of a
-     translucent wash. Static labels (eyebrows, avatar initials, resume
-     meta) use --tx-2 directly instead — see their call sites. */
-  --tx-accent: var(--indigo-700);
+  /* ── Strong — "Get in Touch" and other non-accent primary actions ── */
+  --strong-default: #0D1A33;
+  --strong-hover:   #1A2B4D;
+  --on-strong:      #FFFFFF;
 
   /* ── Borders ── */
-  --bd-1: rgba(17,21,31,0.06);    /* soft dividers        */
-  --bd-2: rgba(17,21,31,0.10);    /* card edges           */
-  --bd-3: rgba(17,21,31,0.18);    /* strong / focused     */
-  --bd-a: rgba(65,68,107,0.22);   /* accent border — faint indigo highlight */
+  --border-subtle:  rgba(13, 26, 51, 0.08);
+  --border-default: rgba(13, 26, 51, 0.12);
+  --border-strong:  rgba(13, 26, 51, 0.20);
 
-  /* ── Typography ──
-     One sans-serif (DM Sans) for both type roles — display weight/size
-     hierarchy is governed by the individual rules that consume these
-     tokens (h1–h6, .btn, etc.), not by loading two separate typefaces. */
-  --f-display: var(--font-dm-sans), system-ui, sans-serif;
-  --f-body:    var(--font-dm-sans), system-ui, sans-serif;
-  --f-mono:    'GeistMono', 'Fira Code', monospace;
+  /* ── Focus — 2px ring with a 2px gap ── */
+  --focus-ring:        #B8325F;
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
 
-  /* ── Shadows ── */
-  --sh-xs:   0 1px 2px rgba(17,21,31,.05);
-  --sh-sm:   0 1px 3px rgba(17,21,31,.07), 0 2px 8px rgba(17,21,31,.04);
-  --sh-card: 0 1px 3px rgba(17,21,31,.05), 0 4px 16px rgba(17,21,31,.04);
-  --sh-lift: 0 4px 16px rgba(17,21,31,.08), 0 16px 48px rgba(17,21,31,.05);
-  --sh-nav:  0 1px 3px rgba(17,21,31,.06);
+  /* ── Status ── */
+  --status-success: #1B7058;
+  --status-warning: #7A5900;
+  --status-error:   #B3261E;  /* always paired with an icon AND text */
 
-  /* ── Glows — all indigo now, including the primary button's own
-     hover glow (--glow-cta): primary itself is graphite/near-black, so
-     its "glow" is a quiet indigo edge-light, not a colored halo. ── */
-  --glow-s:   0 0 20px rgba(65,68,107,.10);
-  --glow-m:   0 0 32px rgba(65,68,107,.16);
-  --glow-cta: 0 0 14px rgba(65,68,107,.14), 0 0 3px rgba(65,68,107,.10);
+  /* ── Glass ── */
+  --glass-bg:      rgba(255, 255, 255, 0.60);
+  --glass-nav:     rgba(255, 255, 255, 0.72);
+  --glass-arrow:   rgba(255, 255, 255, 0.22);  /* same in both themes */
+  --glass-cover:   rgba(13, 26, 51, 0.66);     /* same in both themes */
+  --glass-card:    rgba(255, 255, 255, 0.72);
+  --glass-control: rgba(255, 255, 255, 0.60);
+  --glass-label:   rgba(13, 26, 51, 0.60);     /* same in both themes */
+  --glass-edge:    rgba(255, 255, 255, 0.60);  /* 1px inner top-left highlight */
 
-  /* ── Thumbnail overlay ── */
-  --thumb-from: rgba(17,21,31,0);
-  --thumb-to:   rgba(17,21,31,0.88);
+  --overlay-scrim: rgba(13, 26, 51, 0.48);
 
-  /* Card-thumbnail placeholder — WorkCard/ProjectCard/MoreProjects all
-     sit a permanent dark scrim + white text over their art (a photo
-     vignette, same in both themes, same as --thumb-to above). The
-     placeholder art underneath has to stay just as dark regardless of
-     site theme, or light mode gets a jarring white-to-black seam where
-     the scrim starts — so this is deliberately NOT overridden in
-     dark.css, unlike --c-placeholder-bg/fg below. */
-  --c-thumb-bg: #161B29;
-  --c-thumb-fg: rgba(255,255,255,0.18);
+  /* ── Glow — the contact card's three blurred lights ── */
+  --glow-blue: #8FB4E3;
+  --glow-rose: #F7A1BC;
 
-  /* ── Tag backgrounds ── */
-  --tag-a-bg: rgba(65,68,107,0.08);
-  --tag-m-bg: var(--frost-300);
+  /* ── On image cards — identical in both themes ── */
+  --on-image-text:   #FFFFFF;
+  --on-image-text-2: rgba(255, 255, 255, 0.80);
+  --on-image-badge:  rgba(13, 26, 51, 0.70);
+  --on-image-shade:  linear-gradient(to bottom, rgba(13, 26, 51, 0) 0%, rgba(13, 26, 51, 0.80) 100%);
 
-  /* ── Placeholder art (no real image yet, no dark scrim over it —
-     About/MyStock's MediaPlaceholder) ── */
-  --c-placeholder-bg: var(--frost-200);
-  --c-placeholder-fg: var(--slate-300);
+  /* ── Water ── */
+  --water-tint: #8FB4E3;
 
-  /* ── Text-on-accent (button/arrow glyphs over a solid/colored fill) ── */
-  --c-on-accent: #fff;
+  /* ── Shadows (navy #0D1A33, blue #8FB4E3) ── */
+  --shadow-xs:   0 1px 2px rgba(13, 26, 51, 0.05);
+  --shadow-nav:  0 1px 3px rgba(13, 26, 51, 0.06);
+  --shadow-sm:   0 1px 3px rgba(13, 26, 51, 0.07), 0 2px 8px rgba(13, 26, 51, 0.04);
+  --shadow-card: 0 1px 3px rgba(13, 26, 51, 0.05), 0 4px 16px rgba(13, 26, 51, 0.04);
+  --shadow-lift: 0 4px 16px rgba(13, 26, 51, 0.08), 0 16px 48px rgba(13, 26, 51, 0.05);
+  --shadow-glow-s: 0 0 20px rgba(143, 180, 227, 0.18);
+  --shadow-glow-m: 0 0 32px rgba(143, 180, 227, 0.26);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --shadow-glass-nav:
+    0 4px 20px rgba(13, 26, 51, 0.06),
+    0 0 20px rgba(143, 180, 227, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 
   color-scheme: light;
 }

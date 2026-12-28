@@ -1,0 +1,205 @@
+/* ═══════════════════════════════════════════════════
+   TYPE SCALE — one class per Figma text style.
+   Source: DESIGN.md → TYPE. Sizes are the 1440px values;
+   the big display styles scale down with clamp() so there
+   is no sideways scrolling at 360px.
+   The vw figure in each clamp is the 1440px size as a
+   percentage of 1440 (88px = 6.11vw), so each style hits
+   its exact Figma size at 1440 and shrinks below that.
+═══════════════════════════════════════════════════ */
+
+/* ── Display — Source Serif 4 ── */
+.t-display-hero {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 6.11vw, 5.5rem);   /* → 88px */
+  line-height: 1.182;                          /* 104/88 */
+  letter-spacing: -0.02em;
+}
+.t-display-home {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.86vw, 4.375rem); /* → 70px */
+  line-height: 1.36;                           /* measured off the Home frame */
+  letter-spacing: -0.02em;
+}
+.t-display-page {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.125rem, 4.44vw, 4rem);    /* → 64px */
+  line-height: 1.156;                          /* 74/64 */
+  letter-spacing: -0.02em;
+}
+.t-display-section {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.44vw, 4rem);        /* → 64px */
+  line-height: 1;                              /* 64/64 */
+  letter-spacing: -0.025em;
+}
+.t-display-case {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.875rem, 3.89vw, 3.5rem);  /* → 56px */
+  line-height: 1.179;                          /* 66/56 */
+  letter-spacing: -0.02em;
+}
+.t-display-subsection {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 3.06vw, 2.75rem); /* → 44px */
+  line-height: 1.205;                          /* 53/44 */
+  letter-spacing: -0.02em;
+}
+
+/* ── Titles — Source Serif 4 ── */
+.t-title-project {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.22vw, 2rem);      /* → 32px */
+  line-height: 1.313;                          /* 42/32 */
+  letter-spacing: -0.01em;
+}
+.t-title-card {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.625rem;                         /* 26px */
+  line-height: 1.231;                          /* 32/26 */
+  letter-spacing: -0.015em;
+}
+
+/* ── Stats ── */
+.t-stat-large {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.44vw, 4rem);     /* → 64px */
+  line-height: 1.094;                          /* 70/64 */
+  letter-spacing: -0.02em;
+}
+.t-stat-small {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.25rem;                          /* 20px */
+  line-height: 1.2;                            /* 24/20 */
+}
+
+/* ── Headings — DM Sans ── */
+.t-heading-case {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.22vw, 2rem);      /* → 32px */
+  line-height: 1.156;                          /* 37/32 */
+  letter-spacing: -0.02em;
+}
+.t-heading-section {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.25rem;                          /* 20px */
+  line-height: 1.1;                            /* 22/20 */
+}
+
+/* ── Body — DM Sans ── */
+.t-body-xl {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;                         /* 18px */
+  line-height: 1.778;                          /* 32/18 */
+}
+.t-body-lg {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;                             /* 16px — long reading text */
+  line-height: 1.688;                          /* 27/16 */
+}
+.t-body-default {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;                         /* 14px */
+  line-height: 1.714;                          /* 24/14 */
+}
+.t-body-sm {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;                         /* 14px */
+  line-height: 1.5;                            /* 21/14 */
+}
+
+/* ── Labels — DM Sans ── */
+.t-label-name {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.125rem;                         /* 18px */
+  line-height: 1.722;                          /* 31/18 */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.t-label-section {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.125rem;                         /* 18px */
+  line-height: 1.667;                          /* 30/18 */
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.t-label-lead {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;                             /* 16px */
+  line-height: 1.688;                          /* 27/16 */
+  letter-spacing: 0.01em;
+}
+.t-label-meta {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;                        /* 15px */
+  line-height: 1.667;                          /* 25/15 */
+  letter-spacing: 0.02em;
+}
+.t-label-project {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9375rem;                        /* 15px */
+  line-height: 1.667;                          /* 25/15 */
+}
+.t-label-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.875rem;                         /* 14px */
+  line-height: 1.714;                          /* 24/14 */
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.t-label-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;                         /* 14px */
+  line-height: 1.429;                          /* 20/14 */
+}
+.t-label-pill {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;                         /* 14px */
+  line-height: 1.714;                          /* 24/14 */
+}
+.t-label-value {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;                         /* 14px */
+  line-height: 1.429;                          /* 20/14 */
+}
+.t-label-overline {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  /* Figma says 11px; DESIGN.md asks for at least 12px on the web. */
+  font-size: 0.75rem;                          /* 12px */
+  line-height: 1.583;                          /* 19/12 */
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Thai ── */
+/* DM Sans has no Thai glyphs. Anything marked lang="th" switches to
+   IBM Plex Sans Thai and keeps the same size and weight. */
+:lang(th) {
+  font-family: var(--font-thai);
+}

@@ -1,0 +1,7 @@
+Paste this into Claude Code, in Plan mode:
+
+Read @PROMPT.md and @DESIGN.md, then look at every picture in the design folder.
+DESIGN.md is already saved, so do not create it again.
+My Figma connector limit is used up. Use the pictures in the design folder instead.
+Do Step 1 only: send me a short plan and your questions. Do not change any code yet.
+Explain things simply, because I am a designer.

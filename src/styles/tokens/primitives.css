@@ -1,143 +1,51 @@
 /* ═══════════════════════════════════════════════════
-   PRIMITIVES — raw values, never used in components.
+   PRIMITIVES — raw values. Never used in components.
    Referenced only by semantic.css and dark.css.
+   Source: DESIGN.md → BRAND COLOURS / SPACING AND SIZE.
 ═══════════════════════════════════════════════════ */
 :root {
-  /* ── Cool neutral scale (replaces the old warm cream/brown palette) ── */
-  --frost-50:  #FBFCFE;
-  --frost-100: #F5F7FA;
-  --frost-200: #E9EDF3;
-  --frost-300: #DDE3EC;
-  --frost-400: #B7C0CE;
+  /* ── Brand ── */
+  --navy:            #0D1A33;
+  --dusk-blue:       #8FB4E3;
+  --dusk-rose:       #B8325F;
+  --dusk-rose-light: #F7A1BC;
 
-  --slate-300: #8B93A8;
-  --slate-400: #5B6478;
-  --slate-500: #3B4252;
-  --slate-700: #181D29;
-  --slate-800: #11151F;
-
-  --clay-400:  #C4873E;
-
-  /* ── Indigo — quiet supporting accent only (borders, glass, glow,
-     cursor, atmosphere) — never a primary UI fill. Darker/more muted
-     than earlier passes: "dark indigo," not a visible brand blue.
-     --indigo-300 is the one exception: a brighter foreground-safe step
-     for the rare spot indigo has to be a solid, visible mark (active-
-     state dot/text) rather than a translucent wash, where the muted
-     steps below don't clear 3:1 against a near-black dark-mode bg. ── */
-  --indigo-300: #7A7EA8;  /* foreground-safe — active-state marks only */
-  --indigo-400: #565A85;  /* hover-accent — brighter */
-  --indigo-500: #41446B;  /* accent base */
-  --indigo-700: #2B2D47;  /* deepest — midnight */
-
-  /* ── Graphite — primary UI surface (buttons, primary actions).
-     Near-black, cool-neutral; no blue hue in this scale at all. ── */
-  --graphite-800: #24262E; /* hover — subtle lighten */
-  --graphite-900: #16181D; /* base */
-  --graphite-950: #0C0D10; /* active/pressed — deeper */
-
-  --sage-500:  #7A8C6E;
-  --rust-500:  #9B4A3A;
-  --violet-500: #8B6FC7;
-
-  /* ── Navy (dark mode) scale — ascending = darker, like the
-     frost/slate scales above. ── */
-  --navy-50:  #EDF1F7;
-  --navy-100: #AEB8CC;
-  --navy-200: #2C3242;
-  --navy-300: #1C2233;
-  --navy-400: #161B29;
-  --navy-500: #10141F;
-  --navy-600: #090C14;
-
-  /* ── Easing ── */
-  --ease-expo:     cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-std:      cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out-quart:cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-decel:    cubic-bezier(0, 0, 0.2, 1);
-
-  /* ── Duration ──
-     Named steps for new work; the --dur-NNN aliases below preserve
-     exact legacy timings already in use at multiple call sites
-     (kept as their own tokens rather than snapped to the nearest
-     named step, since shifting the number would change the motion
-     feel, however slightly). ── */
-  --dur-instant: 80ms;
-  --dur-fast:   150ms;
-  --dur-base:   200ms;
-  --dur-slow:   300ms;
-  --dur-xslow:  500ms;
-  --dur-page:   600ms;
-  --dur-220: 220ms; --dur-240: 240ms; --dur-250: 250ms;
-  --dur-260: 260ms; --dur-280: 280ms; --dur-320: 320ms;
-  --dur-340: 340ms; --dur-350: 350ms; --dur-550: 550ms;
-
-  /* ── Stagger ── */
-  --stagger-base: 60ms;
-  --stagger-grid: 40ms;
-
-  /* ── Border radius ── */
-  --r-xs: 4px; --r-sm: 6px;  --r-md: 8px;
-  --r-lg: 12px; --r-xl: 16px; --r-2xl: 20px; --r-3xl: 24px; --r-full: 9999px;
-  --r-circle: 50%;
+  /* ── Spacing scale ── */
+  --space-4: 4px;   --space-8: 8px;   --space-12: 12px;
+  --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  --space-64: 64px; --space-80: 80px;
 
   /* ── Layout ── */
-  --nav-h:   64px;
-  --hero-min-h: 100svh;        /* shared full-screen floor — every page's Hero uses this one value */
-  --site-w:  1280px;          /* default content width — Hero, the widest section */
-  --site-w-projects: 1120px;  /* denser/focused width — Featured Projects + Contact */
-  --col-w:   760px;           /* reading width — long-form text */
-  --px:      80px;
-  --px-md:   24px;
-  --px-sm:   16px;
-  --sec-py:  120px;
-  --col-gap: clamp(1rem, 1.5vw, 1.5rem);
+  --page-gutter:  48px;
+  --page-margin:  80px;
+  --section-gap:  120px;
+  --content-w:    1120px;
+  --navbar-h:     64px;
 
-  /* ── Chrome gutter — viewport-level UI (navbar, project indicator,
-     all-projects button), deliberately separate from --px/--site-w
-     above (the content grid). Full-bleed edge padding, not a centered
-     container. ── */
-  --chrome-gutter-sm: 16px;
-  --chrome-gutter-md: 20px;
-  --chrome-gutter:    48px;
+  /* Side padding per breakpoint — DESIGN.md RESPONSIVE.
+     The desktop value is the page margin; tablet and phone are the
+     explicit 40px / 20px the brief asks for. */
+  --page-pad:    var(--page-margin);
+  --page-pad-md: 40px;
+  --page-pad-sm: 20px;
 
-  /* ── Spacing scale (4px base) ── */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
-  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
-  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px;
+  /* ── Radius ── */
+  --radius-xs: 4px;  --radius-sm: 6px;   --radius-md: 8px;
+  --radius-lg: 12px; --radius-xl: 16px;  --radius-2xl: 20px;
+  --radius-3xl: 24px; --radius-full: 9999px;
 
-  /* ── Z-index scale ── */
-  --z-1: 1; --z-2: 2;
-  --z-base:   0; --z-raised: 10; --z-sticky: 50;
-  --z-nav:    100; --z-modal: 200; --z-cursor: 9998; --z-loader: 9999;
+  /* ── Button ── */
+  --button-h-sm: 32px;  --button-h-md: 40px;  --button-h-lg: 48px;
+  --button-px-sm: 14px; --button-px-md: 20px; --button-px-lg: 28px;
 
-  /* ── Font-size scale — discrete sizes reused across components.
-     Fluid/component-specific sizes (hero headline, section titles,
-     etc.) stay as clamp() values on their own component tokens. ── */
-  --fs-2xs: 0.625rem;  /* 10px — micro labels (tags, badges) */
-  --fs-xs:  0.6875rem; /* 11px — placeholder labels, card meta (.eyebrow sizes itself responsively) */
-  --fs-sm:  0.75rem;   /* 12px — captions */
-  --fs-ssm: 0.8125rem; /* 13px */
-  --fs-base:0.875rem;  /* 14px — body small / buttons */
-  --fs-md:  0.9375rem; /* 15px — body */
-  --fs-lg:  1rem;      /* 16px — body default */
-  --fs-xl:  1.125rem;  /* 18px */
-  --fs-2xl: 1.25rem;   /* 20px */
-  --fs-3xl: 5rem;      /* 80px — display glyphs (quote marks) */
+  /* ── Motion — DESIGN.md BEHAVIOUR: "small and calm, 150 to 250 ms" ── */
+  --dur-fast:  150ms;
+  --dur-base:  200ms;
+  --dur-slow:  250ms;
+  --ease-std:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ── Border width scale ── */
-  --bw-1: 1px;
-  --bw-2: 1.5px;
-
-  /* ── Breakpoints — reference only (CSS custom properties cannot be
-     read inside @media conditions). Mirrors Tailwind's default scale
-     where used; a few custom in-between values exist intentionally.
-     Single source of truth for JS equivalents: src/lib/breakpoints.js
-       480   — proj-card mobile floor
-       600   — testimonial card mobile floor
-       640   — Tailwind `sm`
-       767/768 — Tailwind `md` boundary (max/min pair)
-       860   — contact headline <br> breakpoint
-       1024/1025 — Tailwind `lg` boundary (max/min pair) ── */
+  /* ── Z-index ── */
+  --z-base: 0; --z-raised: 10; --z-nav: 100; --z-modal: 200;
 }

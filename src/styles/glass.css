@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════
+   LIQUID GLASS — the six recipes from DESIGN.md.
+   Only five things in the whole site may use glass:
+   navbar, project-card arrow, coming-soon cover, the
+   contact card's pill + button, and the About photo label.
+   Never on body text, result numbers, the timeline or
+   product screenshots.
+═══════════════════════════════════════════════════ */
+
+.glass {
+  position: relative;
+  /* Edge light: a 1px inner highlight, brighter at the top left.
+     Every recipe gets it, so it lives on the base class. */
+  box-shadow: inset 1px 1px 0 0 var(--glass-edge);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  background: var(--glass-bg);
+}
+
+/* 1. Navbar — floats over the content on every page */
+.glass--navbar {
+  background: var(--glass-nav);
+  border-radius: var(--radius-full);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: var(--shadow-glass-nav);
+}
+
+/* 2. Arrow button on project cards — white icon, dark card behind it */
+.glass--arrow {
+  background: var(--glass-arrow);
+  border-radius: var(--radius-full);
+  color: var(--on-image-text);
+  -webkit-backdrop-filter: blur(4px) saturate(1.2);
+  backdrop-filter: blur(4px) saturate(1.2);
+}
+
+/* 3. Coming soon cover — frosted sheet over the whole card.
+   Radius is inherited from the card it covers. */
+.glass--cover {
+  background: var(--glass-cover);
+  color: var(--on-image-text);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  backdrop-filter: blur(28px) saturate(1.2);
+}
+
+/* 4. Card */
+.glass--card {
+  background: var(--glass-card);
+  border-radius: var(--radius-2xl);
+}
+
+/* 5. Control — the contact card's status pill and button.
+   DESIGN.md: no second blur. The card underneath is already opaque,
+   so a backdrop blur here would have nothing to blur and would only
+   cost a layer. Flat translucent fill plus the edge light. */
+.glass--control {
+  background: var(--glass-control);
+  border-radius: var(--radius-full);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 6. Picture label — About, "And on my days off" */
+.glass--label {
+  background: var(--glass-label);
+  color: var(--on-image-text);
+  border-radius: 18px;
+  padding: var(--space-8) 14px;
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+}
+
+/* ── Fallbacks ───────────────────────────────────────────────────────
+   No backdrop-filter, or the visitor asked for less transparency:
+   go solid. Light recipes become surface-1, the two dark recipes
+   become navy, so white text on them stays readable. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-1);
+  }
+  .glass--cover,
+  .glass--label {
+    background: var(--band-dark);
+  }
+  .glass--arrow {
+    background: var(--band-dark);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--surface-1);
+  }
+  .glass--cover,
+  .glass--label {
+    background: var(--band-dark);
+  }
+  .glass--arrow {
+    background: var(--band-dark);
+  }
+}

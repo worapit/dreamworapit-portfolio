@@ -1,0 +1,337 @@
+/* ═══════════════════════════════════════════════════
+   COMPONENTS — one block per reusable piece.
+   Split this file if it ever passes ~600 lines.
+═══════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────
+   Navbar — glass pill floating over the content
+─────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  pointer-events: none; /* only the pill and logo are clickable */
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: calc(var(--content-w) + var(--page-pad) * 2);
+  margin-inline: auto;
+  min-height: var(--navbar-h);
+  padding-inline: var(--page-pad-sm);
+}
+@media (min-width: 768px) {
+  .nav__inner { padding-inline: var(--page-pad-md); }
+}
+@media (min-width: 1024px) {
+  .nav__inner { padding-inline: var(--page-pad); }
+}
+
+.nav__logo {
+  pointer-events: auto;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: opacity var(--dur-fast) var(--ease-std);
+}
+.nav__logo:hover { opacity: 0.7; }
+
+.nav__pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+}
+
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+@media (min-width: 768px) {
+  .nav__links { display: flex; }
+}
+
+/* NavLink — default and active */
+.nav__link {
+  position: relative;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.nav__link:hover { color: var(--text-primary); }
+.nav__link:active { color: var(--text-primary); opacity: 0.8; }
+.nav__link[aria-current='page'] { color: var(--accent-default); }
+/* Rose underline on the active tab — not colour alone */
+.nav__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: var(--space-12);
+  right: var(--space-12);
+  bottom: 4px;
+  height: 1.5px;
+  background: var(--accent-default);
+  border-radius: var(--radius-full);
+}
+.nav__link--external {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Menu button — phones only. Scoped to .nav__pill so it outranks the
+   plain .icon-btn display rule further down this file. */
+.nav__pill .nav__menu-btn { display: inline-flex; }
+@media (min-width: 768px) {
+  .nav__pill .nav__menu-btn { display: none; }
+}
+
+.nav__sheet {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  width: calc(100% - var(--page-pad-sm) * 2);
+  margin: var(--space-8) auto 0;
+  padding: var(--space-12);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 768px) {
+  .nav__sheet { display: none; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────────────────────────────────────────────
+   Buttons
+─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std),
+    transform var(--dur-fast) var(--ease-std);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  background: var(--surface-3);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--sm { height: var(--button-h-sm); padding-inline: var(--button-px-sm); font-size: 0.8125rem; }
+.btn--md { height: var(--button-h-md); padding-inline: var(--button-px-md); font-size: 0.875rem; }
+.btn--lg { height: var(--button-h-lg); padding-inline: var(--button-px-lg); font-size: 0.9375rem; }
+
+/* The one main action on a screen. Never more than one. */
+.btn--accent { background: var(--accent-default); color: var(--on-accent); }
+.btn--accent:hover { background: var(--accent-hover); }
+.btn--accent:active { background: var(--accent-active); }
+
+/* "Get in Touch" and other primary-but-not-accent actions */
+.btn--strong { background: var(--strong-default); color: var(--on-strong); }
+.btn--strong:hover { background: var(--strong-hover); }
+
+.btn--outline {
+  background: transparent;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+.btn--outline:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+
+/* ───────────────────────────────────────────────────
+   IconButton
+─────────────────────────────────────────────────── */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-h-md);
+  height: var(--button-h-md);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  transition:
+    color var(--dur-fast) var(--ease-std),
+    background-color var(--dur-fast) var(--ease-std);
+}
+.icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--border-subtle);
+}
+.icon-btn:disabled { color: var(--text-disabled); cursor: not-allowed; }
+
+/* ───────────────────────────────────────────────────
+   StatusPill
+─────────────────────────────────────────────────── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--button-h-md);
+  padding-inline: var(--space-16);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  box-shadow:
+    inset 1px 1px 0 0 var(--glass-edge),
+    inset 0 0 0 1px var(--border-subtle);
+}
+.status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-default);
+  flex: none;
+}
+
+/* ───────────────────────────────────────────────────
+   ContactCard — never has water behind it.
+   Opaque gradient surface with three still, blurred lights.
+─────────────────────────────────────────────────── */
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden; /* clips the three lights to the card */
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(
+    120deg,
+    var(--surface-2) 0%,
+    var(--surface-1) 50%,
+    var(--surface-2) 100%
+  );
+  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--border-subtle);
+  padding: clamp(var(--space-40), 7vw, 96px) var(--space-24);
+  text-align: center;
+}
+
+.contact-card__glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: var(--radius-full);
+  filter: blur(80px);
+  pointer-events: none;
+}
+.contact-card__glow--tl {
+  top: -12%;
+  left: -8%;
+  width: 46%;
+  aspect-ratio: 1;
+  background: var(--glow-blue);
+  opacity: 0.45;
+}
+.contact-card__glow--br {
+  right: -8%;
+  bottom: -18%;
+  width: 46%;
+  aspect-ratio: 1;
+  background: var(--glow-rose);
+  opacity: 0.3;
+}
+.contact-card__glow--bc {
+  bottom: -28%;
+  left: 32%;
+  width: 40%;
+  aspect-ratio: 1;
+  background: var(--glow-blue);
+  opacity: 0.26;
+}
+
+.contact-card__heading {
+  margin-block: var(--space-32) var(--space-40);
+  /* The line break is authored in the markup, matching Figma. This only
+     stops the heading running edge to edge on very wide screens. */
+  max-width: 24ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* ───────────────────────────────────────────────────
+   Dev preview page — not shipped to visitors
+─────────────────────────────────────────────────── */
+.dev-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-block: calc(var(--navbar-h) + var(--space-64)) var(--space-80);
+}
+.dev-note {
+  color: var(--text-tertiary);
+  max-width: 60ch;
+}
+.dev-stack section > * + * { margin-top: var(--space-16); }
+
+.swatches,
+.glass-check {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-16);
+  padding: 0;
+}
+.swatch {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-12);
+  align-items: center;
+}
+.swatch__chip {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+}
+
+/* The samples need something textured behind them, or translucency is
+   invisible. This stand-in stands in for a photo. */
+.glass-check__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--band-dark), var(--surface-3));
+}
+.glass-check__sample {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: var(--space-8) var(--space-16);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.glass-check__cell .dev-note { color: var(--on-image-text-2); }
