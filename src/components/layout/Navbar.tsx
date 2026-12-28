@@ -5,6 +5,10 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowUpRight, List, Moon, Sun, X } from '@phosphor-icons/react';
 import GlassSurface from '@/components/ui/GlassSurface';
+import IconButton from '@/components/ui/IconButton';
+import NavLink from '@/components/layout/NavLink';
+import Logo from '@/components/layout/Logo';
+import Button from '@/components/ui/Button';
 import { useTheme } from '@/hooks/useTheme';
 
 const LINKS = [
@@ -12,7 +16,7 @@ const LINKS = [
   { label: 'About', href: '/about' },
 ] as const;
 
-/** Supplied as a static file, so it is a plain <a>, not a Link. */
+/** Supplied as a static file, so it is a plain link, not a route. */
 const RESUME_HREF = '/resume.pdf';
 
 export default function Navbar() {
@@ -23,95 +27,70 @@ export default function Navbar() {
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
+  const close = () => setOpen(false);
+
+  const resume = (
+    <span className="nav__resume">
+      <NavLink href={RESUME_HREF} external onClick={close}>
+        Resume
+      </NavLink>
+      <ArrowUpRight size={16} aria-hidden />
+    </span>
+  );
+
   return (
     <header className="nav">
       <div className="nav__inner">
         <Link href="/" className="nav__logo" aria-label="w0rapit — home">
-          w0
+          <Logo />
         </Link>
 
         <GlassSurface variant="navbar" as="nav" className="nav__pill" aria-label="Main">
-          <button
-            type="button"
-            className="icon-btn"
+          <IconButton
+            label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            size="sm"
             onClick={toggle}
-            aria-pressed={isDark}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            pressed={isDark}
           >
             {isDark ? <Moon size={20} /> : <Sun size={20} />}
-          </button>
+          </IconButton>
 
           <div className="nav__links">
             {LINKS.map(({ label, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className="nav__link t-label-nav"
-                aria-current={isActive(href) ? 'page' : undefined}
-              >
+              <NavLink key={href} href={href} active={isActive(href)}>
                 {label}
-              </Link>
+              </NavLink>
             ))}
-
-            <a
-              href={RESUME_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav__link nav__link--external t-label-nav"
-            >
-              Resume
-              <ArrowUpRight size={16} aria-hidden />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-
-            <Link href="/#contact" className="btn btn--strong btn--md">
+            {resume}
+            <Button href="/#contact" variant="strong" size="md">
               Get in Touch
-            </Link>
+            </Button>
           </div>
 
-          <button
-            type="button"
-            className="icon-btn nav__menu-btn"
+          <IconButton
+            label={open ? 'Close menu' : 'Open menu'}
+            size="sm"
+            className="nav__menu-btn"
             onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="nav-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            expanded={open}
+            controls="nav-menu"
           >
             {open ? <X size={20} /> : <List size={20} />}
-          </button>
+          </IconButton>
         </GlassSurface>
       </div>
 
       {open && (
         <div id="nav-menu" className="nav__sheet">
           {LINKS.map(({ label, href }) => (
-            <Link
-              key={href}
-              href={href}
-              className="nav__link t-label-nav"
-              aria-current={isActive(href) ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
+            <NavLink key={href} href={href} active={isActive(href)} onClick={close}>
               {label}
-            </Link>
+            </NavLink>
           ))}
-          <a
-            href={RESUME_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav__link nav__link--external t-label-nav"
-            onClick={() => setOpen(false)}
-          >
-            Resume
-            <ArrowUpRight size={16} aria-hidden />
-          </a>
-          <Link
-            href="/#contact"
-            className="btn btn--strong btn--md"
-            onClick={() => setOpen(false)}
-          >
+          {resume}
+          <Button href="/#contact" variant="strong" size="md">
             Get in Touch
-          </Link>
+          </Button>
         </div>
       )}
     </header>

@@ -1,0 +1,130 @@
+import type { Metadata } from 'next';
+import { CaretDown, Image as ImageIcon } from '@phosphor-icons/react/dist/ssr';
+import WaterBackground from '@/components/identity/WaterBackground';
+import Button from '@/components/ui/Button';
+import StatusPill from '@/components/ui/StatusPill';
+import ImageTile from '@/components/ui/ImageTile';
+import ContactCard from '@/components/ui/ContactCard';
+import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
+
+export const metadata: Metadata = {
+  title: 'w0rapit — UX/UI Designer',
+  description:
+    'Worapit M. turns complex workflows into products that feel natural. PropTech, education and design systems.',
+};
+
+/* Words and order are exactly as they appear in the Home frame.
+   The Design System card carrying the AI Search sentence is a known
+   content question — see CONTENT-TODO.md, item 2. */
+const FEATURED = [
+  {
+    meta: 'Livinginsider | Create/Edit Post',
+    title: 'Making a complex listing flow manageable, backed by a shared design system.',
+    href: '/work/create-edit-post',
+    cover: 'Create/Edit Post cover',
+  },
+  {
+    meta: 'Livinginsider | Design System',
+    title: 'Exploring how people search and get help through AI.',
+    href: '/work/design-system',
+    cover: 'Design System cover',
+  },
+  {
+    meta: 'Livinginsider | Credit & Package',
+    title: 'Making credits and packages clear for users and for the business.',
+    href: '/work/credit-package',
+    cover: 'Credit & Package cover',
+  },
+  {
+    meta: 'ScoreOBE+ | Outcome-Based Education',
+    title: 'Enabling better academic outcomes through intuitive education tools.',
+    href: '/work/scoreobe',
+    cover: 'ScoreOBE+ cover',
+  },
+];
+
+/** The inline picture chips inside the headline. */
+function Chip({ size, label }: { size: 'a' | 'b' | 'c'; label: string }) {
+  return (
+    <span
+      className={`hero__chip hero__chip--${size}`}
+      role="img"
+      aria-label={`Placeholder: ${label}`}
+    >
+      <ImageIcon size={20} aria-hidden />
+    </span>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <>
+      {/* One canvas behind the whole page. Never inside the contact card. */}
+      <WaterBackground fixed />
+
+      <div className="home">
+        <section className="hero" aria-labelledby="hero-heading">
+          <h1 id="hero-heading" className="hero__sentence t-display-home">
+            <span className="hero__line">
+              <span>Hi, I&rsquo;m</span>
+              <Chip size="a" label="photo of you" />
+              <em>Worapit M.</em>
+            </span>
+            <span className="hero__line">
+              <span>I turn complex workflows</span>
+              <Chip size="b" label="a film you love" />
+            </span>
+            <span className="hero__line">
+              <Chip size="c" label="a film you love" />
+              <span>into products that feel natural,</span>
+            </span>
+          </h1>
+
+          <div className="hero__actions">
+            <Button href="#work" variant="accent" size="lg">
+              See my work
+            </Button>
+            <Button href="/resume.pdf" external variant="outline" size="lg">
+              Resume
+            </Button>
+            <StatusPill>Open to product design roles</StatusPill>
+          </div>
+
+          <Button href="/work" variant="outline" size="md" className="hero__all">
+            All Projects →
+          </Button>
+        </section>
+
+        <a className="home__hint t-label-lead" href="#work">
+          Featured Work
+          <CaretDown size={16} aria-hidden />
+        </a>
+
+        <section id="work" className="home__featured" aria-label="Featured work">
+          {FEATURED.map(({ meta, title, href, cover }) => (
+            <FeaturedProjectCard
+              key={href}
+              meta={meta}
+              title={title}
+              href={href}
+              media={<ImageTile label={cover} ratio="4 / 3" />}
+            />
+          ))}
+        </section>
+
+        <div className="wrap home__contact">
+          <ContactCard
+            status="Available for Freelance • Collaborations"
+            heading={
+              <>
+                Let&rsquo;s build something
+                <br />
+                meaningful together.
+              </>
+            }
+          />
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,107 @@
+# work measurements
+
+Exact values from Figma, in px, at 1440 wide. x and y are measured from the top left of the page (or of the component). Fill, colour and border names are the tokens in DESIGN.md. "type" is the text style in DESIGN.md.
+
+- **Work / Project cards** | x0 y0 1440×2039 | column gap 0 | padding 0 0 40 0 | fill bg/default
+  - **Header** | x0 y0 1440×89 | row gap 0 | padding 16 48 16 48
+    - **Logo** | x48 y29.5 49×30
+    - **Navbar Pill** | x961 y16 431×57 | row gap 24 | padding 0 8 0 14 | radius full | fill glass/nav | border 1 border/default | effect Liquid Glass/navbar
+      - **Icon Button** | x976 y27.5 34×34 | row gap 0 | radius full
+        - **Icon/sun** | x983 y34.5 20×20
+      - **Nav Link** | x1034 y31.8 35×25.5 | column gap 4
+        - **Label** | x1034 y31.8 35×20 | color text/primary | type Label/Nav | text "Work"
+        - **Underline** | x1034 y55.8 35×1.5 | fill accent/default
+      - **Nav Link** | x1093 y31.8 41×25.5 | column gap 4
+        - **Label** | x1093 y31.8 41×20 | color text/secondary | type Label/Nav | text "About"
+        - **Underline** | x1093 y55.8 41×1.5 | opacity 0% | fill text/primary
+      - **Resume** | x1158 y31.8 71×25.5 | row gap 2
+        - **Nav Link** | x1158 y31.8 53×25.5 | column gap 4
+          - **Label** | x1158 y31.8 53×20 | color text/secondary | type Label/Nav | text "Resume"
+          - **Underline** | x1158 y55.8 53×1.5 | opacity 0% | fill text/primary
+        - **Icon/arrow-up-right** | x1213 y31.8 16×16
+      - **Button** | x1253 y24.5 130×40 | row gap 8 | padding 0 20 0 20 | radius full | fill strong/default | border 1 border/strong | effect Glass/highlight
+        - **Label** | x1274 y37.5 88×14 | color on/strong | type Button/md | text "Get in Touch"
+  - **Content** | x160 y89 1120×1280 | column gap 0 | padding 64 0 0 0
+    - **Page heading** | x160 y153 1120×154 | column gap 12
+      - **Label/Eyebrow** | x160 y153 46×24 | color text/secondary | type Label/Eyebrow | text "Work"
+      - **Display/Page** | x160 y189 1120×74 | color mixed | type mixed "Problems" Source Serif 4 Italic, "I’ve worked on." Source Serif 4 Regular 64 | text "Problems I’ve worked on."
+      - **Body/XLarge** | x160 y275 800×32 | color text/secondary | type Body/XLarge | text "A little collection of challenges, ideas, and things I’ve helped bring to life."
+    - **Livinginsider · Professional Work** | x160 y307 1120×1062 | column gap 32 | padding 88 0 0 0
+      - **Label/Section** | x160 y395 1120×30 | color text/secondary | type Label/Section | text "Professional Work"
+      - **Row** | x160 y457 1120×440 | row gap 32
+        - **Project Card / Grid** | x160 y457 352×440 | column gap 0 | radius 24
+          - **Thumbnail** | x160 y457 352×440 | fill surface/2
+          - **Shade** | x160 y457 352×440 | fill gradient
+          - **Content** | x160 y802 352×95 | row gap 8 | padding 20 24 20 24
+            - **Text** | x184 y822 268×55 | column gap 4
+              - **Title** | x184 y822 268×32 | color on-image/text | type Title/Card | text "Create/Edit Post"
+              - **Client** | x184 y858 86×19 | color on-image/text-2 | type Label/Overline | text "Livinginsider"
+            - **Arrow** | x452 y841 36×36 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+              - **Icon/arrow-up-right** | x460 y849 20×20
+        - **Project Card / Grid** | x544 y457 352×440 | column gap 0 | radius 24
+          - **Thumbnail** | x544 y457 352×440 | fill surface/2
+          - **Shade** | x544 y457 352×440 | fill gradient
+          - **Content** | x544 y802 352×95 | row gap 8 | padding 20 24 20 24
+            - **Text** | x568 y822 268×55 | column gap 4
+              - **Title** | x568 y822 268×32 | color on-image/text | type Title/Card | text "Design System"
+              - **Client** | x568 y858 86×19 | color on-image/text-2 | type Label/Overline | text "Livinginsider"
+            - **Arrow** | x836 y841 36×36 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+              - **Icon/arrow-up-right** | x844 y849 20×20
+        - **Project Card / Grid** | x928 y457 352×440 | column gap 0 | radius 24
+          - **Thumbnail** | x928 y457 352×440 | fill surface/2
+          - **Shade** | x928 y457 352×440 | fill gradient
+          - **Content** | x928 y802 352×95 | row gap 8 | padding 20 24 20 24
+            - **Text** | x952 y822 268×55 | column gap 4
+              - **Title** | x952 y822 268×32 | color on-image/text | type Title/Card | text "Credit & Package"
+              - **Client** | x952 y858 86×19 | color on-image/text-2 | type Label/Overline | text "Livinginsider"
+            - **Arrow** | x1220 y841 36×36 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+              - **Icon/arrow-up-right** | x1228 y849 20×20
+      - **Row** | x160 y929 1120×440 | row gap 32
+        - **Project Card / Grid** | x160 y929 352×440 | column gap 0 | radius 24
+          - **Thumbnail** | x160 y929 352×440 | fill surface/2
+          - **Shade** | x160 y929 352×440 | fill gradient
+          - **Content** | x160 y1274 352×95 | row gap 8 | padding 20 24 20 24
+            - **Text** | x184 y1294 268×55 | column gap 4
+              - **Title** | x184 y1294 268×32 | color on-image/text | type Title/Card | text "SDQueue"
+              - **Client** | x184 y1330 206×19 | color on-image/text-2 | type Label/Overline | text "Student Development Unit, CMU"
+            - **Arrow** | x452 y1313 36×36 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+              - **Icon/arrow-up-right** | x460 y1321 20×20
+        - **Project Card / Grid** | x544 y929 352×440 | column gap 0 | radius 24
+          - **Thumbnail** | x544 y929 352×440 | fill surface/2
+          - **Frosted veil** | x544 y929 352×440 | radius 24 | fill glass/cover | effect Liquid Glass/cover
+          - **Tag** | x556 y941 111×28 | row gap 0 | padding 0 12 0 12 | radius full | fill on-image/badge
+            - **Label** | x568 y945.5 87×19 | color on-image/text | type Label/Overline | text "Coming soon"
+          - **Content** | x544 y1274 352×95 | row gap 8 | padding 20 24 20 24
+            - **Text** | x568 y1294 304×55 | column gap 4
+              - **Title** | x568 y1294 304×32 | color on-image/text | type Title/Card | text "AI Search"
+              - **Client** | x568 y1330 86×19 | color on-image/text-2 | type Label/Overline | text "Livinginsider"
+        - **Project Card / Grid** | x928 y929 352×440 | column gap 0 | radius 24
+          - **Thumbnail** | x928 y929 352×440 | fill surface/2
+          - **Frosted veil** | x928 y929 352×440 | radius 24 | fill glass/cover | effect Liquid Glass/cover
+          - **Tag** | x940 y941 111×28 | row gap 0 | padding 0 12 0 12 | radius full | fill on-image/badge
+            - **Label** | x952 y945.5 87×19 | color on-image/text | type Label/Overline | text "Coming soon"
+          - **Content** | x928 y1274 352×95 | row gap 8 | padding 20 24 20 24
+            - **Text** | x952 y1294 304×55 | column gap 4
+              - **Title** | x952 y1294 304×32 | color on-image/text | type Title/Card | text "Property Detail"
+              - **Client** | x952 y1330 86×19 | color on-image/text-2 | type Label/Overline | text "Livinginsider"
+  - **Spacer** | x715 y1369 10×120
+  - **Contact Card / Glass** | x160 y1489 1120×430 | column gap 40 | padding 64 64 64 64 | radius 24 | fill gradient | border 1 border/default | effect Shadow/lift
+    - **Colour light** | x80 y1369 460×360 | opacity 45% | fill glow/blue
+    - **Colour light** | x860 y1679 480×340 | opacity 30% | fill glow/rose
+    - **Colour light** | x630.4 y1704 360×260 | opacity 26% | fill glow/blue
+    - **Status Pill** | x564 y1554 312×44 | row gap 8 | padding 0 18 0 18 | radius full | fill glass/control | border 1 border/strong
+      - **Dot** | x583 y1572 8×8 | fill accent/default
+      - **Label** | x599 y1564 258×24 | color text/secondary | type Label/Pill | text "Available for Freelance • Collaborations"
+    - **Heading** | x456 y1638 528×128 | color text/primary | type Display/Section | text "Let’s build something / meaningful together."
+    - **Button** | x647 y1806 146×48 | row gap 8 | padding 0 28 0 28 | radius full | fill glass/control | border 1 border/strong
+      - **Label** | x676 y1822.5 88×15 | color text/primary | type Button/lg | text "Contact Me"
+  - **Spacer** | x715 y1919 10×40
+  - **Footer** | x160 y1959 1120×40 | row gap 0
+    - **Copyright** | x160 y1968.5 104×21 | color text/tertiary | type Body/Small | text "© 2026 w0rapit"
+    - **Social** | x1144 y1959 136×40 | row gap 8
+      - **Icon Button** | x1144 y1959 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/linkedin** | x1154 y1969 20×20
+      - **Icon Button** | x1192 y1959 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/instagram** | x1202 y1969 20×20
+      - **Icon Button** | x1240 y1959 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/mail** | x1250 y1969 20×20

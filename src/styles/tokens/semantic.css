@@ -5,7 +5,11 @@
    these names, never a raw hex.
    Source: DESIGN.md → SEMANTIC COLOURS / SHADOWS.
 ═══════════════════════════════════════════════════ */
-:root {
+/* [data-theme='light'] is listed too so a single panel can be forced
+   back to light inside a dark page — used by /dev/components to show
+   both themes at once. */
+:root,
+[data-theme='light'] {
   /* ── Surfaces ── */
   --bg-default: #F7F9FD;
   --surface-1:  #FFFFFF;

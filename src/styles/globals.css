@@ -12,6 +12,8 @@
 /* 1b. Components */
 @import './glass.css';
 @import './components.css';
+@import './contact-modal.css';
+@import './home.css';
 
 /* 2. Tailwind v4 — CSS-first config. The @theme block below only
    re-exposes the semantic tokens as Tailwind utility names; the tokens

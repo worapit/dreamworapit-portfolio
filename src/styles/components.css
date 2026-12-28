@@ -1,41 +1,53 @@
 /* ═══════════════════════════════════════════════════
-   COMPONENTS — one block per reusable piece.
-   Split this file if it ever passes ~600 lines.
+   COMPONENTS
+   Sizes are the exact Figma values from design/specs/.
+   Colours come from DESIGN.md, which wins wherever the
+   two disagree.
 ═══════════════════════════════════════════════════ */
 
+/* Every piece of glass in the Figma file also carries a 1px inner
+   highlight. .glass already paints it; this is for the non-glass
+   pieces that list "effect Glass/highlight" in the spec. */
+.has-edge-light {
+  box-shadow: var(--glass-highlight);
+}
+
 /* ───────────────────────────────────────────────────
-   Navbar — glass pill floating over the content
+   Navbar — pill 431×57, gap 24, padding 0 8 0 14
 ─────────────────────────────────────────────────── */
 .nav {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: var(--z-nav);
-  pointer-events: none; /* only the pill and logo are clickable */
+  pointer-events: none; /* only the pill and the logo are clickable */
+  padding-top: var(--space-16);
 }
+@media (min-width: 1024px) {
+  /* Figma puts the pill at y34 and the logo at y48, sharing one centre */
+  .nav { padding-top: 34px; }
+}
+/* Full-bleed, not the 1120 container: Figma puts the logo 48 from the
+   left edge and the pill 48 from the right edge of the 1440 frame. */
 .nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
   width: 100%;
-  max-width: calc(var(--content-w) + var(--page-pad) * 2);
-  margin-inline: auto;
-  min-height: var(--navbar-h);
   padding-inline: var(--page-pad-sm);
 }
 @media (min-width: 768px) {
   .nav__inner { padding-inline: var(--page-pad-md); }
 }
 @media (min-width: 1024px) {
-  .nav__inner { padding-inline: var(--page-pad); }
+  /* The navbar sits on the 48px page gutter, not the 80px content
+     margin — Figma puts the logo at x48 in the 1440 frame. */
+  .nav__inner { padding-inline: var(--page-gutter); }
 }
 
 .nav__logo {
   pointer-events: auto;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.75rem;
-  line-height: 1;
+  display: block;
   color: var(--text-primary);
   transition: opacity var(--dur-fast) var(--ease-std);
 }
@@ -45,50 +57,68 @@
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-8);
+  gap: var(--space-24);
+  min-height: 57px;
+  padding: 0 var(--space-8) 0 14px;
+  border: 1px solid var(--border-default);
+}
+@media (max-width: 767px) {
+  /* Nothing but the sun and the menu button fit on a phone. */
+  .nav__pill { gap: var(--space-4); padding-inline: var(--space-8); }
 }
 
 .nav__links {
   display: none;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-24);
 }
 @media (min-width: 768px) {
   .nav__links { display: flex; }
 }
 
-/* NavLink — default and active */
+/* ── NavLink — label with a 1.5px underline 4px below it.
+   The underline is always in the DOM and only changes opacity, so the
+   label never shifts between states. Active text stays text-primary;
+   only the underline is rose. ── */
 .nav__link {
-  position: relative;
-  padding: var(--space-8) var(--space-12);
-  border-radius: var(--radius-full);
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-4);
   color: var(--text-secondary);
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-std);
 }
-.nav__link:hover { color: var(--text-primary); }
-.nav__link:active { color: var(--text-primary); opacity: 0.8; }
-.nav__link[aria-current='page'] { color: var(--accent-default); }
-/* Rose underline on the active tab — not colour alone */
-.nav__link[aria-current='page']::after {
+.nav__link::after {
   content: '';
-  position: absolute;
-  left: var(--space-12);
-  right: var(--space-12);
-  bottom: 4px;
+  display: block;
   height: 1.5px;
-  background: var(--accent-default);
   border-radius: var(--radius-full);
+  background: var(--text-primary);
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-std),
+    background-color var(--dur-fast) var(--ease-std);
 }
-.nav__link--external {
+.nav__link:hover,
+.nav__link.is-hover { color: var(--text-primary); }
+.nav__link:hover::after,
+.nav__link.is-hover::after { opacity: 0.3; }
+.nav__link:active,
+.nav__link.is-active { opacity: 0.8; }
+.nav__link[aria-current='page'] { color: var(--text-primary); }
+.nav__link[aria-current='page']::after {
+  background: var(--accent-default);
+  opacity: 1;
+}
+
+.nav__resume {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 2px;
 }
 
 /* Menu button — phones only. Scoped to .nav__pill so it outranks the
-   plain .icon-btn display rule further down this file. */
+   plain .icon-btn display rule further down. */
 .nav__pill .nav__menu-btn { display: inline-flex; }
 @media (min-width: 768px) {
   .nav__pill .nav__menu-btn { display: none; }
@@ -98,11 +128,10 @@
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-4);
+  gap: var(--space-8);
   width: calc(100% - var(--page-pad-sm) * 2);
   margin: var(--space-8) auto 0;
-  padding: var(--space-12);
+  padding: var(--space-16);
   border-radius: var(--radius-2xl);
   background: var(--surface-1);
   border: 1px solid var(--border-subtle);
@@ -112,20 +141,8 @@
   .nav__sheet { display: none; }
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* ───────────────────────────────────────────────────
-   Buttons
+   Button — heights 32/40/48, padding 14/20/28
 ─────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
@@ -133,22 +150,27 @@
   justify-content: center;
   gap: var(--space-8);
   border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
   transition:
     background-color var(--dur-fast) var(--ease-std),
+    border-color var(--dur-fast) var(--ease-std),
     color var(--dur-fast) var(--ease-std),
     transform var(--dur-fast) var(--ease-std);
 }
-.btn:active { transform: translateY(1px); }
+.btn:active,
+.btn.is-active { transform: translateY(1px); }
 .btn:disabled,
 .btn[aria-disabled='true'] {
   background: var(--surface-3);
+  border-color: transparent;
   color: var(--text-disabled);
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .btn--sm { height: var(--button-h-sm); padding-inline: var(--button-px-sm); font-size: 0.8125rem; }
@@ -156,23 +178,41 @@
 .btn--lg { height: var(--button-h-lg); padding-inline: var(--button-px-lg); font-size: 0.9375rem; }
 
 /* The one main action on a screen. Never more than one. */
-.btn--accent { background: var(--accent-default); color: var(--on-accent); }
-.btn--accent:hover { background: var(--accent-hover); }
-.btn--accent:active { background: var(--accent-active); }
+.btn--accent {
+  background: var(--accent-default);
+  color: var(--on-accent);
+  box-shadow: var(--glass-highlight);
+}
+.btn--accent:hover,
+.btn--accent.is-hover { background: var(--accent-hover); }
+.btn--accent:active,
+.btn--accent.is-active { background: var(--accent-active); }
 
 /* "Get in Touch" and other primary-but-not-accent actions */
-.btn--strong { background: var(--strong-default); color: var(--on-strong); }
-.btn--strong:hover { background: var(--strong-hover); }
+.btn--strong {
+  background: var(--strong-default);
+  color: var(--on-strong);
+  box-shadow: var(--glass-highlight);
+}
+.btn--strong:hover,
+.btn--strong.is-hover { background: var(--strong-hover); }
 
 .btn--outline {
   background: transparent;
   color: var(--text-primary);
-  box-shadow: inset 0 0 0 1px var(--border-default);
 }
-.btn--outline:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.btn--outline:hover,
+.btn--outline.is-hover { background: var(--border-subtle); }
+
+/* Forced states, for the /dev/components page only — they paint the
+   same ring the real :focus-visible does, so the two cannot drift. */
+.is-focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
 
 /* ───────────────────────────────────────────────────
-   IconButton
+   IconButton — 40×40, or 34×34 inside the navbar
 ─────────────────────────────────────────────────── */
 .icon-btn {
   display: inline-flex;
@@ -180,50 +220,323 @@
   justify-content: center;
   width: var(--button-h-md);
   height: var(--button-h-md);
+  flex: none;
   border-radius: var(--radius-full);
   color: var(--text-secondary);
   transition:
     color var(--dur-fast) var(--ease-std),
-    background-color var(--dur-fast) var(--ease-std);
+    background-color var(--dur-fast) var(--ease-std),
+    border-color var(--dur-fast) var(--ease-std);
 }
-.icon-btn:hover {
-  color: var(--text-primary);
-  background: var(--border-subtle);
+.icon-btn:hover,
+.icon-btn.is-hover { color: var(--text-primary); background: var(--border-subtle); }
+.icon-btn:active,
+.icon-btn.is-active { transform: translateY(1px); }
+.icon-btn:disabled { color: var(--text-disabled); cursor: not-allowed; transform: none; }
+
+.icon-btn--sm { width: 34px; height: 34px; }
+
+/* The footer and carousel buttons are bordered glass */
+.icon-btn--bordered {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-highlight);
 }
-.icon-btn:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.icon-btn--bordered:hover { background: var(--surface-1); color: var(--text-primary); }
 
 /* ───────────────────────────────────────────────────
-   StatusPill
+   StatusPill — 44 tall, padding 0 18, gap 8
 ─────────────────────────────────────────────────── */
 .status-pill {
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
-  height: var(--button-h-md);
-  padding-inline: var(--space-16);
+  height: 44px;
+  padding-inline: 18px;
   border-radius: var(--radius-full);
-  color: var(--text-primary);
-  box-shadow:
-    inset 1px 1px 0 0 var(--glass-edge),
-    inset 0 0 0 1px var(--border-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
 }
 .status-pill__dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
+  flex: none;
   border-radius: var(--radius-full);
   background: var(--accent-default);
-  flex: none;
 }
 
 /* ───────────────────────────────────────────────────
-   ContactCard — never has water behind it.
-   Opaque gradient surface with three still, blurred lights.
+   Project cards
+   Featured 960×720 (4/3) · Grid 352×440 (4/5)
+─────────────────────────────────────────────────── */
+.pcard {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: var(--surface-2);
+  color: var(--on-image-text);
+  isolation: isolate;
+  transition:
+    transform var(--dur-base) var(--ease-std),
+    box-shadow var(--dur-base) var(--ease-std);
+}
+.pcard--featured {
+  aspect-ratio: 960 / 720;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-highlight);
+}
+.pcard--grid { aspect-ratio: 352 / 440; }
+
+/* Links lift a little; a card with no link does not pretend to. */
+a.pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+
+.pcard__media { position: absolute; inset: 0; z-index: -2; }
+/* Whatever goes in — a photo or an ImageTile placeholder — fills the
+   card edge to edge, with no radius or border of its own. */
+.pcard__media > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto !important;
+}
+
+/* Bottom shade so white text stays readable over any photo */
+.pcard__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--on-image-shade);
+  pointer-events: none;
+}
+
+.pcard__content {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+.pcard--featured .pcard__content { padding: var(--space-40); }
+.pcard--grid .pcard__content { padding: var(--space-20) var(--space-24); gap: var(--space-8); }
+
+.pcard__text { display: flex; flex-direction: column; min-width: 0; }
+/* Figma caps this text box at 657px, where the title just fits on two
+   lines. The same string needs more room in the browser, so it takes
+   whatever is left beside the arrow instead — two lines either way. */
+.pcard--featured .pcard__text { gap: var(--space-8); flex: 1; }
+.pcard--grid .pcard__text { gap: var(--space-4); }
+
+.pcard__meta { color: var(--on-image-text-2); }
+.pcard__title { color: var(--on-image-text); }
+
+.pcard__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--on-image-text);
+}
+.pcard--featured .pcard__arrow { width: 44px; height: 44px; }
+.pcard--grid .pcard__arrow { width: 36px; height: 36px; }
+a.pcard:hover .pcard__arrow { background: rgb(255 255 255 / 0.34); }
+
+/* Coming soon — frosted sheet over the whole card, badge, no arrow */
+.pcard__veil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.pcard__badge {
+  position: absolute;
+  top: var(--space-12);
+  left: var(--space-12);
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-full);
+  background: var(--on-image-badge);
+  color: var(--on-image-text);
+}
+
+/* ───────────────────────────────────────────────────
+   ImageTile — the grey placeholder standing in for a
+   picture you have not supplied yet
+─────────────────────────────────────────────────── */
+.image-tile {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-16);
+  width: 100%;
+  border-radius: var(--radius-xl);
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: var(--space-24);
+}
+.image-tile__label { color: var(--text-tertiary); }
+
+/* Tile with a glass caption sitting on it, 12px from the bottom left */
+.image-tile-wrap { position: relative; }
+.image-tile-wrap .glass--label {
+  position: absolute;
+  left: var(--space-12);
+  bottom: var(--space-12);
+}
+
+/* ───────────────────────────────────────────────────
+   Device frames
+   No Figma measurements for these, so the proportions
+   are read off the case study pictures.
+─────────────────────────────────────────────────── */
+.device-phone {
+  background: var(--band-dark);
+  border-radius: 44px;
+  padding: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+.device-phone__screen {
+  border-radius: 34px;
+  overflow: hidden;
+  aspect-ratio: 9 / 19.5;
+  background: var(--surface-2);
+}
+.device-laptop {
+  background: var(--band-dark);
+  border-radius: 14px;
+  padding: 10px;
+  width: 100%;
+}
+.device-laptop__screen {
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-2);
+}
+.device-phone__screen > *,
+.device-laptop__screen > * {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+}
+
+/* ───────────────────────────────────────────────────
+   StatChip
+   lg = the result row · sm = floating over a hero
+─────────────────────────────────────────────────── */
+.stat-chip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.stat-chip--lg { padding: var(--space-24) var(--space-32); }
+.stat-chip--sm { padding: var(--space-12) var(--space-16); border-radius: var(--radius-md); }
+.stat-chip__value { color: var(--text-primary); }
+.stat-chip__label { color: var(--text-secondary); }
+
+/* ───────────────────────────────────────────────────
+   ProgressIndicator — case study side navigation.
+   Bars stacked 36px apart, right-aligned. Current one
+   40px in the accent colour, the rest 24px and faint.
+─────────────────────────────────────────────────── */
+.progress {
+  position: fixed;
+  right: var(--page-pad);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-raised);
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 33px; /* 36px pitch minus the 3px bar */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .progress { display: flex; }
+}
+.progress__btn {
+  display: block;
+  padding-block: 8px; /* a 19px tall hit area around a 3px bar */
+  margin-block: -8px;
+}
+.progress__bar {
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  transition:
+    width var(--dur-base) var(--ease-std),
+    background-color var(--dur-base) var(--ease-std);
+}
+.progress__btn:hover .progress__bar { background: var(--text-tertiary); }
+.progress__btn[aria-current='true'] .progress__bar {
+  width: 40px;
+  background: var(--accent-default);
+}
+/* Over a navy band the faint bars would vanish, so they switch to a
+   translucent white. The current bar stays rose — it clears 3:1 on
+   both backgrounds. */
+.progress--on-dark .progress__bar { background: rgb(255 255 255 / 0.32); }
+.progress--on-dark .progress__btn:hover .progress__bar { background: rgb(255 255 255 / 0.6); }
+
+/* ───────────────────────────────────────────────────
+   MoreProjects carousel
+─────────────────────────────────────────────────── */
+.more { padding-block: var(--space-80); }
+.more__head { display: flex; flex-direction: column; gap: 13px; margin-bottom: var(--space-40); }
+.more__eyebrow { color: var(--text-secondary); }
+.more__title { color: var(--text-primary); }
+
+.more__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 352px;
+  gap: var(--space-32);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* bleed past the page padding so the next card peeks in */
+  padding-inline: var(--space-4);
+  margin-inline: calc(var(--space-4) * -1);
+}
+.more__track::-webkit-scrollbar { display: none; }
+.more__track > * { scroll-snap-align: start; }
+@media (max-width: 767px) {
+  .more__track { grid-auto-columns: 78%; gap: var(--space-16); }
+}
+
+.more__arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+.more__arrows .icon-btn { width: 48px; height: 48px; }
+
+/* ───────────────────────────────────────────────────
+   ContactCard — opaque, never has water behind it.
+   1120×516, padding 107 64, three still lights.
 ─────────────────────────────────────────────────── */
 .contact-card {
   position: relative;
   isolation: isolate;
   overflow: hidden; /* clips the three lights to the card */
   border-radius: var(--radius-3xl);
+  border: 1px solid var(--border-default);
   background: linear-gradient(
     120deg,
     var(--surface-2) 0%,
@@ -231,66 +544,142 @@
     var(--surface-2) 100%
   );
   box-shadow: var(--shadow-lift);
-  border: 1px solid var(--border-subtle);
-  padding: clamp(var(--space-40), 7vw, 96px) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+  padding: clamp(var(--space-48), 9vw, 107px) var(--space-24);
   text-align: center;
 }
+@media (min-width: 768px) {
+  .contact-card { padding-inline: var(--space-64); }
+}
 
+/* Percentages are the Figma offsets over the 1120×516 card, so the
+   lights keep their position as the card scales. */
 .contact-card__glow {
   position: absolute;
   z-index: -1;
-  border-radius: var(--radius-full);
-  filter: blur(80px);
+  border-radius: 50%;
+  filter: blur(90px);
   pointer-events: none;
 }
 .contact-card__glow--tl {
-  top: -12%;
-  left: -8%;
-  width: 46%;
-  aspect-ratio: 1;
+  left: -7.1%;
+  top: -23.3%;
+  width: 41.1%;
+  height: 69.8%;
   background: var(--glow-blue);
   opacity: 0.45;
 }
 .contact-card__glow--br {
-  right: -8%;
-  bottom: -18%;
-  width: 46%;
-  aspect-ratio: 1;
+  left: 62.5%;
+  top: 53.5%;
+  width: 42.9%;
+  height: 65.9%;
   background: var(--glow-rose);
   opacity: 0.3;
 }
 .contact-card__glow--bc {
-  bottom: -28%;
-  left: 32%;
-  width: 40%;
-  aspect-ratio: 1;
+  left: 42%;
+  top: 50%;
+  width: 32.1%;
+  height: 50.4%;
   background: var(--glow-blue);
   opacity: 0.26;
 }
 
 .contact-card__heading {
-  margin-block: var(--space-32) var(--space-40);
-  /* The line break is authored in the markup, matching Figma. This only
-     stops the heading running edge to edge on very wide screens. */
+  margin: 0;
   max-width: 24ch;
-  margin-inline: auto;
   text-wrap: balance;
 }
 
 /* ───────────────────────────────────────────────────
-   Dev preview page — not shipped to visitors
+   Footer
+─────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  min-height: 40px;
+  margin-bottom: var(--space-80);
+}
+.footer__copy { color: var(--text-tertiary); }
+.footer__social { display: flex; gap: var(--space-8); }
+
+/* ───────────────────────────────────────────────────
+   Dev preview pages — never shipped to visitors
 ─────────────────────────────────────────────────── */
 .dev-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
+  gap: var(--space-80);
   padding-block: calc(var(--navbar-h) + var(--space-64)) var(--space-80);
 }
-.dev-note {
-  color: var(--text-tertiary);
-  max-width: 60ch;
+.dev-note { color: var(--text-tertiary); max-width: 62ch; }
+.dev-sec > * + * { margin-top: var(--space-16); }
+.dev-sec__title {
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border-default);
 }
-.dev-stack section > * + * { margin-top: var(--space-16); }
+.dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-24);
+}
+
+/* Light and dark side by side. [data-theme] is a plain attribute
+   selector, so putting it on a panel themes that subtree only — which
+   is how both themes can be reviewed on one screen. */
+.dev-pair {
+  display: grid;
+  gap: var(--space-16);
+}
+@media (min-width: 900px) {
+  .dev-pair { grid-template-columns: 1fr 1fr; }
+}
+.dev-panel {
+  background: var(--bg-default);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-24);
+}
+.dev-panel__name {
+  display: block;
+  margin-bottom: var(--space-16);
+  color: var(--text-tertiary);
+}
+.dev-states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+.dev-state { display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; }
+.dev-state__name { color: var(--text-tertiary); }
+/* Project cards are reviewed at their true Figma width */
+.dev-grid--cards {
+  grid-template-columns: repeat(auto-fill, 352px);
+  gap: var(--space-32);
+}
+@media (max-width: 767px) {
+  .dev-grid--cards { grid-template-columns: 1fr; }
+}
+.dev-on-dark {
+  background: var(--band-dark);
+  border-radius: var(--radius-xl);
+  padding: var(--space-24);
+}
+.dev-on-dark .dev-note { color: var(--on-image-text-2); }
 
 .swatches,
 .glass-check {
@@ -314,9 +703,6 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--border-default);
 }
-
-/* The samples need something textured behind them, or translucency is
-   invisible. This stand-in stands in for a photo. */
 .glass-check__cell {
   display: flex;
   flex-direction: column;
@@ -335,3 +721,15 @@
   font-weight: 500;
 }
 .glass-check__cell .dev-note { color: var(--on-image-text-2); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

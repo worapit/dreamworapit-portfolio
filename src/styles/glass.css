@@ -17,6 +17,12 @@
   background: var(--glass-bg);
 }
 
+/* 0. Plain glass — the hero status pill and the footer icon buttons.
+   Same fill as the base class; named so call sites stay explicit. */
+.glass--bg {
+  background: var(--glass-bg);
+}
+
 /* 1. Navbar — floats over the content on every page */
 .glass--navbar {
   background: var(--glass-nav);

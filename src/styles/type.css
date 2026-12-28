@@ -20,8 +20,14 @@
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: clamp(2.25rem, 4.86vw, 4.375rem); /* → 70px */
-  line-height: 1.36;                           /* measured off the Home frame */
+  /* The Home frame gives each line an 88px box for 70px type. */
+  line-height: 1.257;                          /* 88/70 */
   letter-spacing: -0.02em;
+}
+.t-display-home em,
+.t-display-home .is-italic {
+  font-style: italic;
+  color: var(--accent-default);
 }
 .t-display-page {
   font-family: var(--font-serif);

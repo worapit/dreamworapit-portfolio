@@ -1,0 +1,109 @@
+# home measurements
+
+Exact values from Figma, in px, at 1440 wide. x and y are measured from the top left of the page (or of the component). Fill, colour and border names are the tokens in DESIGN.md. "type" is the text style in DESIGN.md.
+
+- **Home** | x0 y0 1440×5825 | column gap 0 | padding 16 0 80 0 | fill bg/default
+  - **Hero 8 / Personal sentence** | x0 y16 1440×900
+    - **Logo** | x48 y48 49×30
+    - **Navbar Pill** | x961 y34 431×57 | row gap 24 | padding 0 8 0 14 | radius full | fill glass/nav | border 1 border/default | effect Liquid Glass/navbar
+      - **Icon Button** | x976 y45.5 34×34 | row gap 0 | radius full
+        - **Icon/sun** | x983 y52.5 20×20
+      - **Nav Link** | x1034 y49.8 35×25.5 | column gap 4
+        - **Label** | x1034 y49.8 35×20 | color text/secondary | type Label/Nav | text "Work"
+        - **Underline** | x1034 y73.8 35×1.5 | opacity 0% | fill text/primary
+      - **Nav Link** | x1093 y49.8 41×25.5 | column gap 4
+        - **Label** | x1093 y49.8 41×20 | color text/secondary | type Label/Nav | text "About"
+        - **Underline** | x1093 y73.8 41×1.5 | opacity 0% | fill text/primary
+      - **Resume** | x1158 y49.8 71×25.5 | row gap 2
+        - **Nav Link** | x1158 y49.8 53×25.5 | column gap 4
+          - **Label** | x1158 y49.8 53×20 | color text/secondary | type Label/Nav | text "Resume"
+          - **Underline** | x1158 y73.8 53×1.5 | opacity 0% | fill text/primary
+        - **Icon/arrow-up-right** | x1213 y49.8 16×16
+      - **Button** | x1253 y42.5 130×40 | row gap 8 | padding 0 20 0 20 | radius full | fill strong/default | border 1 border/strong | effect Glass/highlight
+        - **Label** | x1274 y55.5 88×14 | color on/strong | type Button/md | text "Get in Touch"
+    - **Sentence** | x112 y251 978×276 | column gap 6
+      - **Line** | x112 y251 626×88 | row gap 18
+        - **Display/Hero** | x112 y251 184×88 | color text/primary | type Display/Home | text "Hi, I’m"
+        - **Your image: photo of you** | x314 y256 110×78 | column gap 0 | radius full | fill surface/2 | border 1 border/strong
+          - **Icon/image** | x359 y285 20×20
+        - **Display/Hero** | x442 y251 296×88 | color accent/default | type Display/Home Italic | text "Worapit M."
+      - **Line** | x112 y345 897×88 | row gap 18
+        - **Display/Hero** | x112 y345 702×88 | color text/primary | type Display/Home | text "I turn complex workflows"
+        - **Your image: a film you love** | x832 y350 177×78 | column gap 0 | radius full | fill surface/2 | border 1 border/strong
+          - **Icon/image** | x910.5 y379 20×20
+      - **Line** | x112 y439 978×88 | row gap 18
+        - **Your image: a film you love** | x112 y444 130×78 | column gap 0 | radius full | fill surface/2 | border 1 border/strong
+          - **Icon/image** | x167 y473 20×20
+        - **Display/Hero** | x260 y439 830×88 | color text/primary | type Display/Home | text "into products that feel natural,"
+    - **Button** | x112 y706 153×48 | row gap 8 | padding 0 28 0 28 | radius full | fill accent/default | border 1 border/strong | effect Glass/highlight
+      - **Label** | x141 y722.5 95×15 | color on/accent | type Button/lg | text "See my work"
+    - **Button** | x277 y706 117×48 | row gap 8 | padding 0 28 0 28 | radius full | border 1 border/strong
+      - **Label** | x306 y722.5 59×15 | color text/primary | type Button/lg | text "Resume"
+    - **Status Pill** | x418 y708 248×44 | row gap 8 | padding 0 18 0 18 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+      - **Dot** | x437 y726 8×8 | fill accent/default
+      - **Label** | x453 y718 194×24 | color text/secondary | type Label/Pill | text "Open to product design roles"
+  - **Spacer** | x0 y916 1440×48
+  - **Featured Work** | x663.5 y964 113×51 | column gap 8
+    - **Label/Lead** | x663.5 y964 113×27 | color text/secondary | type Label/Lead | text "Featured Work"
+    - **Icon/chevron-down** | x712 y999 16×16
+  - **Spacer** | x0 y1015 1440×345
+  - **Featured projects** | x240 y1360 960×3420 | column gap 180
+    - **Project Card / Featured** | x240 y1360 960×720 | column gap 0 | radius 24 | border 1 border/strong | effect Glass/highlight
+      - **Thumbnail** | x240 y1360 960×720 | fill image
+      - **Shade** | x240 y1360 960×720 | fill gradient
+      - **Content** | x241 y1882 958×197 | row gap 24 | padding 40 40 40 40
+        - **Text** | x281 y1922 657×117 | column gap 8
+          - **Meta** | x281 y1922 233×25 | color on-image/text-2 | type Label/Meta | text "Livinginsider | Create/Edit Post"
+          - **Title** | x281 y1955 657×84 | color on-image/text | type Title/Project | text "Making a complex listing flow manageable, backed by a shared design system."
+        - **Arrow** | x1115 y1995 44×44 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+          - **Icon/arrow-up-right** | x1127 y2007 20×20
+    - **Project Card / Featured** | x240 y2260 960×720 | column gap 0 | radius 24 | border 1 border/strong | effect Glass/highlight
+      - **Thumbnail** | x240 y2260 960×720 | fill image
+      - **Shade** | x240 y2260 960×720 | fill gradient
+      - **Content** | x241 y2782 958×197 | row gap 24 | padding 40 40 40 40
+        - **Text** | x281 y2822 657×117 | column gap 8
+          - **Meta** | x281 y2822 218×25 | color on-image/text-2 | type Label/Meta | text "Livinginsider | Design System"
+          - **Title** | x281 y2855 657×84 | color on-image/text | type Title/Project | text "Exploring how people search and get help through AI."
+        - **Arrow** | x1115 y2895 44×44 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+          - **Icon/arrow-up-right** | x1127 y2907 20×20
+    - **Project Card / Featured** | x240 y3160 960×720 | column gap 0 | radius 24 | border 1 border/strong | effect Glass/highlight
+      - **Thumbnail** | x240 y3160 960×720 | fill image
+      - **Shade** | x240 y3160 960×720 | fill gradient
+      - **Content** | x241 y3682 958×197 | row gap 24 | padding 40 40 40 40
+        - **Text** | x281 y3722 657×117 | column gap 8
+          - **Meta** | x281 y3722 237×25 | color on-image/text-2 | type Label/Meta | text "Livinginsider | Credit & Package"
+          - **Title** | x281 y3755 657×84 | color on-image/text | type Title/Project | text "Making credits and packages clear for users and for the business."
+        - **Arrow** | x962 y3795 44×44 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+          - **Icon/arrow-up-right** | x974 y3807 20×20
+    - **Project Card / Featured** | x240 y4060 960×720 | column gap 0 | radius 24 | border 1 border/strong | effect Glass/highlight
+      - **Thumbnail** | x240 y4060 960×720 | fill image
+      - **Shade** | x240 y4060 960×720 | fill gradient
+      - **Content** | x241 y4582 958×197 | row gap 24 | padding 40 40 40 40
+        - **Text** | x281 y4622 657×117 | column gap 8
+          - **Meta** | x281 y4622 299×25 | color on-image/text-2 | type Label/Meta | text "ScoreOBE+ | Outcome-Based Education"
+          - **Title** | x281 y4655 657×84 | color on-image/text | type Title/Project | text "Enabling better academic outcomes through intuitive education tools."
+        - **Arrow** | x1115 y4695 44×44 | row gap 0 | radius full | fill glass/arrow | effect Liquid Glass/arrow
+          - **Icon/arrow-up-right** | x1127 y4707 20×20
+  - **Spacer** | x0 y4780 1440×381
+  - **Contact Card / Glass** | x160 y5161 1120×516 | column gap 40 | padding 107 64 107 64 | radius 24 | fill gradient | border 1 border/default | effect Shadow/lift
+    - **Colour light** | x80 y5041 460×360 | opacity 45% | fill glow/blue
+    - **Colour light** | x860 y5437 480×340 | opacity 30% | fill glow/rose
+    - **Colour light** | x630.4 y5419 360×260 | opacity 26% | fill glow/blue
+    - **Status Pill** | x564 y5269 312×44 | row gap 8 | padding 0 18 0 18 | radius full | fill glass/control | border 1 border/strong
+      - **Dot** | x583 y5287 8×8 | fill accent/default
+      - **Label** | x599 y5279 258×24 | color text/secondary | type Label/Pill | text "Available for Freelance • Collaborations"
+    - **Heading** | x456 y5353 528×128 | color text/primary | type Display/Section | text "Let’s build something / meaningful together."
+    - **Button** | x647 y5521 146×48 | row gap 8 | padding 0 28 0 28 | radius full | fill glass/control | border 1 border/strong
+      - **Label** | x676 y5537.5 88×15 | color text/primary | type Button/lg | text "Contact Me"
+  - **Spacer** | x0 y5677 1440×28
+  - **Footer** | x160 y5705 1120×40 | row gap 0
+    - **Copyright** | x160 y5714.5 104×21 | color text/tertiary | type Body/Small | text "© 2026 w0rapit"
+    - **Social** | x1144 y5705 136×40 | row gap 8
+      - **Icon Button** | x1144 y5705 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/linkedin** | x1154 y5715 20×20
+      - **Icon Button** | x1192 y5705 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/instagram** | x1202 y5715 20×20
+      - **Icon Button** | x1240 y5705 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/mail** | x1250 y5715 20×20
+  - **Button** | x1263 y820 137×40 | row gap 8 | padding 0 20 0 20 | radius full | border 1 border/strong
+    - **Label** | x1284 y833 95×14 | color text/primary | type Button/md | text "All Projects →"

@@ -1,0 +1,157 @@
+/* ═══════════════════════════════════════════════════
+   HOME
+   Figma: 1440×5825, page padding 16 top / 80 bottom.
+   Values below are the design/specs/home.md numbers.
+   Everything scales down from there.
+═══════════════════════════════════════════════════ */
+
+.home {
+  padding-top: var(--space-16);
+  /* Figma: 28 between the contact card and the footer. The 80 below
+     the footer is the footer's own bottom margin. */
+  padding-bottom: 28px;
+}
+
+/* ── Hero: 1440×900, content inset 112 ───────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 900px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: var(--page-pad-sm);
+  /* clears the floating navbar */
+  padding-top: calc(var(--navbar-h) + var(--space-48));
+  padding-bottom: var(--space-48);
+}
+@media (min-width: 768px) {
+  .hero { padding-inline: var(--page-pad-md); }
+}
+@media (min-width: 1024px) {
+  .hero {
+    padding-inline: 112px;
+    padding-top: 235px;
+    padding-bottom: 56px;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 1023px) {
+  .hero { min-height: auto; }
+}
+
+/* The sentence: three lines, 6px apart, items 18px apart inside a line */
+.hero__sentence {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 978px;
+}
+.hero__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+/* At desktop each line stays on one line, as in the Home frame.
+   Source Serif 4 renders these strings wider in the browser than
+   Figma measures them, so the sentence block is allowed past its
+   978px Figma width rather than wrapping — see the note to you. */
+@media (min-width: 1024px) {
+  .hero__sentence { max-width: none; }
+  .hero__line { flex-wrap: nowrap; white-space: nowrap; }
+}
+
+/* Inline picture chips. Sized in em of the heading, so they keep their
+   Figma proportions at every width without a second clamp. */
+.hero__chip {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 1.114em;              /* 78/70 */
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-tertiary);
+}
+.hero__chip--a { width: 1.571em; }  /* 110/70 */
+.hero__chip--b { width: 2.529em; }  /* 177/70 */
+.hero__chip--c { width: 1.857em; }  /* 130/70 */
+
+/* Actions row: accent, outline, then the pill 24px further along */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-40);
+}
+.hero__actions .status-pill { margin-inline-start: var(--space-12); }
+@media (min-width: 1024px) {
+  .hero__actions { margin-top: 179px; }
+}
+@media (max-width: 480px) {
+  .hero__actions .status-pill { margin-inline-start: 0; }
+}
+
+/* "All Projects →" — bottom right of the hero */
+.hero__all {
+  align-self: flex-end;
+  margin-top: var(--space-32);
+}
+@media (min-width: 1024px) {
+  .hero__all {
+    position: absolute;
+    right: 40px;
+    bottom: 56px;
+    margin-top: 0;
+  }
+}
+
+/* ── "Featured Work" scroll hint ─────────────────────────────────── */
+.home__hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-48);
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.home__hint:hover { color: var(--text-primary); }
+
+/* ── Featured projects: 960 wide, 180 apart ──────────────────────── */
+/* 960 wide and centred, with its own gutters below desktop so it never
+   touches the edge. Deliberately not .wrap — that container is 1120. */
+.home__featured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-80);
+  width: 100%;
+  max-width: calc(960px + var(--page-pad-sm) * 2);
+  margin: var(--space-80) auto 0;
+  padding-inline: var(--page-pad-sm);
+}
+@media (min-width: 768px) {
+  .home__featured {
+    max-width: calc(960px + var(--page-pad-md) * 2);
+    padding-inline: var(--page-pad-md);
+  }
+}
+@media (min-width: 1024px) {
+  .home__featured {
+    max-width: 960px;
+    padding-inline: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .home__featured {
+    gap: 180px;
+    margin-top: 345px;
+  }
+}
+
+/* ── Contact + footer ────────────────────────────────────────────── */
+.home__contact { margin-top: var(--space-80); }
+@media (min-width: 1024px) {
+  .home__contact { margin-top: 381px; }
+}

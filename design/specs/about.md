@@ -1,0 +1,100 @@
+# about measurements
+
+Exact values from Figma, in px, at 1440 wide. x and y are measured from the top left of the page (or of the component). Fill, colour and border names are the tokens in DESIGN.md. "type" is the text style in DESIGN.md.
+
+- **About 4 / My journey** | x0 y0 1440×1958 | column gap 0 | padding 0 0 40 0 | fill bg/default
+  - **Header** | x0 y0 1440×89 | row gap 0 | padding 16 48 16 48
+    - **Logo** | x48 y29.5 49×30
+    - **Navbar Pill** | x961 y16 431×57 | row gap 24 | padding 0 8 0 14 | radius full | fill glass/nav | border 1 border/default | effect Liquid Glass/navbar
+      - **Icon Button** | x976 y27.5 34×34 | row gap 0 | radius full
+        - **Icon/sun** | x983 y34.5 20×20
+      - **Nav Link** | x1034 y31.8 35×25.5 | column gap 4
+        - **Label** | x1034 y31.8 35×20 | color text/secondary | type Label/Nav | text "Work"
+        - **Underline** | x1034 y55.8 35×1.5 | opacity 0% | fill text/primary
+      - **Nav Link** | x1093 y31.8 41×25.5 | column gap 4
+        - **Label** | x1093 y31.8 41×20 | color text/primary | type Label/Nav | text "About"
+        - **Underline** | x1093 y55.8 41×1.5 | fill accent/default
+      - **Resume** | x1158 y31.8 71×25.5 | row gap 2
+        - **Nav Link** | x1158 y31.8 53×25.5 | column gap 4
+          - **Label** | x1158 y31.8 53×20 | color text/secondary | type Label/Nav | text "Resume"
+          - **Underline** | x1158 y55.8 53×1.5 | opacity 0% | fill text/primary
+        - **Icon/arrow-up-right** | x1213 y31.8 16×16
+      - **Button** | x1253 y24.5 130×40 | row gap 8 | padding 0 20 0 20 | radius full | fill strong/default | border 1 border/strong | effect Glass/highlight
+        - **Label** | x1274 y37.5 88×14 | color on/strong | type Button/md | text "Get in Touch"
+  - **Intro** | x160 y89 1120×298 | column gap 12 | padding 80 0 64 0
+    - **Label/Eyebrow** | x160 y169 79×24 | color text/secondary | type Label/Eyebrow | text "About me"
+    - **Display/Page** | x160 y205 1008×74 | color text/primary | type Display/Page | text "Somewhere between logic and creativity."
+    - **Body/XLarge** | x160 y291 800×32 | color text/secondary | type Body/XLarge | text "Hi, I’m Worapitcha, but you can call me Dream! I’m a UX/UI Designer based in Thailand "
+  - **Journey** | x276 y387 888×559 | row gap 24
+    - **2023** | x276 y387 204×487 | column gap 12 | padding 64 0 0 0
+      - **Image Tile** | x276 y451 204×250 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+        - **Icon/image** | x368 y548.5 20×20
+        - **Label** | x303.5 y584.5 149×19 | color text/tertiary | type Label/Overline | text "Mockup: first product"
+      - **Display/Subsection** | x276 y713 204×53 | color text/primary | type Display/Subsection | text "2024"
+      - **Body/Default** | x276 y778 204×96 | color text/secondary | type Body/Default | text "ร่วมสร้างและออกแบบ on ScoreOBE+ ที่มีการขาย pitching และทำงาน freelance ให้กับ ระบบ SDQueue ของทางมหาลัย"
+    - **2024** | x504 y387 204×423 | column gap 12
+      - **Image Tile** | x504 y387 204×250 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+        - **Icon/image** | x596 y484.5 20×20
+        - **Label** | x518.5 y520.5 175×19 | color text/tertiary | type Label/Overline | text "Mockup: research moment"
+      - **Display/Subsection** | x504 y649 204×53 | color text/primary | type Display/Subsection | text "2025"
+      - **Body/Default** | x504 y714 204×96 | color text/secondary | type Body/Default | text "Graduated with first-class honours สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยเชียงใหม่"
+    - **2025** | x732 y387 204×559 | column gap 12 | padding 64 0 0 0
+      - **Image Tile** | x732 y451 204×250 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+        - **Icon/image** | x824 y548.5 20×20
+        - **Label** | x772 y584.5 124×19 | color text/tertiary | type Label/Overline | text "Photo: graduation"
+      - **Display/Subsection** | x732 y713 204×53 | color text/primary | type Display/Subsection | text "2026"
+      - **Body/Default** | x732 y778 204×168 | color text/secondary | type Body/Default | text "Designing PropTech products at Livinginsider, focused on workflows, create post property detil design systems and AI-assisted design. / Currently designing PropTech products at Livinginsider."
+    - **Now** | x960 y387 204×423 | column gap 12
+      - **Image Tile** | x960 y387 204×250 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+        - **Icon/image** | x1052 y484.5 20×20
+        - **Label** | x986.5 y520.5 151×19 | color text/tertiary | type Label/Overline | text "Mockup: current work"
+      - **Display/Subsection** | x960 y649 204×53 | color text/primary | type Display/Subsection | text "Now"
+      - **Body/Default** | x960 y714 204×96 | color text/secondary | type Body/Default | text "Designing PropTech products and use AI Playground for learnign to improve the workflow"
+  - **Off duty** | x160 y946 1120×342 | column gap 24 | padding 88 0 0 0
+    - **Label/Section** | x160 y1034 1120×30 | color text/secondary | type Label/Section | text "And on my days off"
+    - **Row** | x160 y1088 1120×200 | row gap 16
+      - **Journal** | x160 y1088 268×200 | column gap 8
+        - **Image Tile** | x160 y1088 268×200 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+          - **Icon/image** | x284 y1160.5 20×20
+          - **Label** | x266.5 y1196.5 55×19 | color text/tertiary | type Label/Overline | text "Journal"
+        - **Glass label** | x172 y1240 121×36 | row gap 0 | padding 8 14 8 14 | radius full | fill glass/label | effect Liquid Glass/label
+          - **Label/Value** | x186 y1248 93×20 | color on-image/text | type Label/Value | text "AI Playground"
+      - **Artwork** | x444 y1088 268×200 | column gap 8
+        - **Image Tile** | x444 y1088 268×200 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+          - **Icon/image** | x568 y1160.5 20×20
+          - **Label** | x548.5 y1196.5 59×19 | color text/tertiary | type Label/Overline | text "Artwork"
+        - **Glass label** | x456 y1240 109×36 | row gap 0 | padding 8 14 8 14 | radius full | fill glass/label | effect Liquid Glass/label
+          - **Label/Value** | x470 y1248 81×20 | color on-image/text | type Label/Value | text "Vibe coding"
+      - **Movie reviews** | x728 y1088 268×200 | column gap 8
+        - **Image Tile** | x728 y1088 268×200 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+          - **Icon/image** | x852 y1160.5 20×20
+          - **Label** | x815 y1196.5 94×19 | color text/tertiary | type Label/Overline | text "Movie reviews"
+        - **Glass label** | x740 y1240 83×36 | row gap 0 | padding 8 14 8 14 | radius full | fill glass/label | effect Liquid Glass/label
+          - **Label/Value** | x754 y1248 55×20 | color on-image/text | type Label/Value | text "Podcast"
+      - **Videos** | x1012 y1088 268×200 | column gap 8
+        - **Image Tile** | x1012 y1088 268×200 | column gap 16 | radius 16 | fill surface/2 | border 1 border/default
+          - **Icon/image** | x1136 y1160.5 20×20
+          - **Label** | x1124.5 y1196.5 43×19 | color text/tertiary | type Label/Overline | text "Videos"
+        - **Glass label** | x1024 y1240 75×36 | row gap 0 | padding 8 14 8 14 | radius full | fill glass/label | effect Liquid Glass/label
+          - **Label/Value** | x1038 y1248 47×20 | color on-image/text | type Label/Value | text "Videos"
+  - **Spacer** | x715 y1288 10×120
+  - **Contact Card / Glass** | x160 y1408 1120×430 | column gap 40 | padding 64 64 64 64 | radius 24 | fill gradient | border 1 border/default | effect Shadow/lift
+    - **Colour light** | x80 y1288 460×360 | opacity 45% | fill glow/blue
+    - **Colour light** | x860 y1598 480×340 | opacity 30% | fill glow/rose
+    - **Colour light** | x630.4 y1623 360×260 | opacity 26% | fill glow/blue
+    - **Status Pill** | x564 y1473 312×44 | row gap 8 | padding 0 18 0 18 | radius full | fill glass/control | border 1 border/strong
+      - **Dot** | x583 y1491 8×8 | fill accent/default
+      - **Label** | x599 y1483 258×24 | color text/secondary | type Label/Pill | text "Available for Freelance • Collaborations"
+    - **Heading** | x456 y1557 528×128 | color text/primary | type Display/Section | text "Let’s build something / meaningful together."
+    - **Button** | x647 y1725 146×48 | row gap 8 | padding 0 28 0 28 | radius full | fill glass/control | border 1 border/strong
+      - **Label** | x676 y1741.5 88×15 | color text/primary | type Button/lg | text "Contact Me"
+  - **Spacer** | x715 y1838 10×40
+  - **Footer** | x160 y1878 1120×40 | row gap 0
+    - **Copyright** | x160 y1887.5 104×21 | color text/tertiary | type Body/Small | text "© 2026 w0rapit"
+    - **Social** | x1144 y1878 136×40 | row gap 8
+      - **Icon Button** | x1144 y1878 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/linkedin** | x1154 y1888 20×20
+      - **Icon Button** | x1192 y1878 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/instagram** | x1202 y1888 20×20
+      - **Icon Button** | x1240 y1878 40×40 | row gap 0 | radius full | fill glass/bg | border 1 border/strong | effect Glass/highlight
+        - **Icon/mail** | x1250 y1888 20×20

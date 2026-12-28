@@ -3,6 +3,8 @@ import { Source_Serif_4, DM_Sans, IBM_Plex_Sans_Thai } from 'next/font/google';
 import '@/styles/globals.css';
 import { THEME_INIT_SCRIPT } from '@/hooks/useTheme';
 import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import ContactModalHost from '@/components/layout/ContactModalHost';
 
 /* ── Fonts ──
    Self-hosted by next/font, so there is no layout shift and no request
@@ -65,6 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1}>
           {children}
         </main>
+        <div className="wrap">
+          <Footer />
+        </div>
+        {/* Mounted at layout level so the modal's position:fixed
+            resolves against the viewport, not a transformed ancestor. */}
+        <ContactModalHost />
       </body>
     </html>
   );

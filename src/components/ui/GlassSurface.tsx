@@ -1,6 +1,13 @@
 import type { ElementType, ComponentPropsWithoutRef, ReactNode } from 'react';
 
-export type GlassVariant = 'navbar' | 'arrow' | 'cover' | 'card' | 'control' | 'label';
+export type GlassVariant =
+  | 'bg'
+  | 'navbar'
+  | 'arrow'
+  | 'cover'
+  | 'card'
+  | 'control'
+  | 'label';
 
 type GlassSurfaceProps<T extends ElementType> = {
   /** Which DESIGN.md recipe to use. */
