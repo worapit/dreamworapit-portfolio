@@ -85,10 +85,15 @@ void main() {
 // uniforms) — WebGL1 GLSL ES requires `for` loop bounds to be
 // compile-time constant expressions.
 //
-// Colours come from DESIGN.md → WATER BACKGROUND. causticFloor and
-// sparkle are vec3 (they were single floats before the Dusk Rose
-// palette), which is what lets light mode stay almost white while the
-// blue shows only in the soft shadows.
+// THIS SHADER IS THE LIVE SITE'S, CHARACTER FOR CHARACTER.
+// Restored from commit da0a2c3 on request. Do not "tidy" it: the
+// caustic, wave and ripple functions each have their own aspect-ratio
+// correction, and the look depends on their exact constants.
+//
+// It therefore keeps the ORIGINAL colours, not the ones in DESIGN.md →
+// WATER BACKGROUND (which also asks for causticFloor and sparkle as
+// vec3). DESIGN.md is out of date on this section — see the note in
+// the chat before changing anything here.
 function buildFragmentShader({ causticIters, rippleCount }: Tier): string {
   return `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -126,47 +131,55 @@ float fbm(vec2 p) {
 }
 
 float caustic(vec2 uv, float t) {
-  vec2 p = uv * 3.0;
-  float acc = 0.0;
-  for (int i = 0; i < ${causticIters}; i++) {
-    float fi = float(i);
-    vec2 q = p + vec2(
-      sin(p.y * 1.7 + t * 0.6 + fi * 1.3),
-      cos(p.x * 1.5 - t * 0.5 + fi * 1.1)
-    ) * 0.45;
-    acc += 1.0 / (1.0 + 8.0 * length(fract(q) - 0.5));
-    p = q * 1.25;
+  float ar  = u_res.x / u_res.y;
+  vec2  uv2 = uv * vec2(ar, 1.0);
+  vec2  p   = mod(uv2 * 6.28318, 6.28318) - 250.0;
+  vec2  i   = p;
+  float c   = 1.0;
+  float inten = 0.005;
+  for (int n = 0; n < ${causticIters}; n++) {
+    float tn = t * (1.0 - (3.5 / float(n + 1)));
+    i = p + vec2(cos(tn - i.x) + sin(tn + i.y), sin(tn - i.y) + cos(tn + i.x));
+    c += 1.0 / length(vec2(p.x / (sin(i.x + tn) / inten), p.y / (cos(i.y + tn) / inten)));
   }
-  return clamp(acc / float(${causticIters}), 0.0, 1.0);
+  c /= ${causticIters}.0;
+  c = 1.17 - pow(c, 1.4);
+  return clamp(pow(abs(c), 8.0), 0.0, 1.0);
 }
 
 float waveH(vec2 uv, float t) {
-  vec2 p = uv * 2.4;
-  float h = fbm(p + vec2(t * 0.06, t * 0.04)) * 0.6;
-  h += sin(dot(p, vec2( 2.1,  1.7)) - t * 0.55) * 0.12;
+  float ar = u_res.x / u_res.y;
+  vec2 p   = uv * vec2(ar, 1.0);
+  float h  = 0.0;
+  h += sin(dot(p, vec2( 2.1,  1.7)) + t * 0.55) * 0.22;
+  h += sin(dot(p, vec2(-1.4,  2.5)) + t * 0.42) * 0.16;
   h += sin(dot(p, vec2( 3.2, -1.1)) + t * 0.72) * 0.10;
+  h += sin(dot(p, vec2( 0.9,  3.3)) + t * 0.50) * 0.12;
+  h += sin(dot(p, vec2(-2.6,  0.8)) - t * 0.60) * 0.08;
   return h;
 }
 
-float rippleH(vec2 uv, float now) {
-  float sum = 0.0;
+float rippleH(vec2 uv, float t) {
+  float ar = u_res.x / u_res.y;
+  vec2 sc  = vec2(ar, 1.0);
+  float h  = 0.0;
   for (int i = 0; i < ${rippleCount}; i++) {
-    vec4 r = u_rip[i];
-    float age = now - r.z;
+    vec4  r   = u_rip[i];
+    float age = t - r.z;
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
-    float d = distance(uv, r.xy);
-    float wave = sin(d * 52.0 - age * 7.0);
-    float fall = exp(-d * 7.0) * exp(-age * 1.1);
-    sum += wave * fall * r.w * gate;
+    float d   = length((uv - r.xy) * sc);
+    float wf  = d - age * 0.36;
+    float env = exp(-d * 2.4) * exp(-age * 1.1) * r.w;
+    float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
+    h += osc * env * gate;
   }
-  return sum * 0.055;
+  return h;
 }
 
 void main() {
-  vec2 uv  = v_uv;
-  uv.x    *= u_res.x / u_res.y;
-
   float t  = u_time * 0.50;
+  vec2  uv = v_uv;
+
   float e  = 0.003;
   float h  = waveH(uv,             t) + rippleH(uv,             u_time);
   float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time);
@@ -179,26 +192,20 @@ void main() {
   float tilt = 1.0 - abs(norm.z);
   float refl = clamp(tilt * 8.0, 0.0, 1.0);
 
-  // DESIGN.md → WATER BACKGROUND
-  vec3 baseL = vec3(0.990, 0.995, 1.000);
-  vec3 skyL  = vec3(0.560, 0.706, 0.890);
-  vec3 baseD = vec3(0.051, 0.102, 0.200);
-  vec3 skyD  = vec3(0.300, 0.450, 0.680);
+  vec3 baseL = vec3(0.986, 0.991, 0.999);
+  vec3 skyL  = vec3(0.750, 0.840, 0.940);
+  vec3 baseD = vec3(0.038, 0.052, 0.088);
+  vec3 skyD  = vec3(0.120, 0.220, 0.420);
 
-  vec3 floorL   = vec3(0.935, 0.957, 0.982);
-  vec3 floorD   = vec3(0.680, 0.700, 0.740);
-  vec3 sparkleL = vec3(0.050, 0.050, 0.050);
-  vec3 sparkleD = vec3(0.240, 0.320, 0.420);
-
-  vec3  base         = mix(baseL,    baseD,    u_dark);
-  vec3  sky          = mix(skyL,     skyD,     u_dark);
-  vec3  causticFloor = mix(floorL,   floorD,   u_dark);
-  vec3  sparkle      = mix(sparkleL, sparkleD, u_dark);
-  float skyMix       = mix(0.03,     0.12,     u_dark);
+  vec3 base       = mix(baseL, baseD, u_dark);
+  vec3 sky        = mix(skyL,  skyD,  u_dark);
+  float skyMix    = mix(0.028, 0.090, u_dark);
+  float causticFloor = mix(0.940, 0.560, u_dark);
+  float sparkleAmt   = mix(0.050, 0.130, u_dark);
 
   vec3 col = mix(base, sky, refl * skyMix);
-  col *= mix(causticFloor, vec3(1.0), c);
-  col += pow(c, 6.0) * sparkle;
+  col *= mix(causticFloor, 1.0, c);
+  col += pow(c, 6.0) * sparkleAmt;
   col  = clamp(col, 0.0, 1.0);
 
   gl_FragColor = vec4(col, 1.0);
