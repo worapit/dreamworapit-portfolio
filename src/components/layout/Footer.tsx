@@ -26,7 +26,7 @@ export default function Footer() {
             external={!href.startsWith('mailto:')}
             bordered
           >
-            <Icon size={20} />
+            <Icon weight="fill" size={20} />
           </IconButton>
         ))}
       </div>

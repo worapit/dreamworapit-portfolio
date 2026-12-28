@@ -153,7 +153,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           onClick={onClose}
           aria-label="Close"
         >
-          <X size={20} />
+          <X weight="fill" size={20} />
         </button>
 
         {/* ── Left: editorial panel ── */}
@@ -179,7 +179,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
               >
-                <Icon size={20} />
+                <Icon weight="fill" size={20} />
               </a>
             ))}
           </nav>
@@ -200,7 +200,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
           {status === 'success' && (
             <p className="cmodal__toast cmodal__toast--ok t-body-sm" role="status">
-              <Check size={16} aria-hidden /> Message sent — I&rsquo;ll be in
+              <Check weight="fill" size={16} aria-hidden /> Message sent — I&rsquo;ll be in
               touch soon.
             </p>
           )}

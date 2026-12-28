@@ -34,7 +34,7 @@ export default function Navbar() {
       <NavLink href={RESUME_HREF} external onClick={close}>
         Resume
       </NavLink>
-      <ArrowUpRight size={16} aria-hidden />
+      <ArrowUpRight weight="fill" size={16} aria-hidden />
     </span>
   );
 
@@ -52,7 +52,7 @@ export default function Navbar() {
             onClick={toggle}
             pressed={isDark}
           >
-            {isDark ? <Moon size={20} /> : <Sun size={20} />}
+            {isDark ? <Moon weight="fill" size={20} /> : <Sun weight="fill" size={20} />}
           </IconButton>
 
           <div className="nav__links">
@@ -75,7 +75,7 @@ export default function Navbar() {
             expanded={open}
             controls="nav-menu"
           >
-            {open ? <X size={20} /> : <List size={20} />}
+            {open ? <X weight="fill" size={20} /> : <List weight="fill" size={20} />}
           </IconButton>
         </GlassSurface>
       </div>

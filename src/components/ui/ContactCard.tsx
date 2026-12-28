@@ -11,6 +11,11 @@ export type ContactCardProps = {
   heading: ReactNode;
   /** Label on the single button. */
   action?: string;
+  /**
+   * Figma ships two heights: 516 with 107 padding on Home, and 430
+   * with 64 padding on Work and About.
+   */
+  size?: 'tall' | 'compact';
 };
 
 /**
@@ -24,9 +29,14 @@ export default function ContactCard({
   status,
   heading,
   action = 'Contact Me',
+  size = 'tall',
 }: ContactCardProps) {
   return (
-    <section className="contact-card" id="contact" aria-labelledby="contact-heading">
+    <section
+      className={`contact-card contact-card--${size}`}
+      id="contact"
+      aria-labelledby="contact-heading"
+    >
       <span className="contact-card__glow contact-card__glow--tl" aria-hidden />
       <span className="contact-card__glow contact-card__glow--br" aria-hidden />
       <span className="contact-card__glow contact-card__glow--bc" aria-hidden />

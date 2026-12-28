@@ -30,7 +30,7 @@ export default function ImageTile({
       role="img"
       aria-label={`Placeholder: ${label}`}
     >
-      <ImageIcon size={20} aria-hidden />
+      <ImageIcon weight="fill" size={20} aria-hidden />
       <span className="image-tile__label t-label-overline">{label}</span>
     </div>
   );

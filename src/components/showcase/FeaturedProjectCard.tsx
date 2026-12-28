@@ -32,7 +32,7 @@ export default function FeaturedProjectCard({
         </span>
 
         <GlassSurface variant="arrow" as="span" className="pcard__arrow" aria-hidden>
-          <ArrowUpRight size={20} />
+          <ArrowUpRight weight="fill" size={20} />
         </GlassSurface>
       </span>
     </Link>

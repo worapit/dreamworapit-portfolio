@@ -96,7 +96,7 @@ export default function MoreProjects({ projects, currentSlug }: MoreProjectsProp
           onClick={() => step(-1)}
           disabled={atStart}
         >
-          <CaretLeft size={20} />
+          <CaretLeft weight="fill" size={20} />
         </IconButton>
         <IconButton
           label="Next project"
@@ -104,7 +104,7 @@ export default function MoreProjects({ projects, currentSlug }: MoreProjectsProp
           onClick={() => step(1)}
           disabled={atEnd}
         >
-          <CaretRight size={20} />
+          <CaretRight weight="fill" size={20} />
         </IconButton>
       </div>
     </section>

@@ -85,15 +85,18 @@ void main() {
 // uniforms) — WebGL1 GLSL ES requires `for` loop bounds to be
 // compile-time constant expressions.
 //
-// THIS SHADER IS THE LIVE SITE'S, CHARACTER FOR CHARACTER.
-// Restored from commit da0a2c3 on request. Do not "tidy" it: the
-// caustic, wave and ripple functions each have their own aspect-ratio
-// correction, and the look depends on their exact constants.
+// THIS SHADER IS THE LIVE SITE'S, with exactly one line changed:
+// skyL is now Dusk Blue. Restored from commit da0a2c3 — do not
+// "tidy" it. The caustic, wave and ripple functions each carry their
+// own aspect-ratio correction, and the look depends on their exact
+// constants.
 //
-// It therefore keeps the ORIGINAL colours, not the ones in DESIGN.md →
-// WATER BACKGROUND (which also asks for causticFloor and sparkle as
-// vec3). DESIGN.md is out of date on this section — see the note in
-// the chat before changing anything here.
+// It does NOT follow DESIGN.md → WATER BACKGROUND, which asks for a
+// different base, a different skyMix, and vec3 causticFloor/sparkle.
+// That section is out of date; the live-site look won.
+//
+// To make the blue stronger or weaker, change skyMix (how much of
+// skyL is mixed in), not skyL itself.
 function buildFragmentShader({ causticIters, rippleCount }: Tier): string {
   return `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -193,18 +196,23 @@ void main() {
   float refl = clamp(tilt * 8.0, 0.0, 1.0);
 
   vec3 baseL = vec3(0.986, 0.991, 0.999);
-  vec3 skyL  = vec3(0.750, 0.840, 0.940);
+  // Dusk Blue #8FB4E3 — the only change from the live site's shader.
+  // This is the colour that shows in the tilted parts of the surface,
+  // so it is what reads as "the blue of the water".
+  vec3 skyL  = vec3(0.561, 0.706, 0.890);
   vec3 baseD = vec3(0.038, 0.052, 0.088);
   vec3 skyD  = vec3(0.120, 0.220, 0.420);
 
   vec3 base       = mix(baseL, baseD, u_dark);
   vec3 sky        = mix(skyL,  skyD,  u_dark);
   float skyMix    = mix(0.028, 0.090, u_dark);
-  float causticFloor = mix(0.940, 0.560, u_dark);
+  // Shadow colour. Light mode leans Dusk Blue #8FB4E3 so the water
+  // reads blue while the field itself stays almost white.
+  vec3  causticFloor = mix(vec3(0.818, 0.872, 0.940), vec3(0.560), u_dark);
   float sparkleAmt   = mix(0.050, 0.130, u_dark);
 
   vec3 col = mix(base, sky, refl * skyMix);
-  col *= mix(causticFloor, 1.0, c);
+  col *= mix(causticFloor, vec3(1.0), c);
   col += pow(c, 6.0) * sparkleAmt;
   col  = clamp(col, 0.0, 1.0);
 

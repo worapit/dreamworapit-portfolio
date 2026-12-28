@@ -1,0 +1,75 @@
+import type { Metadata } from 'next';
+import WaterBackground from '@/components/identity/WaterBackground';
+import ContactCard from '@/components/ui/ContactCard';
+import ImageTile from '@/components/ui/ImageTile';
+import { ABOUT_PAGE, JOURNEY, OFF_DUTY } from '@/content/about';
+import { CONTACT } from '@/content/work';
+
+export const metadata: Metadata = {
+  title: 'About — w0rapit',
+  description:
+    "Hi, I'm Worapitcha, but you can call me Dream! I'm a UX/UI Designer based in Thailand.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <WaterBackground fixed />
+
+      <div className="page page--about">
+        <div className="wrap">
+          <header className="page__head">
+            <p className="t-label-eyebrow page__eyebrow">{ABOUT_PAGE.eyebrow}</p>
+            <h1 className="t-display-page">{ABOUT_PAGE.heading}</h1>
+            <p className="t-body-xl page__intro">{ABOUT_PAGE.intro}</p>
+          </header>
+
+          <section className="journey" aria-label={ABOUT_PAGE.journeyLabel}>
+            {JOURNEY.map(({ year, tile, lead, thai, trail, offset }) => (
+              <div
+                key={year}
+                className={`journey__col ${offset ? 'journey__col--offset' : ''}`.trim()}
+              >
+                <ImageTile label={tile} ratio="204 / 250" />
+                <h2 className="t-display-subsection">{year}</h2>
+                <p className="t-body-default journey__text">
+                  {lead && <>{lead} </>}
+                  {/* DM Sans has no Thai glyphs, so the Thai run is
+                      marked up and picks up IBM Plex Sans Thai. */}
+                  {thai && <span lang="th">{thai}</span>}
+                  {trail}
+                </p>
+              </div>
+            ))}
+          </section>
+
+          <section className="off-duty" aria-labelledby="off-duty">
+            <h2 id="off-duty" className="t-label-section off-duty__label">
+              {ABOUT_PAGE.offDutyLabel}
+            </h2>
+            <div className="off-duty__grid">
+              {OFF_DUTY.map(({ tile, caption }) => (
+                <ImageTile key={tile} label={tile} ratio="268 / 200" caption={caption} />
+              ))}
+            </div>
+          </section>
+
+          <div className="page__contact">
+            <ContactCard
+              size="compact"
+              status={CONTACT.status}
+              action={CONTACT.action}
+              heading={
+                <>
+                  Let&rsquo;s build something
+                  <br />
+                  meaningful together.
+                </>
+              }
+            />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

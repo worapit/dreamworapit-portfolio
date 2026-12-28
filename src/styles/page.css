@@ -1,0 +1,131 @@
+/* ═══════════════════════════════════════════════════
+   WORK and ABOUT
+   Figma: Work 1440×2039, About 1440×1958.
+   Both sit on a 1120 column with a 48px header band and
+   40px of padding under the footer.
+═══════════════════════════════════════════════════ */
+
+.page {
+  padding-bottom: var(--space-40);
+}
+
+/* ── Shared page header ──────────────────────────────────────────── */
+.page__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-top: calc(var(--navbar-h) + var(--space-48));
+}
+@media (min-width: 1024px) {
+  /* Figma: Work's eyebrow lands at y153, About's at y169 */
+  .page--work .page__head { padding-top: 153px; }
+  .page--about .page__head { padding-top: 169px; }
+}
+.page__eyebrow { color: var(--text-secondary); }
+
+/* About's heading is one line in Figma at 64px in a 1008px box. The
+   same string in Source Serif 4 in a browser wants 1193px, which does
+   not fit the 1120 column — so it is set at 59px here to keep the
+   single line the design shows. Work's heading is short enough to
+   stay at the full 64px. */
+@media (min-width: 1024px) {
+  .page--about .page__head h1 {
+    font-size: 3.6875rem;
+    /* Figma's box for this heading is 74px tall. Pinning the line box
+       keeps everything below it on its Figma y, despite the smaller
+       type size. */
+    line-height: 74px;
+  }
+  /* Figma's intro block carries 64px of bottom padding before the
+     timeline starts. */
+  .page--about .page__head { padding-bottom: var(--space-64); }
+}
+.page__intro {
+  max-width: 800px;
+  color: var(--text-secondary);
+}
+
+.page__contact { margin-top: var(--space-80); }
+@media (min-width: 1024px) {
+  .page__contact { margin-top: 120px; }
+}
+
+/* ── Work ────────────────────────────────────────────────────────── */
+.work__section { padding-top: var(--space-48); }
+@media (min-width: 1024px) {
+  .work__section { padding-top: 88px; }
+}
+
+.work__label {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-32);
+}
+
+/* 3 × 352 + 2 × 32 = 1120 */
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-32);
+}
+@media (max-width: 1023px) {
+  .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .work__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
+}
+
+/* ── About: the journey timeline ─────────────────────────────────── */
+/* 4 × 204 + 3 × 24 = 888, centred in the 1120 column */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 204px));
+  justify-content: center;
+  gap: var(--space-24);
+  margin-top: var(--space-48);
+}
+@media (min-width: 1024px) {
+  .journey { margin-top: 0; }
+}
+@media (max-width: 1023px) {
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-32);
+  }
+}
+@media (max-width: 559px) {
+  .journey { grid-template-columns: minmax(0, 1fr); }
+}
+
+.journey__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+/* Figma staggers the 1st and 3rd columns down, giving the row its
+   step pattern. Only worth doing when all four sit side by side. */
+@media (min-width: 1024px) {
+  .journey__col--offset { padding-top: var(--space-64); }
+}
+.journey__text { color: var(--text-secondary); }
+
+/* ── About: and on my days off ───────────────────────────────────── */
+.off-duty { padding-top: var(--space-48); }
+@media (min-width: 1024px) {
+  .off-duty { padding-top: 88px; }
+}
+.off-duty__label {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-24);
+}
+/* 4 × 268 + 3 × 16 = 1120 */
+.off-duty__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+@media (max-width: 1023px) {
+  .off-duty__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .off-duty__grid { grid-template-columns: minmax(0, 1fr); }
+}

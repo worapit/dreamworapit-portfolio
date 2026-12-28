@@ -12,6 +12,14 @@ export type ProgressIndicatorProps = {
    * switch to translucent white and stay visible.
    */
   onDark?: boolean;
+  /** Announced to screen readers, e.g. "Featured projects progress". */
+  label?: string;
+  /**
+   * Fade the whole thing out when none of the tracked sections are on
+   * screen. On a case study the sections cover the page so it is
+   * always up; on Home it only appears while you are in the projects.
+   */
+  autoHide?: boolean;
 };
 
 /**
@@ -22,8 +30,11 @@ export type ProgressIndicatorProps = {
 export default function ProgressIndicator({
   sections,
   onDark = false,
+  label = 'Sections',
+  autoHide = false,
 }: ProgressIndicatorProps) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? '');
+  const [shown, setShown] = useState(!autoHide);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -42,10 +53,32 @@ export default function ProgressIndicator({
       },
       { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     );
-
     elements.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [sections]);
+
+    // A second, full-viewport observer decides whether the indicator
+    // belongs on screen at all. Kept separate from the one above so
+    // the "which section" margins stay independent of the "is any of
+    // this on screen" question.
+    let presence: IntersectionObserver | undefined;
+    if (autoHide) {
+      const onScreen = new Set<Element>();
+      presence = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) =>
+            e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)
+          );
+          setShown(onScreen.size > 0);
+        },
+        { threshold: 0 }
+      );
+      elements.forEach((el) => presence?.observe(el));
+    }
+
+    return () => {
+      io.disconnect();
+      presence?.disconnect();
+    };
+  }, [sections, autoHide]);
 
   const go = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
@@ -55,8 +88,16 @@ export default function ProgressIndicator({
   };
 
   return (
-    <nav aria-label="Sections">
-      <ul className={`progress ${onDark ? 'progress--on-dark' : ''}`.trim()}>
+    <nav aria-label={label}>
+      <ul
+        className={[
+          'progress',
+          onDark && 'progress--on-dark',
+          !shown && 'progress--hidden',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {sections.map(({ id, label }) => {
           const current = id === activeId;
           return (

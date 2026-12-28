@@ -6,6 +6,10 @@ import StatusPill from '@/components/ui/StatusPill';
 import ImageTile from '@/components/ui/ImageTile';
 import ContactCard from '@/components/ui/ContactCard';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
+import ProgressIndicator from '@/components/showcase/ProgressIndicator';
+
+/** Anchor id for a project, derived from its route so the two agree. */
+const sectionId = (href: string) => `project-${href.split('/').pop()}`;
 
 export const metadata: Metadata = {
   title: 'w0rapit — UX/UI Designer',
@@ -51,7 +55,7 @@ function Chip({ size, label }: { size: 'a' | 'b' | 'c'; label: string }) {
       role="img"
       aria-label={`Placeholder: ${label}`}
     >
-      <ImageIcon size={20} aria-hidden />
+      <ImageIcon weight="fill" size={20} aria-hidden />
     </span>
   );
 }
@@ -97,20 +101,32 @@ export default function HomePage() {
 
         <a className="home__hint t-label-lead" href="#work">
           Featured Work
-          <CaretDown size={16} aria-hidden />
+          <CaretDown weight="fill" size={16} aria-hidden />
         </a>
 
         <section id="work" className="home__featured" aria-label="Featured work">
           {FEATURED.map(({ meta, title, href, cover }) => (
-            <FeaturedProjectCard
-              key={href}
-              meta={meta}
-              title={title}
-              href={href}
-              media={<ImageTile label={cover} ratio="4 / 3" />}
-            />
+            <div key={href} id={sectionId(href)}>
+              <FeaturedProjectCard
+                meta={meta}
+                title={title}
+                href={href}
+                media={<ImageTile label={cover} ratio="4 / 3" />}
+              />
+            </div>
           ))}
         </section>
+
+        {/* The bars at the right edge that track which project you are
+            looking at. Only on screen while the projects are. */}
+        <ProgressIndicator
+          autoHide
+          label="Featured projects progress"
+          sections={FEATURED.map(({ href, meta }) => ({
+            id: sectionId(href),
+            label: meta,
+          }))}
+        />
 
         <div className="wrap home__contact">
           <ContactCard
