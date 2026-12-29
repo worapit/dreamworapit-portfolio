@@ -135,7 +135,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
+  /* Label/Lead carries a 27px line box on 16px type, which added
+     ~6px of empty leading under the letters on top of the gap. With
+     line-height 1 the 4px gap is the whole distance you see. */
+  line-height: 1;
   margin-top: var(--space-48);
   color: var(--text-secondary);
   transition: color var(--dur-fast) var(--ease-std);
