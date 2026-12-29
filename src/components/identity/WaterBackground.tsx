@@ -214,8 +214,8 @@ void main() {
   // Every number below is DESIGN.md → WATER BACKGROUND, verbatim.
   // sky is Dusk Blue #8FB4E3; causticFloor and sparkle are vec3, as
   // that section asks. The pattern above is the live site's, untouched.
-  // Back to the original, before any of the colour experiments.
-  vec3 baseL    = vec3(0.990, 0.995, 1.000);
+  // blue-100 #E4EDFA — light water field.
+  vec3 baseL    = vec3(0.894, 0.929, 0.980);
   vec3 skyL     = vec3(0.560, 0.706, 0.890);
   vec3 floorL   = vec3(0.935, 0.957, 0.982);
   vec3 sparkleL = vec3(0.050, 0.050, 0.050);
