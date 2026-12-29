@@ -137,7 +137,6 @@ export default function HomePage() {
           <ContactCard
             status={CONTACT.status}
             action={CONTACT.action}
-            subtitle={CONTACT.subtitle}
             heading={
               <>
                 Let&rsquo;s build something

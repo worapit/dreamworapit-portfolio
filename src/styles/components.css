@@ -649,11 +649,11 @@ a.pcard:hover .pcard__arrow,
   text-wrap: balance;
 }
 
-.contact-card__subtitle {
-  margin: calc(var(--space-40) * -1 + var(--space-16)) 0 0;
-  max-width: 52ch;
-  color: var(--text-secondary);
-  text-wrap: balance;
+.contact-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-12);
 }
 
 /* ───────────────────────────────────────────────────

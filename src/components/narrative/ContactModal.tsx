@@ -166,9 +166,8 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
             Let&rsquo;s build something meaningful.
           </h2>
           <p className="t-body-lg cmodal__desc">
-            I&rsquo;m always excited to collaborate on thoughtful digital
-            products, design systems, AI-powered experiences, and ambitious
-            ideas.
+            Have an idea, a project, or just want to talk about design?
+            I&rsquo;d love to hear from you.
           </p>
 
           <nav className="cmodal__socials" aria-label="Contact links">
