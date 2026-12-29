@@ -34,7 +34,7 @@ export type JourneyEntry = {
 export const JOURNEY: JourneyEntry[] = [
   {
     year: '2024',
-    body: 'Designed and developed **SDQueue**, an **end-to-end digital queuing system** for Chiang Mai University, as a freelance project during my university studies.',
+    body: 'Designed and developed **SDQueue**, an **end-to-end digital queuing system** for Chiang Mai University, as a **freelance project** during my university studies.',
     tile: 'SDQueue',
     offset: true,
   },
