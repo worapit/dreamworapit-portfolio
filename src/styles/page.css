@@ -162,3 +162,14 @@
 @media (max-width: 559px) {
   .off-duty__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ── Mobile ────────────────────────────────────────
+   One column at 559 and below. Left alone, each tile
+   stretches to the full 343px and its 204:250 ratio makes
+   it 420 tall, so four journey entries and four off-duty
+   tiles turned the page into 4500px of scrolling. Capped
+   at the size Figma draws them. */
+@media (max-width: 559px) {
+  .journey__col > .image-tile { max-width: 204px; }
+  .off-duty__grid > * { max-width: 268px; }
+}
