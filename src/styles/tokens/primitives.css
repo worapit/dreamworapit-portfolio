@@ -52,9 +52,14 @@
   /* white */
   --white: #FFFFFF;
 
-  /* green — success messages only */
-  --green-300: #9BE8CB;
-  --green-700: #1B7058;
+  /* green — success messages, and the "open to new opportunities"
+     status dot. Both shades were re-picked on 2026-12-29: the
+     export's #1B7058 is a dark pine that read as a black speck at
+     8px, and #9BE8CB was a pale mint that glowed. These are the
+     same hue family, pushed to the saturation the rose accent
+     carries. Mirror them in Figma. */
+  --green-300: #5FDCAE;
+  --green-700: #0E8F63;
 
   /* amber — warning messages only */
   --amber-300: #FFD966;

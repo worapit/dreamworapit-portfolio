@@ -176,7 +176,7 @@
   border-radius: var(--radius-full);
   border: 1px solid var(--border-strong);
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;
   transition:
@@ -201,11 +201,15 @@
 .btn--md { height: var(--button-h-md); padding-inline: var(--button-px-md); font-size: 0.875rem; }
 .btn--lg { height: var(--button-h-lg); padding-inline: var(--button-px-lg); font-size: 0.9375rem; }
 
-/* The one main action on a screen. Never more than one. */
+/* The one main action on a screen. Never more than one.
+   No inner stroke: the white inset highlight and the navy border
+   both showed through the rose as a double ring. A flat fill is
+   cleaner at this size. */
 .btn--accent {
   background: var(--accent-default);
   color: var(--on-accent);
-  box-shadow: var(--glass-highlight);
+  border-color: transparent;
+  box-shadow: none;
 }
 .btn--accent:hover,
 .btn--accent.is-hover { background: var(--accent-hover); }
@@ -221,8 +225,12 @@
 .btn--strong:hover,
 .btn--strong.is-hover { background: var(--strong-hover); }
 
+/* Border stays border/strong — the strongest of the three border
+   tokens, so it holds its edge over the water without turning into
+   a hard line. */
 .btn--outline {
   background: transparent;
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 .btn--outline:hover,
@@ -297,12 +305,14 @@
   height: 8px;
   flex: none;
   border-radius: var(--radius-full);
-  background: var(--accent-default);
+  /* Green, not the rose accent: this dot says "available", which is
+     the success job. */
+  background: var(--status-success);
   /* The outer circle is a filled disc, not a ring. A spread shadow
      rather than a pseudo-element: it always paints behind the dot's
      own background, so it cannot be caught by a stacking context —
      the water canvas on Home, or the contact card's isolate. */
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-default) 22%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-success) 22%, transparent);
   animation: status-dot-breathe 2.4s ease-in-out infinite;
 }
 /* Opacity carries the shadow with it, so disc and dot fade as one. */
