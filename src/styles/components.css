@@ -292,7 +292,11 @@
   color: var(--text-secondary);
 }
 /* Bare: no fill, no border, no padding — just the dot and the text. */
+/* Bare pills carry the "open to new opportunities" line, so the
+   label goes green with the dot and the whole thing reads as one
+   success state. */
 .status-pill--bare {
+  color: var(--status-success-text);
   height: auto;
   padding-inline: 0;
   border: 0;

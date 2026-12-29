@@ -27,7 +27,7 @@
   overflow-y: auto;
   display: grid;
   gap: var(--space-40);
-  padding: var(--space-40) var(--space-24) var(--space-48);
+  padding: var(--space-32);
   border-radius: var(--radius-3xl);
   background: var(--surface-1);
   border: 1px solid var(--border-subtle);
@@ -48,8 +48,54 @@
   .cmodal {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-64);
-    padding: var(--space-64);
+    padding: var(--space-32);
   }
+}
+
+/* ── Phones: a bottom sheet ────────────────────────────────────────
+   A centred card on a 375px screen leaves a strip of scrim above and
+   below and puts the close button out of thumb reach. The sheet rises
+   from the bottom edge instead, square at the foot, and stops short
+   of the top so the page behind stays visible. */
+@media (max-width: 767px) {
+  .cmodal-bg {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .cmodal {
+    width: 100%;
+    /* Never taller than the screen, and clear of the notch. */
+    max-height: min(92svh, 100svh - env(safe-area-inset-top) - 24px);
+    border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
+    border-bottom: 0;
+    /* The home indicator on iOS and the gesture bar on One UI both
+       sit over the foot of the sheet. */
+    padding-bottom: calc(var(--space-32) + env(safe-area-inset-bottom));
+    /* Slides up from the edge it is attached to, rather than
+       settling in place the way the centred card does. */
+    transform: translateY(100%);
+    scale: 1;
+  }
+  .cmodal[data-state='open'] { transform: none; }
+
+  /* A grab handle, so the sheet reads as one. Decorative — the close
+     button and Escape are the real ways out. */
+  .cmodal::before {
+    content: '';
+    position: absolute;
+    top: var(--space-12);
+    left: 50%;
+    translate: -50% 0;
+    width: 36px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--border-strong);
+  }
+  .cmodal__close { top: var(--space-24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmodal { transition: none; }
 }
 
 .cmodal__close {

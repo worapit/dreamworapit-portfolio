@@ -33,6 +33,10 @@
   --border-strong:        #0D1A3333;
   --focus-ring:           var(--rose-700);
   --status-success:       var(--green-700);
+  /* The neon green reads 2.65:1 on the page — fine for the dot,
+     nowhere near the 4.5 that text needs. This is the same hue,
+     dark enough to set the label in. */
+  --status-success-text:  #008040;
   --status-warning:       var(--amber-700);
   --status-error:         var(--red-700);
   --glass-bg:             #FFFFFF99;

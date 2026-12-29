@@ -26,6 +26,8 @@
   --border-strong:        #F2F6FC33;
   --focus-ring:           var(--rose-400);
   --status-success:       var(--green-300);
+  /* 10.2:1 on navy-950, so the dot colour doubles as the label. */
+  --status-success-text:  var(--green-300);
   --status-warning:       var(--amber-300);
   --status-error:         var(--red-300);
   --glass-bg:             #FFFFFF14;
