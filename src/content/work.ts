@@ -31,6 +31,6 @@ export const WORK_PROJECTS: ProjectCardProps[] = [
 ];
 
 export const CONTACT = {
-  status: 'Available for Freelance • Collaborations',
+  status: 'Open to new opportunity',
   action: 'Contact Me',
 } as const;

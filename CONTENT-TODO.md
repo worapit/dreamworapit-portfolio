@@ -80,7 +80,7 @@ This page is mostly unfinished. Whole page stays out of production.
 | Footer, all pages | "© 2026 w**O**rapit" with a capital letter O, but the logo is "w0" with a zero |
 | ScoreOBE+ | Hero says "for 800+ users", stats say "803 student survey responses" and "89% overall satisfaction" |
 | Work page | SDQueue card has an arrow, so it looks clickable, but there is no case study page for it |
-| Contact card vs hero | "Available for Freelance • Collaborations" in the card, "Open to product design roles" in the hero |
+| ~~Contact card vs hero~~ | ~~Two different status lines~~ — **resolved 2026-12-29: both now read "Open to new opportunity"** |
 
 ---
 

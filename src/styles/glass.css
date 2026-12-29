@@ -27,9 +27,35 @@
 .glass--navbar {
   background: var(--glass-nav);
   border-radius: var(--radius-full);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
-  box-shadow: var(--shadow-glass-nav);
+  /* Heavier blur and more saturation than the other recipes: the
+     navbar is the one piece of glass that sits over moving water all
+     the way down the page, so it has to read as a thick slab rather
+     than a tinted panel. */
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  box-shadow:
+    var(--shadow-glass-nav),
+    /* a second, softer highlight just inside the top edge, and a
+       faint dark line along the bottom, which is what gives glass
+       its sense of thickness */
+    inset 0 2px 3px -2px var(--glass-edge),
+    inset 0 -1px 0 0 var(--border-subtle);
+}
+/* A thin specular sheen across the top half, brightest at the left.
+   Pointer-events off so it never eats a click. */
+.glass--navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    var(--glass-edge) 0%,
+    transparent 38%,
+    transparent 100%
+  );
+  opacity: 0.55;
 }
 
 /* 2. Arrow button on project cards — white icon, dark card behind it */

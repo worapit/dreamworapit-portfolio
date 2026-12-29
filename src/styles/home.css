@@ -15,7 +15,10 @@
 /* ── Hero: 1440×900, content inset 112 ───────────────────────────── */
 .hero {
   position: relative;
-  min-height: 900px;
+  /* 900 is the Figma height, but never taller than the screen —
+     otherwise the "Featured Work" cue at the hero's foot falls below
+     the fold on a laptop, which is the one place it has to be seen. */
+  min-height: min(900px, 100svh);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -30,7 +33,9 @@
 @media (min-width: 1024px) {
   .hero {
     padding-inline: 112px;
-    padding-top: 235px;
+    /* Figma's 235 on a 900 screen, squeezing down on shorter ones so
+       the whole hero still fits above the fold. */
+    padding-top: clamp(120px, 26vh, 235px);
     padding-bottom: 56px;
     justify-content: flex-start;
   }
@@ -87,7 +92,9 @@
 }
 .hero__actions .status-pill { margin-inline-start: var(--space-12); }
 @media (min-width: 1024px) {
-  .hero__actions { margin-top: 179px; }
+  /* Same idea: Figma's 179 at full height, compressing on short
+     screens rather than pushing the cue off the bottom. */
+  .hero__actions { margin-top: clamp(40px, 20vh, 179px); }
 }
 @media (max-width: 480px) {
   .hero__actions .status-pill { margin-inline-start: 0; }

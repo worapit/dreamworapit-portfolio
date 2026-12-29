@@ -92,7 +92,7 @@ export default function HomePage() {
             <Button href="/resume-print" external variant="outline" size="lg">
               Resume
             </Button>
-            <StatusPill surface="bare">Open to product design roles</StatusPill>
+            <StatusPill surface="bare">Open to new opportunity</StatusPill>
           </div>
 
 
@@ -134,7 +134,7 @@ export default function HomePage() {
 
         <div className="wrap home__contact">
           <ContactCard
-            status="Available for Freelance • Collaborations"
+            status="Open to new opportunity"
             heading={
               <>
                 Let&rsquo;s build something

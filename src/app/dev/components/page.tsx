@@ -142,8 +142,8 @@ export default function ComponentsPage() {
         <Section title="StatusPill" note="Over the water on the hero, and inside the contact card where it drops its blur.">
           <ThemePair>
             <div className="dev-states">
-              <StatusPill>Open to product design roles</StatusPill>
-              <StatusPill surface="control">Available for Freelance • Collaborations</StatusPill>
+              <StatusPill>Open to new opportunity</StatusPill>
+              <StatusPill surface="control">Open to new opportunity</StatusPill>
             </div>
           </ThemePair>
         </Section>
@@ -238,7 +238,7 @@ export default function ComponentsPage() {
 
         <Section title="ContactCard" note="Opaque, never has water behind it. The button opens the contact form.">
           <ContactCard
-            status="Available for Freelance • Collaborations"
+            status="Open to new opportunity"
             heading={<>Let&rsquo;s build something<br />meaningful together.</>}
           />
         </Section>

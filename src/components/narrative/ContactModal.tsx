@@ -189,7 +189,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
           <div className="cmodal__meta t-body-sm">
             <span>Based in Thailand</span>
-            <span>Available for Freelance &amp; Collaborations</span>
+            <span>Open to new opportunity</span>
           </div>
         </div>
 

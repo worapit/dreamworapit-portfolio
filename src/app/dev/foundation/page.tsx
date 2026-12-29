@@ -107,7 +107,7 @@ export default function FoundationPage() {
             do not move.
           </p>
           <ContactCard
-            status="Available for Freelance • Collaborations"
+            status="Open to new opportunity"
             heading={
               <>
                 Let&rsquo;s build something

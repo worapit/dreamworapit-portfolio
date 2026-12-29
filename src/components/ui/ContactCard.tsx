@@ -1,12 +1,12 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import GlassSurface from '@/components/ui/GlassSurface';
 import StatusPill from '@/components/ui/StatusPill';
+import Button from '@/components/ui/Button';
 import { openContactModal } from '@/components/layout/ContactModalHost';
 
 export type ContactCardProps = {
-  /** Text in the status pill, e.g. "Available for Freelance • Collaborations". */
+  /** Text in the status pill, e.g. "Open to new opportunity". */
   status: string;
   heading: ReactNode;
   /** Label on the single button. */
@@ -48,15 +48,11 @@ export default function ContactCard({
         {heading}
       </h2>
 
-      <GlassSurface
-        variant="control"
-        as="button"
-        type="button"
-        className="btn btn--lg"
-        onClick={openContactModal}
-      >
+      {/* The page's call to action, so it is the accent button
+          rather than glass. */}
+      <Button variant="accent" size="lg" onClick={openContactModal}>
         {action}
-      </GlassSurface>
+      </Button>
     </section>
   );
 }
