@@ -167,6 +167,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           </h2>
           <p className="t-body-lg cmodal__desc">
             Have an idea, a project, or just want to talk about design?
+            <br />
             I&rsquo;d love to hear from you.
           </p>
 
