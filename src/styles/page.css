@@ -75,10 +75,15 @@
 }
 
 /* ── About: the journey timeline ─────────────────────────────────── */
-/* 4 × 204 + 3 × 24 = 888, centred in the 1120 column */
+/* Figma draws these at 204, which was sized for the old one-line
+   entries. The copy you sent runs 25+ words, and 204 gives it about
+   26 characters a line — too ragged to read. 248 is the widest that
+   still fits four columns and three 24px gaps inside the 1120
+   column (1064), and takes it to roughly 30. The tiles keep their
+   204:250 proportion, so only their rendered size changes. */
 .journey {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 204px));
+  grid-template-columns: repeat(4, minmax(0, 248px));
   justify-content: center;
   gap: var(--space-24);
   margin-top: var(--space-48);
@@ -99,14 +104,26 @@
 .journey__col {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  /* Tight by default; the year opens its own space below the tile. */
+  gap: var(--space-8);
 }
 /* Figma staggers the 1st and 3rd columns down, giving the row its
    step pattern. Only worth doing when all four sit side by side. */
 @media (min-width: 1024px) {
   .journey__col--offset { padding-top: var(--space-64); }
 }
+.journey__year {
+  margin: var(--space-8) 0 0;
+  color: var(--text-primary);
+}
+
 .journey__text { color: var(--text-secondary); }
+/* The run that carries the point. Weight alone is too quiet against
+   a secondary paragraph, so it takes the primary ink as well. */
+.journey__text strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
 
 /* ── About: and on my days off ───────────────────────────────────── */
 .off-duty { padding-top: var(--space-48); }

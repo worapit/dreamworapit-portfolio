@@ -5,6 +5,14 @@ import ImageTile from '@/components/ui/ImageTile';
 import { ABOUT_PAGE, JOURNEY, OFF_DUTY } from '@/content/about';
 import { CONTACT } from '@/content/work';
 
+/** Renders **double asterisk** runs as semibold. Nothing more — the
+ *  journey copy is the only place that needs emphasis. */
+function emphasise(body: string) {
+  return body.split(/\*\*(.+?)\*\*/g).map((run, i) =>
+    i % 2 ? <strong key={i}>{run}</strong> : run
+  );
+}
+
 export const metadata: Metadata = {
   title: 'About — w0rapit',
   description:
@@ -25,20 +33,14 @@ export default function AboutPage() {
           </header>
 
           <section className="journey" aria-label={ABOUT_PAGE.journeyLabel}>
-            {JOURNEY.map(({ year, tile, lead, thai, trail, offset }) => (
+            {JOURNEY.map(({ year, body, tile, offset }) => (
               <div
                 key={year}
                 className={`journey__col ${offset ? 'journey__col--offset' : ''}`.trim()}
               >
                 <ImageTile label={tile} ratio="204 / 250" />
-                <h2 className="t-display-subsection">{year}</h2>
-                <p className="t-body-default journey__text">
-                  {lead && <>{lead} </>}
-                  {/* DM Sans has no Thai glyphs, so the Thai run is
-                      marked up and picks up IBM Plex Sans Thai. */}
-                  {thai && <span lang="th">{thai}</span>}
-                  {trail}
-                </p>
+                <h2 className="t-display-subsection journey__year">{year}</h2>
+                <p className="t-body-default journey__text">{emphasise(body)}</p>
               </div>
             ))}
           </section>

@@ -69,9 +69,9 @@ This page is mostly unfinished. Whole page stays out of production.
 
 | Where | What I see |
 |---|---|
-| About, 2026 block | "Designing PropTech products at Livinginsider, focused on workflows, create post property **detil** design systems and AI-assisted design. **Currently designing PropTech products at Livinginsider.**" — the first sentence repeats at the end, and "detil" |
-| About, Now block | "use AI Playground for **learnign** to improve the workflow" |
-| About | Timeline mixes Thai (2024, 2025) and English (2026, Now) |
+| ~~About, 2026 block~~ | ~~repeated sentence, and "detil"~~ — **resolved 2026-12-29: you sent new copy for all four entries** |
+| ~~About, Now block~~ | ~~"learnign"~~ — **resolved 2026-12-29** |
+| ~~About~~ | ~~Timeline mixes Thai and English~~ — **resolved 2026-12-29: all four entries are English now** |
 | Credit & Package TH, The Challenge | The paragraph opens with `จากข้อมูลของทีมพัฒนา` and ends with the same line again |
 | Credit & Package TH, hero | Headline is in **English**, with no italic and no full stop. The EN frame has italic on "the right package" and a full stop |
 | Credit & Package TH, section labels | TH says `Design Decision 01 / 02`, EN says `SOLUTION 01 / 02` for the same sections |

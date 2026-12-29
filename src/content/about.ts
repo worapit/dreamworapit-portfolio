@@ -1,8 +1,9 @@
 /**
  * Every word on /about. Edit here, not in the component.
- * Text is exactly as it appears in design/specs/about.md — including
- * the two typos ("detil", "learnign") and the repeated sentence in
- * 2026, which are logged in CONTENT-TODO.md awaiting your decision.
+ *
+ * The journey copy is the version you sent on 2026-12-29 — all four
+ * entries in English, which retires the old Thai runs and the two
+ * typos ("detil", "learnign") that were logged in CONTENT-TODO.md.
  */
 
 export const ABOUT_PAGE = {
@@ -17,14 +18,15 @@ export const ABOUT_PAGE = {
 export type JourneyEntry = {
   /** The year shown on the page. */
   year: string;
+  /**
+   * The paragraph. Text wrapped in **double asterisks** is the part
+   * that carries the point — it renders semibold in the primary ink
+   * so the column can be skimmed. Keep it to a few runs per entry,
+   * or nothing stands out.
+   */
+  body: string;
   /** Placeholder label for the picture above it. */
   tile: string;
-  /** Leading English run, if the entry starts in English. */
-  lead?: string;
-  /** Thai run — rendered with lang="th" so it gets the Thai font. */
-  thai?: string;
-  /** Trailing English run. */
-  trail?: string;
   /** Figma staggers the 1st and 3rd columns down by 64px. */
   offset: boolean;
 };
@@ -32,30 +34,26 @@ export type JourneyEntry = {
 export const JOURNEY: JourneyEntry[] = [
   {
     year: '2024',
-    tile: 'Mockup: first product',
-    thai:
-      'ร่วมสร้างและออกแบบ on ScoreOBE+ ที่มีการขาย pitching และทำงาน freelance ให้กับ ระบบ SDQueue ของทางมหาลัย',
+    body: 'Designed and developed **SDQueue**, an **end-to-end digital queuing system** for Chiang Mai University, as a freelance project during my university studies.',
+    tile: 'SDQueue',
     offset: true,
   },
   {
     year: '2025',
-    tile: 'Mockup: research moment',
-    lead: 'Graduated with first-class honours',
-    thai: 'สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยเชียงใหม่',
+    body: 'Graduated with **First-Class Honours in Computer Engineering** from Chiang Mai University and began my design career at **Livinginsider**.',
+    tile: 'Graduation',
     offset: false,
   },
   {
     year: '2026',
-    tile: 'Photo: graduation',
-    trail:
-      'Designing PropTech products at Livinginsider, focused on workflows, create post property detil design systems and AI-assisted design. Currently designing PropTech products at Livinginsider.',
+    body: 'Designed PropTech experiences at Livinginsider, focusing on **property listing creation and editing**, scaling design systems, and designing AI-powered features, alongside freelance work for **Puff & Pi Thai Catering**.',
+    tile: 'Livinginsider product work',
     offset: true,
   },
   {
     year: 'Now',
-    tile: 'Mockup: current work',
-    trail:
-      'Designing PropTech products and use AI Playground for learnign to improve the workflow',
+    body: 'Continuing as a **UX/UI Designer at Livinginsider**, making property discovery more intuitive while exploring **how AI can enhance my design workflow**.',
+    tile: 'AI design workflow',
     offset: false,
   },
 ];
