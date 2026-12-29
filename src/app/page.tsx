@@ -86,6 +86,10 @@ export default function HomePage() {
             </span>
           </h1>
 
+          <StatusPill surface="bare" className="hero__status">
+            Open to new opportunities
+          </StatusPill>
+
           <div className="hero__actions">
             <Button href="#work" variant="accent" size="lg">
               See my work
@@ -93,7 +97,6 @@ export default function HomePage() {
             <Button href="/resume-print" external variant="outline" size="lg">
               Resume
             </Button>
-            <StatusPill surface="bare">Open to new opportunities</StatusPill>
           </div>
 
 

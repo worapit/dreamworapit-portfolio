@@ -36,6 +36,14 @@
   line-height: 1.156;                          /* 74/64 */
   letter-spacing: -0.02em;
 }
+/* work.md marks this heading "color mixed" — the italic word takes the
+   brand colour, as "Worapit M." does in the hero. Only /work has one;
+   the About heading is a single colour. */
+.t-display-page em,
+.t-display-page .is-italic {
+  font-style: italic;
+  color: var(--accent-default);
+}
 .t-display-section {
   font-family: var(--font-serif);
   font-weight: 400;

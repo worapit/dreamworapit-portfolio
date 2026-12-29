@@ -293,11 +293,35 @@
 }
 
 .status-pill__dot {
+  position: relative;
   width: 8px;
   height: 8px;
   flex: none;
   border-radius: var(--radius-full);
   background: var(--accent-default);
+  animation: status-dot-breathe 2.4s ease-in-out infinite;
+}
+/* The ring. It holds its size — only the opacity moves, so the pill
+   reads as a steady light rather than a radar sweep. */
+.status-pill__dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--accent-default);
+  animation: status-ring-breathe 2.4s ease-in-out infinite;
+}
+@keyframes status-dot-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+@keyframes status-ring-breathe {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-pill__dot,
+  .status-pill__dot::after { animation: none; }
 }
 
 /* ───────────────────────────────────────────────────
@@ -382,6 +406,24 @@ a.pcard:focus-visible { transform: translateY(-4px); }
 }
 .pcard--featured .pcard__arrow { width: 44px; height: 44px; }
 .pcard--grid .pcard__arrow { width: 36px; height: 36px; }
+/* Grid cards keep the arrow back until you point at them. Keyboard
+   users get it on focus, or it would be a hover-only affordance. */
+.pcard--grid .pcard__arrow {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-fast) var(--ease-std),
+    transform var(--dur-fast) var(--ease-std),
+    background var(--dur-fast) var(--ease-std);
+}
+.pcard--grid:hover .pcard__arrow,
+.pcard--grid:focus-visible .pcard__arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcard--grid .pcard__arrow { transition: none; transform: none; }
+}
 a.pcard:hover .pcard__arrow,
 .pcard--interactive:hover .pcard__arrow { background: color-mix(in srgb, var(--on-image-text) 34%, transparent); }
 

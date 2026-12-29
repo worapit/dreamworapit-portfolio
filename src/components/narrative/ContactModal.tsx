@@ -9,6 +9,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import Button from '@/components/ui/Button';
 
 const FOCUSABLE =
   'button:not([disabled]),[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -172,6 +173,11 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           </p>
 
           <nav className="cmodal__socials" aria-label="Contact links">
+            {/* md matches the icon buttons' 40px, so the row sits on
+                one baseline without a size of its own. */}
+            <Button variant="outline" size="md" href="/resume-print" external>
+              Resume
+            </Button>
             {SOCIALS.map(({ label, href, Icon, brand, ...rest }) => (
               <a
                 key={label}

@@ -82,22 +82,27 @@
 .hero__chip--b { width: 2.529em; }  /* 177/70 */
 .hero__chip--c { width: 1.857em; }  /* 130/70 */
 
-/* Actions row: accent, outline, then the pill 24px further along */
+/* Sits straight under the sentence, not in the actions row. */
+.hero__status {
+  /* Direct child of the column flex hero, so it would stretch full
+     width without this. */
+  align-self: flex-start;
+  margin-top: var(--space-24);
+}
+
+/* Actions row: accent, then outline */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
-  margin-top: var(--space-40);
+  margin-top: var(--space-32);
 }
-.hero__actions .status-pill { margin-inline-start: var(--space-12); }
 @media (min-width: 1024px) {
-  /* Same idea: Figma's 179 at full height, compressing on short
-     screens rather than pushing the cue off the bottom. */
-  .hero__actions { margin-top: clamp(40px, 20vh, 179px); }
-}
-@media (max-width: 480px) {
-  .hero__actions .status-pill { margin-inline-start: 0; }
+  /* Same idea as before: Figma's gap at full height, compressing on
+     short screens rather than pushing the cue off the bottom. The
+     pill now takes a line, so the row asks for less than 179. */
+  .hero__actions { margin-top: clamp(32px, 16vh, 140px); }
 }
 
 /* "All Projects →" — bottom right of the hero */
