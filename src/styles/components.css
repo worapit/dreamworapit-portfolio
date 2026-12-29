@@ -80,20 +80,25 @@
    The underline is always in the DOM and only changes opacity, so the
    label never shifts between states. Active text stays text-primary;
    only the underline is rose. ── */
+/* The label alone decides this link's height. The underline is taken
+   out of flow below, so "Work" and "About" sit on the same line as
+   the "Get in Touch" label instead of being pushed up by it. */
 .nav__link {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  gap: var(--space-4);
   color: var(--text-secondary);
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-std);
 }
 .nav__link::after {
   content: '';
-  display: block;
-  align-self: stretch;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--space-4));
   height: 1.5px;
   border-radius: var(--radius-full);
   background: var(--text-primary);
