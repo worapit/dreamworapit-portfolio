@@ -32,5 +32,9 @@ export const WORK_PROJECTS: ProjectCardProps[] = [
 
 export const CONTACT = {
   status: 'Open to new opportunities',
-  action: 'Contact Me',
+  action: 'Get in Touch',
+  /* Only shown on the tall card (Home). The compact one on Work and
+     About stays as heading plus button. */
+  subtitle:
+    "Have an idea, a project, or just want to talk about design? I'd love to hear from you.",
 } as const;

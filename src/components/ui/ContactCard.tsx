@@ -11,6 +11,8 @@ export type ContactCardProps = {
   heading: ReactNode;
   /** Label on the single button. */
   action?: string;
+  /** One line under the heading. Ignored on the compact card. */
+  subtitle?: string;
   /**
    * Figma ships two heights: 516 with 107 padding on Home, and 430
    * with 64 padding on Work and About.
@@ -28,7 +30,8 @@ export type ContactCardProps = {
 export default function ContactCard({
   status,
   heading,
-  action = 'Contact Me',
+  action = 'Get in Touch',
+  subtitle,
   size = 'tall',
 }: ContactCardProps) {
   return (
@@ -47,6 +50,10 @@ export default function ContactCard({
       <h2 id="contact-heading" className="contact-card__heading t-display-section">
         {heading}
       </h2>
+
+      {subtitle && size === 'tall' && (
+        <p className="contact-card__subtitle t-body-lg">{subtitle}</p>
+      )}
 
       {/* Secondary, not the accent: black on white in light, the
           reverse in dark. Keeps rose to a single button per screen. */}

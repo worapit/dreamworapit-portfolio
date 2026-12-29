@@ -8,6 +8,7 @@ import ContactCard from '@/components/ui/ContactCard';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
 import ProgressIndicator from '@/components/showcase/ProgressIndicator';
 import AllProjectsButton from '@/components/showcase/AllProjectsButton';
+import { CONTACT } from '@/content/work';
 
 /** Anchor id for a project, derived from its route so the two agree. */
 const sectionId = (href: string) => `project-${href.split('/').pop()}`;
@@ -134,7 +135,9 @@ export default function HomePage() {
 
         <div className="wrap home__contact">
           <ContactCard
-            status="Open to new opportunities"
+            status={CONTACT.status}
+            action={CONTACT.action}
+            subtitle={CONTACT.subtitle}
             heading={
               <>
                 Let&rsquo;s build something

@@ -10,6 +10,7 @@ import NavLink from '@/components/layout/NavLink';
 import Logo from '@/components/layout/Logo';
 import Button from '@/components/ui/Button';
 import { useTheme } from '@/hooks/useTheme';
+import { openContactModal } from '@/components/layout/ContactModalHost';
 
 const LINKS = [
   { label: 'Work', href: '/work' },
@@ -85,7 +86,7 @@ export default function Navbar() {
                 {label}
               </NavLink>
             ))}
-            <Button href="/#contact" variant="strong" size="md">
+            <Button variant="strong" size="md" onClick={openContactModal}>
               Get in Touch
             </Button>
           </div>
@@ -110,7 +111,14 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
-          <Button href="/#contact" variant="strong" size="md">
+          <Button
+            variant="strong"
+            size="md"
+            onClick={() => {
+              close();
+              openContactModal();
+            }}
+          >
             Get in Touch
           </Button>
         </div>
