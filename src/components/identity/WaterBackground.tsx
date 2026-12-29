@@ -106,6 +106,8 @@ uniform float u_time;
 uniform vec2  u_res;
 uniform float u_dark;
 uniform vec4  u_rip[${rippleCount}];
+uniform vec2  u_ptr;     // smoothed pointer, in uv
+uniform float u_ptrAmt;  // 0 when still, 1 while moving
 
 vec2 h2(vec2 p) {
   p = vec2(dot(p, vec2(127.1,311.7)), dot(p, vec2(269.5,183.3)));
@@ -167,12 +169,22 @@ float rippleH(vec2 uv, float t) {
     float age = t - r.z;
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
     float d   = length((uv - r.xy) * sc);
-    float wf  = d - age * 0.36;
-    float env = exp(-d * 2.4) * exp(-age * 1.1) * r.w;
-    float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
-    h += osc * env * gate;
+    // Soft swell, no travelling ring. Only the mobile drift feeds
+    // this now; the pointer uses ptrH below.
+    h += exp(-d * d * 30.0) * exp(-age * 1.2) * r.w * gate * 0.5;
   }
   return h;
+}
+
+// A single soft pool that follows the pointer. No rings: it just
+// lifts the surface where the cursor is, so the caustics bend and
+// drift there. u_ptr is lerped on the JS side and u_ptrAmt fades to
+// zero when the pointer stops, so the water settles instead of
+// holding a permanent dent.
+float ptrH(vec2 uv) {
+  float ar = u_res.x / u_res.y;
+  float d  = length((uv - u_ptr) * vec2(ar, 1.0));
+  return exp(-d * d * 18.0) * u_ptrAmt * 0.52;
 }
 
 void main() {
@@ -180,9 +192,9 @@ void main() {
   vec2  uv = v_uv;
 
   float e  = 0.003;
-  float h  = waveH(uv,             t) + rippleH(uv,             u_time);
-  float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time);
-  float hy = waveH(uv+vec2(0.0,e), t) + rippleH(uv+vec2(0.0,e), u_time);
+  float h  = waveH(uv,             t) + rippleH(uv,             u_time) + ptrH(uv);
+  float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time) + ptrH(uv+vec2(e,0.0));
+  float hy = waveH(uv+vec2(0.0,e), t) + rippleH(uv+vec2(0.0,e), u_time) + ptrH(uv+vec2(0.0,e));
 
   vec3 norm = normalize(vec3((h - hx) / e * 0.034, (h - hy) / e * 0.034, 1.0));
 
@@ -334,8 +346,20 @@ export default function WaterBackground({
     const uRes = gl.getUniformLocation(prog, 'u_res');
     const uDark = gl.getUniformLocation(prog, 'u_dark');
     const uRip = gl.getUniformLocation(prog, 'u_rip[0]');
+    const uPtr = gl.getUniformLocation(prog, 'u_ptr');
+    const uPtrAmt = gl.getUniformLocation(prog, 'u_ptrAmt');
 
     // One persistent ring buffer; never reallocated per frame or ripple.
+    // Pointer state. ptr is where the pool is now, ptrTarget where
+    // the cursor is; the gap is closed a fraction each frame, which
+    // is what makes the movement smooth instead of jumpy. ptrAmt
+    // rises while the cursor moves and fades once it stops.
+    const ptr = { x: 0.5, y: 0.5 };
+    const ptrTarget = { x: 0.5, y: 0.5 };
+    let ptrAmt = 0;
+    let lastMoveAt = -99;
+    let pointerSeen = false;
+
     const ripData = new Float32Array(N * 4);
     let ripIdx = 0;
     let elapsed = 0;
@@ -429,8 +453,17 @@ export default function WaterBackground({
       frameNum++;
       if (tier.frameSkip && frameNum % (tier.frameSkip + 1) !== 0) return;
 
+      // Ease the pool toward the cursor, then fade it out ~0.35s
+      // after the cursor stops so the surface settles.
+      ptr.x += (ptrTarget.x - ptr.x) * 0.075;
+      ptr.y += (ptrTarget.y - ptr.y) * 0.075;
+      const want = pointerSeen && elapsed - lastMoveAt < 0.35 ? 1 : 0;
+      ptrAmt += (want - ptrAmt) * (want > ptrAmt ? 0.08 : 0.035);
+
       gl.uniform1f(uTime, elapsed);
       gl.uniform1f(uDark, isDark);
+      gl.uniform2f(uPtr, ptr.x, ptr.y);
+      gl.uniform1f(uPtrAmt, ptrAmt);
       gl.uniform4fv(uRip, ripData);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
@@ -442,7 +475,16 @@ export default function WaterBackground({
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
-      addRipple(x / rect.width, y / rect.height, strengthRef.current);
+      // Move the pool, do not spawn a ripple. Spawning one per event
+      // is what produced the constant rings.
+      ptrTarget.x = x / rect.width;
+      ptrTarget.y = y / rect.height;
+      lastMoveAt = elapsed;
+      if (!pointerSeen) {
+        pointerSeen = true;
+        ptr.x = ptrTarget.x;
+        ptr.y = ptrTarget.y;
+      }
     }
 
     function onVisible() {
