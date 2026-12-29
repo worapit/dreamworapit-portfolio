@@ -41,7 +41,8 @@ export default function ContactCard({
       <span className="contact-card__glow contact-card__glow--br" aria-hidden />
       <span className="contact-card__glow contact-card__glow--bc" aria-hidden />
 
-      <StatusPill surface="control">{status}</StatusPill>
+      {/* Same bare treatment as the hero status: dot and text only. */}
+      <StatusPill surface="bare">{status}</StatusPill>
 
       <h2 id="contact-heading" className="contact-card__heading t-display-section">
         {heading}
