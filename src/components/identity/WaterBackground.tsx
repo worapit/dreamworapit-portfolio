@@ -158,10 +158,13 @@ float waveH(vec2 uv, float t) {
   return h;
 }
 
-float rippleH(vec2 uv, float t) {
+// Returns the height change, and through its out-param how
+// strongly this pixel is disturbed (0..1), so main() can tint it.
+float rippleH(vec2 uv, float t, out float amt) {
   float ar = u_res.x / u_res.y;
   vec2 sc  = vec2(ar, 1.0);
   float h  = 0.0;
+  amt = 0.0;
   for (int i = 0; i < ${rippleCount}; i++) {
     vec4  r   = u_rip[i];
     float age = t - r.z;
@@ -180,7 +183,9 @@ float rippleH(vec2 uv, float t) {
 
     float decay = exp(-age * mix(1.1, 2.0, u_dark)) * r.w;
     h += mix(ring, soft, u_dark) * decay * gate;
+    amt += soft * decay * gate;
   }
+  amt = clamp(amt, 0.0, 1.0);
   // The only change from the reference site: a per-theme scale.
   // Our caustic floor is shallower than the reference's in BOTH
   // themes (light dips ~4.6% against its 6%, dark ~30% against its
@@ -194,9 +199,10 @@ void main() {
   vec2  uv = v_uv;
 
   float e  = 0.003;
-  float h  = waveH(uv,             t) + rippleH(uv,             u_time);
-  float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time);
-  float hy = waveH(uv+vec2(0.0,e), t) + rippleH(uv+vec2(0.0,e), u_time);
+  float rAmt, ignored;
+  float h  = waveH(uv,             t) + rippleH(uv,             u_time, rAmt);
+  float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time, ignored);
+  float hy = waveH(uv+vec2(0.0,e), t) + rippleH(uv+vec2(0.0,e), u_time, ignored);
 
   vec3 norm = normalize(vec3((h - hx) / e * 0.034, (h - hy) / e * 0.034, 1.0));
 
@@ -208,9 +214,8 @@ void main() {
   // Every number below is DESIGN.md → WATER BACKGROUND, verbatim.
   // sky is Dusk Blue #8FB4E3; causticFloor and sparkle are vec3, as
   // that section asks. The pattern above is the live site's, untouched.
-  // blue-400 #8FB4E3 — your choice, overriding DESIGN.md's
-  // vec3(0.990, 0.995, 1.000) for this one value.
-  vec3 baseL    = vec3(0.561, 0.706, 0.890);
+  // blue-200 #CDDEF5 — light water field.
+  vec3 baseL    = vec3(0.804, 0.871, 0.961);
   vec3 skyL     = vec3(0.560, 0.706, 0.890);
   vec3 floorL   = vec3(0.935, 0.957, 0.982);
   vec3 sparkleL = vec3(0.050, 0.050, 0.050);
@@ -229,6 +234,13 @@ void main() {
   vec3 col = mix(base, sky, refl * skyMix);
   col *= mix(causticFloor, vec3(1.0), c);
   col += pow(c, 6.0) * sparkle;
+
+  // Dark only: pull the disturbed area back toward the base colour,
+  // so the cursor's wake reads as the background tone rather than a
+  // bright streak. The surface still bends and flows there — this
+  // only takes the brightness contrast out of it.
+  col = mix(col, base, rAmt * u_dark * 0.85);
+
   col  = clamp(col, 0.0, 1.0);
 
   gl_FragColor = vec4(col, 1.0);

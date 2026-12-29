@@ -7,6 +7,7 @@ import ImageTile from '@/components/ui/ImageTile';
 import ContactCard from '@/components/ui/ContactCard';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
 import ProgressIndicator from '@/components/showcase/ProgressIndicator';
+import AllProjectsButton from '@/components/showcase/AllProjectsButton';
 
 /** Anchor id for a project, derived from its route so the two agree. */
 const sectionId = (href: string) => `project-${href.split('/').pop()}`;
@@ -91,13 +92,11 @@ export default function HomePage() {
             <Button href="/resume.pdf" external variant="outline" size="lg">
               Resume
             </Button>
-            <StatusPill>Open to product design roles</StatusPill>
+            <StatusPill surface="bare">Open to product design roles</StatusPill>
           </div>
 
-          <Button href="/work" variant="outline" size="md" className="hero__all">
-            All Projects →
-          </Button>
         </section>
+
 
         <a className="home__hint t-label-lead" href="#work">
           Featured Work
@@ -116,6 +115,10 @@ export default function HomePage() {
             </div>
           ))}
         </section>
+
+        {/* Floats bottom-right from the first project until the
+            contact card comes into view. */}
+        <AllProjectsButton fromId={sectionId(FEATURED[0].href)} untilId="contact" />
 
         {/* The bars at the right edge that track which project you are
             looking at. Only on screen while the projects are. */}

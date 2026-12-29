@@ -257,6 +257,17 @@
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
 }
+/* Bare: no fill, no border, no padding — just the dot and the text. */
+.status-pill--bare {
+  height: auto;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .status-pill__dot {
   width: 8px;
   height: 8px;

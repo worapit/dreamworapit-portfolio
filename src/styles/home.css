@@ -94,17 +94,33 @@
 }
 
 /* "All Projects →" — bottom right of the hero */
-.hero__all {
-  align-self: flex-end;
-  margin-top: var(--space-32);
+/* ── Floating "All Projects" ─────────────────────────────────────
+   Sticks to the bottom right from the first project card until the
+   contact card shows up. Hidden on phones, where it would sit on
+   top of the cards. */
+.all-projects {
+  position: fixed;
+  right: var(--page-gutter);
+  bottom: var(--space-40);
+  z-index: var(--z-raised);
+  display: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-std),
+    transform var(--dur-slow) var(--ease-out);
 }
-@media (min-width: 1024px) {
-  .hero__all {
-    position: absolute;
-    right: 40px;
-    bottom: 56px;
-    margin-top: 0;
-  }
+@media (min-width: 768px) {
+  .all-projects { display: block; }
+}
+.all-projects .btn {
+  background: var(--glass-nav);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: var(--shadow-card);
+}
+.all-projects--hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
 }
 
 /* ── "Featured Work" scroll hint ─────────────────────────────────── */
