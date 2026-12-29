@@ -158,40 +158,24 @@ float waveH(vec2 uv, float t) {
   return h;
 }
 
-// Returns the height change, and through its out-param how
-// strongly this pixel is disturbed (0..1), so main() can tint it.
-float rippleH(vec2 uv, float t, out float amt) {
+float rippleH(vec2 uv, float t) {
   float ar = u_res.x / u_res.y;
   vec2 sc  = vec2(ar, 1.0);
   float h  = 0.0;
-  amt = 0.0;
   for (int i = 0; i < ${rippleCount}; i++) {
     vec4  r   = u_rip[i];
     float age = t - r.z;
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
     float d   = length((uv - r.xy) * sc);
     float wf  = d - age * 0.36;
-
-    // Light keeps the reference site's travelling ring.
-    float ring = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf) * exp(-d * 2.4);
-
-    // Dark gets no ring at all. Its caustics carry so much contrast
-    // that a sharp wavefront reads as a drawn circle on the navy,
-    // which is what looked wrong. A plain smooth bump just lifts the
-    // surface instead, so the light wisps bend and drift.
-    float soft = exp(-d * d * 14.0);
-
-    float decay = exp(-age * mix(1.1, 2.0, u_dark)) * r.w;
-    h += mix(ring, soft, u_dark) * decay * gate;
-    amt += soft * decay * gate;
+    float env = exp(-d * 2.4) * exp(-age * 1.1) * r.w;
+    float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
+    h += osc * env * gate;
   }
-  amt = clamp(amt, 0.0, 1.0);
-  // The only change from the reference site: a per-theme scale.
-  // Our caustic floor is shallower than the reference's in BOTH
-  // themes (light dips ~4.6% against its 6%, dark ~30% against its
-  // 44%), so the same ripple reads weaker here. Light needs the
-  // bigger push because near-white water shows the least.
-  return h * mix(1.40, 0.42, u_dark);
+  // One ripple for both themes. The only departure from the
+  // reference site is this scale: our caustic floor is shallower, so
+  // the same wave reads weaker here.
+  return h * 1.40;
 }
 
 void main() {
@@ -199,10 +183,9 @@ void main() {
   vec2  uv = v_uv;
 
   float e  = 0.003;
-  float rAmt, ignored;
-  float h  = waveH(uv,             t) + rippleH(uv,             u_time, rAmt);
-  float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time, ignored);
-  float hy = waveH(uv+vec2(0.0,e), t) + rippleH(uv+vec2(0.0,e), u_time, ignored);
+  float h  = waveH(uv,             t) + rippleH(uv,             u_time);
+  float hx = waveH(uv+vec2(e,0.0), t) + rippleH(uv+vec2(e,0.0), u_time);
+  float hy = waveH(uv+vec2(0.0,e), t) + rippleH(uv+vec2(0.0,e), u_time);
 
   vec3 norm = normalize(vec3((h - hx) / e * 0.034, (h - hy) / e * 0.034, 1.0));
 
@@ -234,12 +217,6 @@ void main() {
   vec3 col = mix(base, sky, refl * skyMix);
   col *= mix(causticFloor, vec3(1.0), c);
   col += pow(c, 6.0) * sparkle;
-
-  // Dark only: pull the disturbed area back toward the base colour,
-  // so the cursor's wake reads as the background tone rather than a
-  // bright streak. The surface still bends and flows there — this
-  // only takes the brightness contrast out of it.
-  col = mix(col, base, rAmt * u_dark * 0.85);
 
   col  = clamp(col, 0.0, 1.0);
 
