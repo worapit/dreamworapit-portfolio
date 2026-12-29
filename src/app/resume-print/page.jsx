@@ -1,4 +1,5 @@
 import './resume-print.css';
+import PrintButton from './PrintButton';
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -47,6 +48,8 @@ const SKILLS = [
 export default function ResumePrintPage() {
   return (
     <div className="resume-print">
+      <PrintButton />
+
       <div className="resume-print__page">
 
         <header className="r-header">

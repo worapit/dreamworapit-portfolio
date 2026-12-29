@@ -106,3 +106,54 @@
 /* ── Skills — inline "Label: comma, list" lines, not a column grid. ──── */
 .r-skills { display: flex; flex-direction: column; gap: 5pt; }
 .r-skills p { font-size: 9.5pt; }
+
+
+/* ── Screen-only chrome ───────────────────────────────────────────
+   This route renders inside the site's root layout, so the navbar
+   and footer come along with it. A resume is a document, not a page
+   of the site, so they are hidden here. :has() scopes it to this
+   route without needing a second root layout. */
+body:has(.resume-print) .nav,
+body:has(.resume-print) .footer,
+body:has(.resume-print) .all-projects {
+  display: none;
+}
+
+/* .resume-print is a flex row, so an in-flow bar became a tall
+   column beside the sheet. Pinned to the viewport instead — it is
+   screen furniture, not part of the document. */
+.resume-actions {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.resume-actions__btn {
+  height: 40px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: 9999px;
+  background: #0D1A33;
+  color: #fff;
+  font: 600 14px/1 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.resume-actions__btn:hover { background: #1A2B4D; }
+.resume-actions__btn:focus-visible {
+  outline: 2px solid #B8325F;
+  outline-offset: 2px;
+}
+.resume-actions__hint {
+  font: 400 13px/1.4 system-ui, sans-serif;
+  color: #566381;
+}
+
+/* Never on paper. */
+@media print {
+  .resume-actions { display: none !important; }
+}
