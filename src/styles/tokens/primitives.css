@@ -91,7 +91,9 @@
      explicit 40px / 20px the brief asks for. */
   --page-pad:    var(--page-margin);
   --page-pad-md: 40px;
-  --page-pad-sm: 20px;
+  /* 16, not the export's 20 — on a 375px screen those 8px of extra
+     gutter are worth more to the text. Mirror it in Figma. */
+  --page-pad-sm: 16px;
 
   /* ── Radius ── */
   --radius-xs: 4px;  --radius-sm: 6px;   --radius-md: 8px;
