@@ -44,20 +44,20 @@
   max-width: 800px;
   color: var(--text-secondary);
 }
+/* Semibold, and the primary ink — weight alone is too quiet on a
+   secondary paragraph. */
+.page__intro strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
 /* ── The run that carries the point ──────────────────────────────
-   An underline in the brand rose, not bold and not a marker
-   stroke. Weight stays level with the rest of the paragraph, so
-   the line is the only signal. The tint follows the theme on its
-   own — rose-700 in light, rose-400 in dark. */
+   Colour alone. Same weight as the paragraph around it, no
+   underline and no marker: the run takes the primary ink while
+   the rest of the sentence stays secondary. */
 .journey__text strong {
   font-weight: inherit;
   color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-default);
-  text-decoration-thickness: 1.5px;
-  /* Clear of the descenders, or the line cuts through every g and y. */
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: auto;
+  text-decoration: none;
 }
 
 .page__contact { margin-top: var(--space-80); }

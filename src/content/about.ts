@@ -9,8 +9,9 @@
 export const ABOUT_PAGE = {
   eyebrow: 'About me',
   heading: 'Somewhere between logic and creativity.',
+  /* **double asterisks** render semibold — see emphasise() in about/page.tsx. */
   intro:
-    "Hello, I'm Dream Worapitcha, a UX/UI Designer based in Thailand with a background in Computer Engineering. I currently design PropTech experiences at Livinginsider.",
+    "Hello, I'm **Dream Worapitcha**, a **UX/UI Designer** based in Thailand with a background in **Computer Engineering**. I currently design **PropTech experiences at Livinginsider**.",
   journeyLabel: 'My journey',
   offDutyLabel: 'And on my days off',
 } as const;
