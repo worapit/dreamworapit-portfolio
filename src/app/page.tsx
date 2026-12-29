@@ -95,7 +95,7 @@ export default function HomePage() {
 
           <div className="hero__actions">
             <Button href="#work" variant="accent" size="lg">
-              See my work
+              See selected work
             </Button>
             <Button href="/resume-print" external variant="outline" size="lg">
               Resume
