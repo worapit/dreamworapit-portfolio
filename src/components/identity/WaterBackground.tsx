@@ -168,7 +168,11 @@ float rippleH(vec2 uv, float t) {
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
     float d   = length((uv - r.xy) * sc);
     float wf  = d - age * 0.36;
-    float env = exp(-d * 2.4) * exp(-age * 1.1) * r.w;
+    // Dark water shows caustics far more strongly, so rings pile
+    // up visually. They are faded out twice as fast there, which
+    // cuts how many are on screen at once without touching the
+    // light theme, where the reference timing is kept.
+    float env = exp(-d * 2.4) * exp(-age * mix(1.1, 2.4, u_dark)) * r.w;
     float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
     h += osc * env * gate;
   }
@@ -177,7 +181,7 @@ float rippleH(vec2 uv, float t) {
   // themes (light dips ~4.6% against its 6%, dark ~30% against its
   // 44%), so the same ripple reads weaker here. Light needs the
   // bigger push because near-white water shows the least.
-  return h * mix(1.40, 1.18, u_dark);
+  return h * mix(1.40, 0.55, u_dark);
 }
 
 void main() {
