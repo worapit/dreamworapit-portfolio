@@ -171,60 +171,14 @@
   pointer-events: none;
 }
 
-/* ── "Featured Work" scroll hint ─────────────────────────────────── */
-.home__hint {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  /* Label/Lead carries a 27px line box on 16px type, which added
-     ~6px of empty leading under the letters on top of the gap. With
-     line-height 1 the 4px gap is the whole distance you see. */
-  line-height: 1;
-  margin-top: var(--space-48);
-  color: var(--text-secondary);
-  transition: color var(--dur-fast) var(--ease-std);
-}
-/* Inside the hero, centred on its bottom edge, so it lands on the
-   first screen instead of below the fold. */
-@media (min-width: 1024px) {
-  .home__hint {
-    position: absolute;
-    left: 50%;
-    bottom: var(--space-40);
-    transform: translateX(-50%);
-    margin-top: 0;
-  }
-}
-.home__hint:hover { color: var(--text-primary); }
-
-/* A slow bob on the chevron, to say "there is more below" without
-   shouting. The global prefers-reduced-motion rule in globals.css
-   already stops it for anyone who asked for less movement. */
-@keyframes hint-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
-}
-.home__hint svg {
-  animation: hint-bob 2.6s var(--ease-std) infinite;
-}
-/* The label drifts too, half the distance and in step, so the pair
-   reads as one floating object rather than a jiggling arrow. */
-@keyframes hint-float {
+/* A slow bob on the CTA's chevron, to say "there is more below"
+   without shouting. The global prefers-reduced-motion rule in
+   globals.css already stops it for anyone who asked for less. */
+@keyframes btn-bob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(3px); }
 }
-@media (min-width: 1024px) {
-  .home__hint {
-    animation: hint-float 2.6s var(--ease-std) infinite;
-    /* the bottom-centre pin is done with left/bottom, so animating
-       transform here would fight translateX(-50%) — keep the centring
-       on a wrapper-free margin instead */
-    transform: none;
-    margin-left: 0;
-    translate: -50% 0;
-  }
-}
+.btn__bob { animation: btn-bob 2.6s var(--ease-std) infinite; }
 
 /* ── Featured projects: 960 wide, 180 apart ──────────────────────── */
 /* 960 wide and centred, with its own gutters below desktop so it never

@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, CaretDown, Image as ImageIcon } from '@phosphor-icons/react/dist/ssr';
+import {
+  ArrowUpRight,
+  CaretDoubleDown,
+  Image as ImageIcon,
+} from '@phosphor-icons/react/dist/ssr';
 import WaterBackground from '@/components/identity/WaterBackground';
 import Button from '@/components/ui/Button';
 import StatusPill from '@/components/ui/StatusPill';
@@ -95,7 +99,8 @@ export default function HomePage() {
 
           <div className="hero__actions">
             <Button href="#work" variant="accent" size="lg">
-              See selected work
+              <CaretDoubleDown size={18} aria-hidden className="btn__bob" />
+              Explore my work
             </Button>
             <Button href="/resume-print" external variant="outline" size="lg">
               Resume
@@ -104,12 +109,6 @@ export default function HomePage() {
           </div>
 
 
-          {/* Sits at the foot of the hero so it is on the first
-              screen, rather than below the fold. */}
-          <a className="home__hint t-label-lead" href="#work">
-            Featured Work
-            <CaretDown size={16} aria-hidden />
-          </a>
         </section>
 
         <section id="work" className="home__featured" aria-label="Featured work">
