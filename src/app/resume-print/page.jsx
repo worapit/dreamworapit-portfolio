@@ -19,10 +19,12 @@ const EXPERIENCE = [
       <>Built a <strong>40+ component design system</strong> adopted across web and mobile products, replacing fragmented one-off styling and reducing design-to-development handoff time.</>,
       <>Simplified <strong>property listing workflows</strong> across web and mobile by redesigning MyStock’s posting experience for agents managing <strong>50–200+ listings each</strong>, eliminating context-switching between disconnected tools.</>,
       <>Designing <strong>AI-powered search and content generation</strong> features to reduce friction in property discovery and listing creation.</>,
-      // Mock placeholder bullets — lorem ipsum, replace with real content.
-      'Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.',
-      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt.',
-      'Culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.',
+      // Two more, waiting on you. The lorem is gone — it was reachable
+      // from the live site. Each slot runs about two lines, like the
+      // real bullets above, so nothing reflows when you write over
+      // it. See CONTENT-TODO.md.
+      '[A fourth Livinginsider bullet — what you designed, who it was for, and what changed because of it. About this long, two lines.]',
+      '[A fifth Livinginsider bullet — same shape: the work, the people it served, and the result you are allowed to publish.]',
     ],
   },
   {
@@ -32,7 +34,8 @@ const EXPERIENCE = [
     role: 'UX/UI Designer (Freelance)',
     date: '[dates]',
     bullets: [
-      '[What you designed for THAI Catering, and what it changed.]',
+      '[What you designed for THAI Catering — the brief, the screens or system you built, and who used it. Two lines, like the bullets above.]',
+      '[The second THAI Catering bullet — the outcome, or the part of the work you are most able to show in a portfolio.]',
     ],
   },
   {
@@ -98,23 +101,19 @@ export default function ResumePrintPage() {
           </div>
         </section>
 
-        {/* Selected Project — hidden on request, kept so it can be
-            switched back on by deleting this comment wrapper. */}
-        {false && (
-          <section className="r-section">
-            <h2 className="r-section__title">Selected Project</h2>
-            <div className="r-exp-item">
-              <div className="r-exp-item__head">
-                <span><strong>ScoreOBE+</strong>, UX/UI Designer, Frontend Developer</span>
-                <span className="r-exp-item__date">Nov 2023 – Mar 2025</span>
-              </div>
-              <ul className="r-bullets">
-                <li><span className="r-bullets__marker" aria-hidden="true">•</span>Designed an outcome-based education platform that transformed a complex accreditation framework into guided workflows for <strong>800+ students, instructors, and administrators</strong>, replacing fragmented spreadsheets and email-based processes.</li>
-                <li><span className="r-bullets__marker" aria-hidden="true">•</span>Following successful pilot testing and stakeholder validation, the project was presented to <strong>Rajamangala University of Technology Lanna</strong> as a potential institutional solution.</li>
-              </ul>
+        <section className="r-section">
+          <h2 className="r-section__title">Selected Project</h2>
+          <div className="r-exp-item">
+            <div className="r-exp-item__head">
+              <span><strong>ScoreOBE+</strong>, UX/UI Designer, Frontend Developer</span>
+              <span className="r-exp-item__date">Nov 2023 – Mar 2025</span>
             </div>
-          </section>
-        )}
+            <ul className="r-bullets">
+              <li><span className="r-bullets__marker" aria-hidden="true">•</span>Designed an outcome-based education platform that transformed a complex accreditation framework into guided workflows for <strong>800+ students, instructors, and administrators</strong>, replacing fragmented spreadsheets and email-based processes.</li>
+              <li><span className="r-bullets__marker" aria-hidden="true">•</span>Following successful pilot testing and stakeholder validation, the project was presented to <strong>Rajamangala University of Technology Lanna</strong> as a potential institutional solution.</li>
+            </ul>
+          </div>
+        </section>
 
         <section className="r-section">
           <h2 className="r-section__title">Education</h2>

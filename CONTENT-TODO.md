@@ -95,9 +95,9 @@ live in `src/content/<project>.ts`.
    show two, which also looks fine.
 3. **ScoreOBE+ 88%** — confirm you may publish it, or it stays off.
 4. **SDQueue URL** — the card links out, waiting on the address.
-5. **Resume — Livinginsider** still has **3 lorem ipsum bullets**
-   (`src/app/resume-print/page.jsx`). `/resume-print` is now reachable from the
-   site, so these are public. Real bullets, or say the word and I delete them.
-6. **Resume — THAI Catering** is in, below Livinginsider, with placeholders:
-   `[dates]` and one `[What you designed…]` bullet. Send the dates and one or
-   two bullets and it is finished.
+5. **Resume — 4 bullets to write** in `src/app/resume-print/page.jsx`. The
+   lorem ipsum is gone; what is left is four bracketed slots, each sized for
+   two lines so nothing reflows when you write over them:
+   - Livinginsider bullets 4 and 5
+   - Both THAI Catering bullets
+6. **Resume — THAI Catering dates.** The entry reads `[dates]`.
