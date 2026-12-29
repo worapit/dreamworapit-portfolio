@@ -51,11 +51,11 @@
   color: var(--text-primary);
 }
 /* ── The run that carries the point ──────────────────────────────
-   Colour alone. Same weight as the paragraph around it, no
-   underline and no marker: the run takes the primary ink while
-   the rest of the sentence stays secondary. */
+   Medium on a regular paragraph, in the primary ink. A step above
+   the body without the shout of the intro's semibold — these four
+   columns are narrow, and 600 made them look blotchy. */
 .journey__text strong {
-  font-weight: inherit;
+  font-weight: 500;
   color: var(--text-primary);
   text-decoration: none;
 }
