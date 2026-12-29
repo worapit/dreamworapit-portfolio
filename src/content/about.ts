@@ -46,13 +46,13 @@ export const JOURNEY: JourneyEntry[] = [
   },
   {
     year: '2026',
-    body: 'Designed PropTech experiences at Livinginsider, focusing on **property listing creation and editing**, scaling design systems, and designing AI-powered features, alongside freelance work for **Puff & Pi Thai Catering**.',
+    body: 'Designed PropTech experiences at Livinginsider, focusing on **property listing creation and editing**, **scaling design systems**, and designing **AI-powered features**.',
     tile: 'Livinginsider product work',
     offset: true,
   },
   {
     year: 'Now',
-    body: 'Continuing as a **UX/UI Designer at Livinginsider**, making property discovery more intuitive while exploring **how AI can enhance my design workflow**.',
+    body: 'Continuing as a **UX/UI Designer at Livinginsider**, making property discovery more intuitive while exploring **AI-enhanced design workflows**.',
     tile: 'AI design workflow',
     offset: false,
   },

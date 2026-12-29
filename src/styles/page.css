@@ -119,55 +119,12 @@
 
 .journey__text { color: var(--text-secondary); }
 
-/* ── TEMPORARY: the three trials ────────────────────────────────
-   Delete this whole block, and TRIALS in about/page.tsx, once a
-   layout is chosen. */
-.trial { padding-top: var(--space-64); }
-.trial__head {
-  max-width: 720px;
-  margin-bottom: var(--space-24);
-  padding-bottom: var(--space-12);
-  border-bottom: 1px solid var(--border-default);
-}
-.trial__name { color: var(--accent-default); }
-.trial__note { color: var(--text-secondary); margin-top: var(--space-4); }
-.trial .journey { margin-top: 0; }
 
-/* B — no stagger, so the years share a baseline. */
-.journey--aligned .journey__col { padding-top: 0; }
-
-/* C — one row per year. The tile holds Figma's 204:250 at a smaller
-   size, and the paragraph is capped at a readable measure rather
-   than running the full 1120. */
-.journey--rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-40);
-}
-.journey__row {
-  display: grid;
-  grid-template-columns: 136px 120px minmax(0, 1fr);
-  /* Centred, not top-aligned: the tile is taller than two lines of
-     text, which otherwise left a void under every paragraph. */
-  align-items: center;
-  gap: var(--space-32);
-}
-.journey__row .journey__year { margin: 0; }
-.journey__row .journey__text { max-width: 60ch; }
-@media (max-width: 767px) {
-  .journey__row {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: var(--space-16);
-  }
-  .journey__row .journey__year { grid-column: 2; }
-  .journey__row .journey__text { grid-column: 2; }
-}
-/* The run that carries the point. Weight alone is too quiet against
-   a secondary paragraph, so it takes the primary ink as well. */
-.journey__text strong {
-  font-weight: 600;
-  color: var(--text-primary);
-}
+/* Option B, kept but switched off: uncomment and the 64px stagger
+   goes, putting all four years on one baseline so they read across
+   as a timeline. A — the staggered Figma layout — is what ships.
+.journey__col--offset { padding-top: 0; }
+*/
 
 /* ── About: and on my days off ───────────────────────────────────── */
 .off-duty { padding-top: var(--space-48); }
