@@ -168,20 +168,25 @@ float rippleH(vec2 uv, float t) {
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
     float d   = length((uv - r.xy) * sc);
     float wf  = d - age * 0.36;
-    // Dark water shows caustics far more strongly, so rings pile
-    // up visually. They are faded out twice as fast there, which
-    // cuts how many are on screen at once without touching the
-    // light theme, where the reference timing is kept.
-    float env = exp(-d * 2.4) * exp(-age * mix(1.1, 2.4, u_dark)) * r.w;
-    float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
-    h += osc * env * gate;
+
+    // Light keeps the reference site's travelling ring.
+    float ring = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf) * exp(-d * 2.4);
+
+    // Dark gets no ring at all. Its caustics carry so much contrast
+    // that a sharp wavefront reads as a drawn circle on the navy,
+    // which is what looked wrong. A plain smooth bump just lifts the
+    // surface instead, so the light wisps bend and drift.
+    float soft = exp(-d * d * 14.0);
+
+    float decay = exp(-age * mix(1.1, 2.0, u_dark)) * r.w;
+    h += mix(ring, soft, u_dark) * decay * gate;
   }
   // The only change from the reference site: a per-theme scale.
   // Our caustic floor is shallower than the reference's in BOTH
   // themes (light dips ~4.6% against its 6%, dark ~30% against its
   // 44%), so the same ripple reads weaker here. Light needs the
   // bigger push because near-white water shows the least.
-  return h * mix(1.40, 0.55, u_dark);
+  return h * mix(1.40, 0.42, u_dark);
 }
 
 void main() {
