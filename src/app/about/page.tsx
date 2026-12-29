@@ -16,7 +16,7 @@ function emphasise(body: string) {
 export const metadata: Metadata = {
   title: 'About — w0rapit',
   description:
-    "Hi, I'm Worapitcha, but you can call me Dream! I'm a UX/UI Designer based in Thailand.",
+    "Dream Worapitcha — a UX/UI Designer based in Thailand with a background in Computer Engineering, designing PropTech experiences at Livinginsider.",
 };
 
 export default function AboutPage() {
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <header className="page__head">
             <p className="t-label-eyebrow page__eyebrow">{ABOUT_PAGE.eyebrow}</p>
             <h1 className="t-display-page">{ABOUT_PAGE.heading}</h1>
-            <p className="t-body-xl page__intro">{ABOUT_PAGE.intro}</p>
+            <p className="t-body-xl page__intro">{emphasise(ABOUT_PAGE.intro)}</p>
           </header>
 
           <section className="journey" aria-label={ABOUT_PAGE.journeyLabel}>

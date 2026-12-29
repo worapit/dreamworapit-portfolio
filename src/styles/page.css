@@ -44,6 +44,12 @@
   max-width: 800px;
   color: var(--text-secondary);
 }
+/* Same treatment as the journey copy: weight alone is too quiet on a
+   secondary paragraph, so the run takes the primary ink too. */
+.page__intro strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
 
 .page__contact { margin-top: var(--space-80); }
 @media (min-width: 1024px) {
