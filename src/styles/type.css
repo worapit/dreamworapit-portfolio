@@ -192,8 +192,10 @@
 .t-label-pill {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.875rem;                         /* 14px */
-  line-height: 1.714;                          /* 24/14 */
+  /* 16, not DESIGN.md's 14. StatusPill is the only thing wearing this
+     style, so the hero and the contact card move together. */
+  font-size: 1rem;                             /* 16px */
+  line-height: 1.5;                            /* 24/16 */
 }
 .t-label-value {
   font-family: var(--font-sans);
