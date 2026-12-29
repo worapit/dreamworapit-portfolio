@@ -106,14 +106,36 @@
 @media (min-width: 1024px) {
   .journey { margin-top: 0; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px) and (min-width: 768px) {
   .journey {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-32);
   }
 }
-@media (max-width: 559px) {
-  .journey { grid-template-columns: minmax(0, 1fr); }
+
+/* ── Phones: one swipeable track ───────────────────────────────────
+   Stacked, these four entries ran 4500px down the page. Side by side
+   they are a timeline you drag, which is what the section is. */
+@media (max-width: 767px) {
+  .journey {
+    grid-auto-flow: column;
+    grid-auto-columns: 248px;
+    grid-template-columns: none;
+    justify-content: start;
+    gap: var(--space-24);
+    /* The stagger would make the track as tall as its deepest column
+       plus 64, with the shallow ones floating. Off here. */
+    padding-block: 0;
+  }
+  .journey__col--offset { padding-top: 0; }
+  /* Let the first and last card sit level with the page gutter even
+     though the track runs edge to edge. */
+  .journey::before,
+  .journey::after {
+    content: '';
+    width: 1px;
+    margin-inline: calc(var(--space-8) * -1);
+  }
 }
 
 .journey__col {
@@ -180,4 +202,73 @@
 @media (max-width: 559px) {
   .journey__col > .image-tile { max-width: 204px; }
   .off-duty__grid > * { max-width: 268px; }
+}
+
+
+/* ── EdgeFade ──────────────────────────────────────────────────────
+   A horizontal track whose ends fade out, except at whichever end you
+   have reached. The fade is a mask on the track, not a gradient laid
+   over it: the water sits behind every page, and a solid gradient
+   would read as a grey band in light and a dark one in dark.
+
+   The two stops are registered properties so the mask can transition
+   — a plain custom property would jump. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.hscroll { position: relative; }
+.hscroll__track {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  /* Visible by default. overflow-x: auto with a visible y computes
+     the y to auto too, which would make this a scroll container on
+     desktop and clip the staggered columns. */
+  overflow: visible;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent 100%
+  );
+  transition:
+    --fade-start var(--dur-base) var(--ease-std),
+    --fade-end var(--dur-base) var(--ease-std);
+}
+.hscroll__track::-webkit-scrollbar { display: none; }
+.hscroll__track > * { scroll-snap-align: start; }
+
+/* Fade on both sides by default; each one lifts at its own edge. A
+   track that does not scroll reports both edges at once, so desktop
+   never paints either. */
+@media (max-width: 767px) {
+  .hscroll__track {
+    overflow-x: auto;
+    --fade-start: 40px;
+    --fade-end: 40px;
+  }
+  .hscroll--at-start .hscroll__track { --fade-start: 0px; }
+  .hscroll--at-end .hscroll__track { --fade-end: 0px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hscroll__track { transition: none; }
 }

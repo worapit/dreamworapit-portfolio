@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import WaterBackground from '@/components/identity/WaterBackground';
 import ContactCard from '@/components/ui/ContactCard';
 import ImageTile from '@/components/ui/ImageTile';
+import EdgeFade from '@/components/ui/EdgeFade';
 import { ABOUT_PAGE, JOURNEY, OFF_DUTY } from '@/content/about';
 import { CONTACT } from '@/content/work';
 
@@ -32,17 +33,22 @@ export default function AboutPage() {
             <p className="t-body-xl page__intro">{emphasise(ABOUT_PAGE.intro)}</p>
           </header>
 
-          <section className="journey" aria-label={ABOUT_PAGE.journeyLabel}>
-            {JOURNEY.map(({ year, body, tile, offset }) => (
-              <div
-                key={year}
-                className={`journey__col ${offset ? 'journey__col--offset' : ''}`.trim()}
-              >
-                <ImageTile label={tile} ratio="204 / 250" />
-                <h2 className="t-display-subsection journey__year">{year}</h2>
-                <p className="t-body-default journey__text">{emphasise(body)}</p>
-              </div>
-            ))}
+          {/* Four columns side by side on desktop; on a phone the same
+              four become a swipeable track, which beats 4500px of
+              scrolling down. EdgeFade handles the cue at each end. */}
+          <section aria-label={ABOUT_PAGE.journeyLabel}>
+            <EdgeFade trackClassName="journey" label={ABOUT_PAGE.journeyLabel}>
+              {JOURNEY.map(({ year, body, tile, offset }) => (
+                <div
+                  key={year}
+                  className={`journey__col ${offset ? 'journey__col--offset' : ''}`.trim()}
+                >
+                  <ImageTile label={tile} ratio="204 / 250" />
+                  <h2 className="t-display-subsection journey__year">{year}</h2>
+                  <p className="t-body-default journey__text">{emphasise(body)}</p>
+                </div>
+              ))}
+            </EdgeFade>
           </section>
 
           <section className="off-duty" aria-labelledby="off-duty">
