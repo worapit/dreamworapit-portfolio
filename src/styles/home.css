@@ -82,6 +82,16 @@
 .hero__chip--b { width: 2.529em; }  /* 177/70 */
 .hero__chip--c { width: 1.857em; }  /* 130/70 */
 
+/* On a phone the sentence wraps to six lines and the chips land on
+   lines of their own. The first and third come out; the middle one
+   carries the idea on its own. */
+@media (max-width: 767px) {
+  .hero__chip--a,
+  .hero__chip--c {
+    display: none;
+  }
+}
+
 /* Sits straight under the sentence, not in the actions row. */
 .hero__status {
   /* Direct child of the column flex hero, so it would stretch full
