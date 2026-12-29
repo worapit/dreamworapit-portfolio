@@ -164,6 +164,14 @@
 }
 
 /* ── Mobile ────────────────────────────────────────
+   18px over a 343px column is a wide-looking paragraph on a
+   phone; 16 fits more words to the line. Applies to the Work
+   intro too — it is the same element doing the same job. */
+@media (max-width: 767px) {
+  .page__intro { font-size: 1rem; }
+}
+
+/* ──────────────────────────────────────────────────
    One column at 559 and below. Left alone, each tile
    stretches to the full 343px and its 204:250 ratio makes
    it 420 tall, so four journey entries and four off-duty
