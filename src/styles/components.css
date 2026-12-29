@@ -714,6 +714,19 @@ a.pcard:hover .pcard__arrow,
   justify-content: center;
   gap: var(--space-12);
 }
+/* On a phone the two keep one row and split the card between them,
+   rather than wrapping to a stack. */
+@media (max-width: 767px) {
+  .contact-card__actions {
+    flex-wrap: nowrap;
+    /* The card centres its column, so the row would otherwise
+       shrink-wrap and flex: 1 would have nothing to share out. */
+    width: 100%;
+  }
+  .contact-card__actions > .btn {
+    flex: 1;
+  }
+}
 
 /* Off on desktop, where the navbar already shows these. */
 .contact-card__jump { display: none; }
@@ -721,12 +734,30 @@ a.pcard:hover .pcard__arrow,
   .contact-card__jump {
     display: flex;
     justify-content: center;
-    gap: var(--space-12);
+    gap: var(--space-32);
     /* The card's own 40px gap already sits above this; the rule and
        its padding separate these from the two real actions. */
     width: 100%;
     padding-top: var(--space-24);
     border-top: 1px solid var(--border-default);
+  }
+  /* Text buttons. These are secondary to the two actions above, so
+     they shed the chrome and keep only the label. Scoped here rather
+     than made a fourth Button variant — this is the only place that
+     wants one. */
+  .contact-card__jump .btn {
+    height: auto;
+    padding: var(--space-4) 0;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--text-secondary);
+    text-underline-offset: 4px;
+  }
+  .contact-card__jump .btn:hover {
+    background: transparent;
+    color: var(--text-primary);
+    text-decoration: underline;
   }
 }
 
@@ -894,11 +925,13 @@ a.pcard:hover .pcard__arrow,
    the hit area grows instead and the icon stays put. */
 @media (pointer: coarse) {
   .icon-btn,
-  .nav__logo {
+  .nav__logo,
+  .contact-card__jump .btn {
     position: relative;
   }
   .icon-btn::after,
-  .nav__logo::after {
+  .nav__logo::after,
+  .contact-card__jump .btn::after {
     content: '';
     position: absolute;
     top: 50%;

@@ -83,12 +83,27 @@
 .hero__chip--c { width: 1.857em; }  /* 130/70 */
 
 /* On a phone the sentence wraps to six lines and the chips land on
-   lines of their own. The first and third come out; the middle one
-   carries the idea on its own. */
+   lines of their own. Only the portrait stays, and it moves above
+   "Hi" rather than cutting the greeting in half. */
 @media (max-width: 767px) {
-  .hero__chip--a,
+  .hero__chip--b,
   .hero__chip--c {
     display: none;
+  }
+  /* Order the chip first, then a zero-height full-basis pseudo after
+     it forces the words to wrap onto the next row. Row gap drops to
+     6px so the two rows read as one line of the sentence. */
+  .hero__line:first-child {
+    row-gap: 6px;
+  }
+  .hero__line:first-child .hero__chip--a {
+    order: -2;
+  }
+  .hero__line:first-child::before {
+    content: '';
+    order: -1;
+    flex-basis: 100%;
+    height: 0;
   }
 }
 
