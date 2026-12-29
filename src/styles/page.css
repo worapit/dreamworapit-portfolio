@@ -18,8 +18,10 @@
 }
 @media (min-width: 1024px) {
   /* Figma: Work's eyebrow lands at y153, About's at y169 */
-  .page--work .page__head { padding-top: 153px; }
-  .page--about .page__head { padding-top: 169px; }
+  /* One value for both. Figma has Work at 153 and About at 169,
+     but the 16px gap read as a mistake when you move between the
+     two pages, so they are levelled to Work's 153. */
+  .page__head { padding-top: 153px; }
 }
 .page__eyebrow { color: var(--text-secondary); }
 
