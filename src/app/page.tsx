@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CaretDown, Image as ImageIcon } from '@phosphor-icons/react/dist/ssr';
+import { ArrowUpRight, CaretDown, Image as ImageIcon } from '@phosphor-icons/react/dist/ssr';
 import WaterBackground from '@/components/identity/WaterBackground';
 import Button from '@/components/ui/Button';
 import StatusPill from '@/components/ui/StatusPill';
@@ -96,6 +96,7 @@ export default function HomePage() {
             </Button>
             <Button href="/resume-print" external variant="outline" size="lg">
               Resume
+              <ArrowUpRight size={16} aria-hidden />
             </Button>
           </div>
 

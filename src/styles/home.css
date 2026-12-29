@@ -123,11 +123,47 @@
 @media (min-width: 768px) {
   .all-projects { display: block; }
 }
+/* Same recipe as .glass--navbar: this button floats over the water
+   the whole way down the page, so it has to read as a thick slab, not
+   an outline with a tint. Kept here rather than by adding the class in
+   the markup, because .btn--outline would otherwise win on the
+   background. */
 .all-projects .btn {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--border-subtle);
   background: var(--glass-nav);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
-  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(20px) saturate(1.8) brightness(1.04);
+  box-shadow:
+    var(--shadow-glass-nav),
+    inset 0 2px 3px -2px var(--glass-edge),
+    inset 0 -1px 0 0 var(--border-subtle);
+}
+/* The specular sheen, as on the navbar. Behind the label, and never
+   in the way of a click. */
+.all-projects .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    var(--glass-edge) 0%,
+    transparent 38%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+/* .btn--outline:hover ties on specificity and loses on order, so the
+   glass would have no hover at all without this. Brightens and lifts
+   rather than filling, which would flatten the slab. */
+.all-projects .btn:hover {
+  transform: translateY(-1px);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.1);
+  backdrop-filter: blur(20px) saturate(1.8) brightness(1.1);
 }
 .all-projects--hidden {
   opacity: 0;

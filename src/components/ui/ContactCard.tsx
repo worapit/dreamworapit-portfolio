@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import StatusPill from '@/components/ui/StatusPill';
 import Button from '@/components/ui/Button';
 import { openContactModal } from '@/components/layout/ContactModalHost';
@@ -56,6 +57,7 @@ export default function ContactCard({
         </Button>
         <Button variant="outline" size="lg" href="/resume-print" external>
           Resume
+          <ArrowUpRight size={16} aria-hidden />
         </Button>
       </div>
     </section>

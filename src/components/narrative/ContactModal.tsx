@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import {
+  ArrowUpRight,
   Check,
   EnvelopeSimple,
   InstagramLogo,
@@ -177,6 +178,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 one baseline without a size of its own. */}
             <Button variant="outline" size="md" href="/resume-print" external>
               Resume
+              <ArrowUpRight size={16} aria-hidden />
             </Button>
             {SOCIALS.map(({ label, href, Icon, brand, ...rest }) => (
               <a

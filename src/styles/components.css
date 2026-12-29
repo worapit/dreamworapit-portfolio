@@ -464,6 +464,13 @@ a.pcard:hover .pcard__arrow,
   padding: var(--space-24);
 }
 .image-tile__label { color: var(--text-tertiary); }
+/* Sits right under the label, so the gap reads as one block. */
+.image-tile__ratio {
+  margin-top: calc(var(--space-16) * -1 + var(--space-4));
+  color: var(--text-tertiary);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Tile with a glass caption sitting on it, 12px from the bottom left */
 .image-tile-wrap { position: relative; }

@@ -32,6 +32,12 @@ export default function ImageTile({
     >
       <ImageIcon size={20} aria-hidden />
       <span className="image-tile__label t-label-overline">{label}</span>
+      {/* The shape the real file has to be. Figma gives some of these
+          as a pixel pair rather than a reduced ratio — shown as it
+          is written, since that is the size to export at. */}
+      <span className="image-tile__ratio t-label-overline">
+        {ratio.replace(/\s*\/\s*/, ' × ')}
+      </span>
     </div>
   );
 
