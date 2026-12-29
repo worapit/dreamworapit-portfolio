@@ -715,6 +715,21 @@ a.pcard:hover .pcard__arrow,
   gap: var(--space-12);
 }
 
+/* Off on desktop, where the navbar already shows these. */
+.contact-card__jump { display: none; }
+@media (max-width: 767px) {
+  .contact-card__jump {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-12);
+    /* The card's own 40px gap already sits above this; the rule and
+       its padding separate these from the two real actions. */
+    width: 100%;
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--border-default);
+  }
+}
+
 /* ───────────────────────────────────────────────────
    Footer
 ─────────────────────────────────────────────────── */

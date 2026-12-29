@@ -1,10 +1,18 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import StatusPill from '@/components/ui/StatusPill';
 import Button from '@/components/ui/Button';
 import { openContactModal } from '@/components/layout/ContactModalHost';
+
+/* Work and About sit behind the hamburger on a phone. The foot of
+   every page offers them directly, minus whichever one you are on. */
+const JUMP = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+] as const;
 
 export type ContactCardProps = {
   /** Text in the status pill, e.g. "Open to new opportunities". */
@@ -32,6 +40,9 @@ export default function ContactCard({
   action = 'Get in Touch',
   size = 'tall',
 }: ContactCardProps) {
+  const pathname = usePathname();
+  const jump = JUMP.filter((l) => l.href !== pathname);
+
   return (
     <section
       className={`contact-card contact-card--${size}`}
@@ -60,6 +71,15 @@ export default function ContactCard({
           <ArrowUpRight size={16} aria-hidden />
         </Button>
       </div>
+
+      {/* Phones only — see JUMP above. */}
+      <nav className="contact-card__jump" aria-label="More pages">
+        {jump.map(({ href, label }) => (
+          <Button key={href} variant="outline" size="md" href={href}>
+            {label}
+          </Button>
+        ))}
+      </nav>
     </section>
   );
 }
