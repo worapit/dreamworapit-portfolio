@@ -2,78 +2,68 @@
    SEMANTIC — light theme (default).
    Names match the Figma variables exactly: accent/default
    in Figma is --accent-default here. Components use ONLY
-   these names, never a raw hex.
-   Source: DESIGN.md → SEMANTIC COLOURS / SHADOWS.
+   these names, never a shade and never a raw hex.
+
+   Generated from tokens/light.json. A value shown as a
+   shade in that file points at the shade here; the few
+   that carry transparency are literal 8-digit hex there,
+   so they stay literal here.
 ═══════════════════════════════════════════════════ */
-/* [data-theme='light'] is listed too so a single panel can be forced
-   back to light inside a dark page — used by /dev/components to show
-   both themes at once. */
 :root,
 [data-theme='light'] {
-  /* ── Surfaces ── */
-  --bg-default: #F7F9FD;
-  --surface-1:  #FFFFFF;
-  --surface-2:  #EAF0F9;
-  --surface-3:  #DCE6F4;
-  --band-dark:  #0D1A33;  /* dark sections inside case studies */
+  --bg-default:           var(--navy-25);
+  --surface-1:            var(--white);
+  --surface-2:            var(--navy-100);
+  --surface-3:            var(--navy-200);
+  --band-dark:            var(--navy-950);
+  --text-primary:         var(--navy-950);
+  --text-secondary:       var(--navy-700);
+  --text-tertiary:        var(--navy-600);
+  --text-disabled:        #A9B4C8;
+  --accent-default:       var(--rose-700);
+  --accent-hover:         var(--rose-800);
+  --accent-active:        var(--rose-900);
+  --accent-soft:          var(--rose-100);
+  --on-accent:            var(--white);
+  --on-strong:            var(--white);
+  --strong-default:       var(--navy-950);
+  --strong-hover:         var(--navy-850);
+  --border-subtle:        #0D1A3314;
+  --border-default:       #0D1A331F;
+  --border-strong:        #0D1A3333;
+  --focus-ring:           var(--rose-700);
+  --status-success:       var(--green-700);
+  --status-warning:       var(--amber-700);
+  --status-error:         var(--red-700);
+  --glass-bg:             #FFFFFF99;
+  --glass-nav:            #FFFFFFB8;
+  --glass-arrow:          #FFFFFF38;
+  --glass-cover:          #0D1A33A8;
+  --glass-card:           #FFFFFFB8;
+  --glass-control:        #FFFFFF99;
+  --glass-label:          #0D1A3399;
+  --overlay-scrim:        #0D1A337A;
+  --glow-blue:            var(--blue-400);
+  --glow-rose:            var(--rose-400);
+  --water-tint:           var(--blue-400);
+  --on-image-text:        var(--white);
+  --on-image-text-2:      #FFFFFFCC;
+  --on-image-badge:       #0D1A33B2;
+  --on-image-shade-start: #0D1A3300;
+  --on-image-shade-end:   #0D1A33CC;
 
-  /* ── Text ── */
-  --text-primary:   #0D1A33;
-  --text-secondary: #3D4A66;
-  --text-tertiary:  #566381;
-  --text-disabled:  #A9B4C8;  /* never for text people need to read */
-
-  /* ── Accent — rose. Max ~10% of any screen. ── */
-  --accent-default: #B8325F;
-  --accent-hover:   #9F2950;
-  --accent-active:  #872243;
-  --on-accent:      #FFFFFF;
-  --accent-soft:    #F9E9EF;  /* tag background */
-
-  /* ── Strong — "Get in Touch" and other non-accent primary actions ── */
-  --strong-default: #0D1A33;
-  --strong-hover:   #1A2B4D;
-  --on-strong:      #FFFFFF;
-
-  /* ── Borders ── */
-  --border-subtle:  rgba(13, 26, 51, 0.08);
-  --border-default: rgba(13, 26, 51, 0.12);
-  --border-strong:  rgba(13, 26, 51, 0.20);
-
-  /* ── Focus — 2px ring with a 2px gap ── */
-  --focus-ring:        #B8325F;
+  /* Not in the Figma export — the 1px inner highlight on glass,
+     and the two focus-ring measurements that go with --focus-ring. */
+  --glass-edge:        rgba(255, 255, 255, 0.60);
   --focus-ring-width:  2px;
   --focus-ring-offset: 2px;
 
-  /* ── Status ── */
-  --status-success: #1B7058;
-  --status-warning: #7A5900;
-  --status-error:   #B3261E;  /* always paired with an icon AND text */
-
-  /* ── Glass ── */
-  --glass-bg:      rgba(255, 255, 255, 0.60);
-  --glass-nav:     rgba(255, 255, 255, 0.72);
-  --glass-arrow:   rgba(255, 255, 255, 0.22);  /* same in both themes */
-  --glass-cover:   rgba(13, 26, 51, 0.66);     /* same in both themes */
-  --glass-card:    rgba(255, 255, 255, 0.72);
-  --glass-control: rgba(255, 255, 255, 0.60);
-  --glass-label:   rgba(13, 26, 51, 0.60);     /* same in both themes */
-  --glass-edge:    rgba(255, 255, 255, 0.60);  /* 1px inner top-left highlight */
-
-  --overlay-scrim: rgba(13, 26, 51, 0.48);
-
-  /* ── Glow — the contact card's three blurred lights ── */
-  --glow-blue: #8FB4E3;
-  --glow-rose: #F7A1BC;
-
-  /* ── On image cards — identical in both themes ── */
-  --on-image-text:   #FFFFFF;
-  --on-image-text-2: rgba(255, 255, 255, 0.80);
-  --on-image-badge:  rgba(13, 26, 51, 0.70);
-  --on-image-shade:  linear-gradient(to bottom, rgba(13, 26, 51, 0) 0%, rgba(13, 26, 51, 0.80) 100%);
-
-  /* ── Water ── */
-  --water-tint: #8FB4E3;
+  /* Built from the two shade stops above. */
+  --on-image-shade: linear-gradient(
+    to bottom,
+    var(--on-image-shade-start) 0%,
+    var(--on-image-shade-end) 100%
+  );
 
   /* ── Shadows (navy #0D1A33, blue #8FB4E3) ── */
   --shadow-xs:   0 1px 2px rgba(13, 26, 51, 0.05);

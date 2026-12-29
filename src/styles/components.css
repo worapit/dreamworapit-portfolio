@@ -348,7 +348,7 @@ a.pcard:focus-visible { transform: translateY(-4px); }
 .pcard--featured .pcard__arrow { width: 44px; height: 44px; }
 .pcard--grid .pcard__arrow { width: 36px; height: 36px; }
 a.pcard:hover .pcard__arrow,
-.pcard--interactive:hover .pcard__arrow { background: rgb(255 255 255 / 0.34); }
+.pcard--interactive:hover .pcard__arrow { background: color-mix(in srgb, var(--on-image-text) 34%, transparent); }
 
 /* Coming soon — frosted sheet over the whole card, badge, no arrow */
 .pcard__veil {
@@ -507,8 +507,8 @@ a.pcard:hover .pcard__arrow,
 /* Over a navy band the faint bars would vanish, so they switch to a
    translucent white. The current bar stays rose — it clears 3:1 on
    both backgrounds. */
-.progress--on-dark .progress__bar { background: rgb(255 255 255 / 0.32); }
-.progress--on-dark .progress__btn:hover .progress__bar { background: rgb(255 255 255 / 0.6); }
+.progress--on-dark .progress__bar { background: color-mix(in srgb, var(--on-image-text) 32%, transparent); }
+.progress--on-dark .progress__btn:hover .progress__bar { background: color-mix(in srgb, var(--on-image-text) 60%, transparent); }
 
 /* ───────────────────────────────────────────────────
    MoreProjects carousel

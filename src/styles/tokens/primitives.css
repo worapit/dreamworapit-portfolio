@@ -1,14 +1,68 @@
 /* ═══════════════════════════════════════════════════
-   PRIMITIVES — raw values. Never used in components.
-   Referenced only by semantic.css and dark.css.
-   Source: DESIGN.md → BRAND COLOURS / SPACING AND SIZE.
+   PRIMITIVES — the raw shade scale plus the layout
+   values. Never used in components: semantic.css and
+   dark.css map these to names that describe a job.
+
+   The colour shades are generated from tokens/
+   primitives.json, exported from the Figma variables.
+   Low numbers are light, high numbers are dark.
 ═══════════════════════════════════════════════════ */
 :root {
-  /* ── Brand ── */
-  --navy:            #0D1A33;
-  --dusk-blue:       #8FB4E3;
-  --dusk-rose:       #B8325F;
-  --dusk-rose-light: #F7A1BC;
+  /* navy — text, backgrounds and surfaces */
+  --navy-25:  #F7F9FD;
+  --navy-50:  #F2F6FC;
+  --navy-100: #EAF0F9;
+  --navy-200: #DCE6F4;
+  --navy-300: #B9C7DE;
+  --navy-400: #9DADC9;
+  --navy-500: #7485A6;
+  --navy-600: #566381;
+  --navy-700: #3D4A66;
+  --navy-800: #22365C;
+  --navy-850: #1A2B4D;
+  --navy-900: #13223F;
+  --navy-950: #0D1A33;
+
+  /* blue — water, glow and tints */
+  --blue-50:  #F3F7FD;
+  --blue-100: #E4EDFA;
+  --blue-200: #CDDEF5;
+  --blue-300: #AECAED;
+  --blue-400: #8FB4E3;
+  --blue-500: #6E9AD3;
+  --blue-600: #4F7DBA;
+  --blue-700: #3B6299;
+  --blue-800: #2E4C78;
+  --blue-900: #223857;
+  --blue-950: #162538;
+
+  /* rose — accent, hover, pressed, tag background */
+  --rose-50:  #FDF4F7;
+  --rose-100: #F9E9EF;
+  --rose-200: #FBD0DD;
+  --rose-300: #F9B6CB;
+  --rose-400: #F7A1BC;
+  --rose-500: #F28FB0;
+  --rose-600: #D65A85;
+  --rose-700: #B8325F;
+  --rose-800: #9F2950;
+  --rose-900: #872243;
+  --rose-950: #4A1226;
+
+  /* white */
+  --white: #FFFFFF;
+
+  /* green — success messages only */
+  --green-300: #9BE8CB;
+  --green-700: #1B7058;
+
+  /* amber — warning messages only */
+  --amber-300: #FFD966;
+  --amber-700: #7A5900;
+
+  /* red — error messages only */
+  --red-300: #FFB4AB;
+  --red-700: #B3261E;
 
   /* ── Spacing scale ── */
   --space-4: 4px;   --space-8: 8px;   --space-12: 12px;

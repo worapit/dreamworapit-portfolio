@@ -1,0 +1,192 @@
+{
+  "bg": {
+    "default": {
+      "$type": "color",
+      "$value": "{navy.950}"
+    }
+  },
+  "surface": {
+    "1": {
+      "$type": "color",
+      "$value": "{navy.900}"
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{navy.850}"
+    },
+    "3": {
+      "$type": "color",
+      "$value": "{navy.800}"
+    }
+  },
+  "band": {
+    "dark": {
+      "$type": "color",
+      "$value": "#091226"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{navy.50}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{navy.300}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{navy.400}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "#55678A"
+    }
+  },
+  "accent": {
+    "default": {
+      "$type": "color",
+      "$value": "{rose.400}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{rose.300}"
+    },
+    "active": {
+      "$type": "color",
+      "$value": "{rose.500}"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#3A2A47"
+    }
+  },
+  "on": {
+    "accent": {
+      "$type": "color",
+      "$value": "{navy.950}"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{navy.950}"
+    }
+  },
+  "strong": {
+    "default": {
+      "$type": "color",
+      "$value": "{navy.50}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{navy.200}"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "#F2F6FC14"
+    },
+    "default": {
+      "$type": "color",
+      "$value": "#F2F6FC1F"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "#F2F6FC33"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{rose.400}"
+    }
+  },
+  "status": {
+    "success": {
+      "$type": "color",
+      "$value": "{green.300}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{amber.300}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{red.300}"
+    }
+  },
+  "glass": {
+    "bg": {
+      "$type": "color",
+      "$value": "#FFFFFF14"
+    },
+    "nav": {
+      "$type": "color",
+      "$value": "#0D1A33B8"
+    },
+    "arrow": {
+      "$type": "color",
+      "$value": "#FFFFFF38"
+    },
+    "cover": {
+      "$type": "color",
+      "$value": "#0D1A33A8"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#13223FB8"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "#FFFFFF1A"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "#0D1A3399"
+    }
+  },
+  "overlay": {
+    "scrim": {
+      "$type": "color",
+      "$value": "#050B18C7"
+    }
+  },
+  "glow": {
+    "blue": {
+      "$type": "color",
+      "$value": "{blue.400}"
+    },
+    "rose": {
+      "$type": "color",
+      "$value": "{rose.700}"
+    }
+  },
+  "water": {
+    "tint": {
+      "$type": "color",
+      "$value": "{blue.400}"
+    }
+  },
+  "on-image": {
+    "text": {
+      "$type": "color",
+      "$value": "{white}"
+    },
+    "text-2": {
+      "$type": "color",
+      "$value": "#FFFFFFCC"
+    },
+    "badge": {
+      "$type": "color",
+      "$value": "#0D1A33B2"
+    },
+    "shade-start": {
+      "$type": "color",
+      "$value": "#0D1A3300"
+    },
+    "shade-end": {
+      "$type": "color",
+      "$value": "#0D1A33CC"
+    }
+  }
+}

@@ -11,48 +11,109 @@ Dusk Rose #B8325F: accent in light theme
 Dusk Rose Light #F7A1BC: accent in dark theme
 
 ## FIGMA TOKENS  
-Colour variables: "Dusk Rose / Primitives", "Dusk Rose / Light" and "Dusk Rose / Dark". Each one has its CSS name, for example accent/default is var(--accent-default). Use the same names in code.  
+Figma file: Portfolio (Copy), frame "Design System / Colour".  
+Colour variables: "Dusk Rose / Primitives" (the shades), "Dusk Rose / Light" and "Dusk Rose / Dark" (colours by job). Each colour by job has its CSS name, for example accent/default is var(--accent-default). Use the same names in code.  
 Light and Dark are two collections with the same names, because my Figma plan has one mode per collection. In code, make them one set of CSS variables with two themes.  
-Glass effect styles: "Liquid Glass/navbar, arrow, cover, card, control, label". Spacing and radius: "w0 / Layout".  
-The old "w0 / Semantic" collections are for old pages only. Do not use them.
+Spacing and radius: "w0 / Layout".  
+The "w0 / Semantic" collections are old names that now point to Dusk Rose. Do not use them in code.
+
+## SHADES  
+Low numbers are light, high numbers are dark. Components use the semantic colours below, not these directly.
+
+### navy (text, backgrounds and surfaces)
+- navy-25: #F7F9FD
+- navy-50: #F2F6FC
+- navy-100: #EAF0F9
+- navy-200: #DCE6F4
+- navy-300: #B9C7DE
+- navy-400: #9DADC9
+- navy-500: #7485A6
+- navy-600: #566381
+- navy-700: #3D4A66
+- navy-800: #22365C
+- navy-850: #1A2B4D
+- navy-900: #13223F
+- navy-950: #0D1A33 (main colour)
+
+### blue (water, glow and tints)
+- blue-50: #F3F7FD
+- blue-100: #E4EDFA
+- blue-200: #CDDEF5
+- blue-300: #AECAED
+- blue-400: #8FB4E3 (main colour)
+- blue-500: #6E9AD3
+- blue-600: #4F7DBA
+- blue-700: #3B6299
+- blue-800: #2E4C78
+- blue-900: #223857
+- blue-950: #162538
+
+### rose (accent, hover, pressed and tag background)
+- rose-50: #FDF4F7
+- rose-100: #F9E9EF
+- rose-200: #FBD0DD
+- rose-300: #F9B6CB
+- rose-400: #F7A1BC (main colour)
+- rose-500: #F28FB0
+- rose-600: #D65A85
+- rose-700: #B8325F (main colour)
+- rose-800: #9F2950
+- rose-900: #872243
+- rose-950: #4A1226
+
+### green (success messages only)
+- green-300: #9BE8CB
+- green-700: #1B7058
+
+### amber (warning messages only)
+- amber-300: #FFD966
+- amber-700: #7A5900
+
+### red (error messages only)
+- red-300: #FFB4AB
+- red-700: #B3261E
+
+### white
+- white: #FFFFFF
 
 ## SEMANTIC COLOURS (light / dark)  
-bg-default: #F7F9FD / #0D1A33  
-surface-1: #FFFFFF / #13223F  
-surface-2: #EAF0F9 / #1A2B4D  
-surface-3: #DCE6F4 / #22365C  
-band-dark (dark sections in case studies): #0D1A33 / #091226  
-text-primary: #0D1A33 / #F2F6FC  
-text-secondary: #3D4A66 / #B9C7DE  
-text-tertiary: #566381 / #9DADC9  
+The shade name is in brackets. A value with no shade name is used only here.  
+bg-default: #F7F9FD (navy/25) / #0D1A33 (navy/950)  
+surface-1: #FFFFFF (white) / #13223F (navy/900)  
+surface-2: #EAF0F9 (navy/100) / #1A2B4D (navy/850)  
+surface-3: #DCE6F4 (navy/200) / #22365C (navy/800)  
+band-dark (dark sections in case studies): #0D1A33 (navy/950) / #091226  
+text-primary: #0D1A33 (navy/950) / #F2F6FC (navy/50)  
+text-secondary: #3D4A66 (navy/700) / #B9C7DE (navy/300)  
+text-tertiary: #566381 (navy/600) / #9DADC9 (navy/400)  
 text-disabled: #A9B4C8 / #55678A (never for text people need)  
-accent-default: #B8325F / #F7A1BC  
-accent-hover: #9F2950 / #F9B6CB  
-accent-active: #872243 / #F28FB0  
-on-accent: #FFFFFF / #0D1A33  
-accent-soft (tag background): #F9E9EF / #3A2A47  
-strong-default ("Get in Touch"): #0D1A33 / #F2F6FC  
-strong-hover: #1A2B4D / #DCE6F4  
-on-strong: #FFFFFF / #0D1A33  
+accent-default: #B8325F (rose/700) / #F7A1BC (rose/400)  
+accent-hover: #9F2950 (rose/800) / #F9B6CB (rose/300)  
+accent-active: #872243 (rose/900) / #F28FB0 (rose/500)  
+on-accent: #FFFFFF (white) / #0D1A33 (navy/950)  
+accent-soft (tag background): #F9E9EF (rose/100) / #3A2A47  
+strong-default ("Get in Touch"): #0D1A33 (navy/950) / #F2F6FC (navy/50)  
+strong-hover: #1A2B4D (navy/850) / #DCE6F4 (navy/200)  
+on-strong: #FFFFFF (white) / #0D1A33 (navy/950)  
 border-subtle: #0D1A33 8% / #F2F6FC 8%  
 border-default: #0D1A33 12% / #F2F6FC 12%  
 border-strong: #0D1A33 20% / #F2F6FC 20%  
-focus-ring: #B8325F / #F7A1BC, 2 px with a 2 px gap  
+focus-ring: #B8325F (rose/700) / #F7A1BC (rose/400), 2 px with a 2 px gap  
 glass-bg: #FFFFFF 60% / #FFFFFF 8%  
 glass-nav: #FFFFFF 72% / #0D1A33 72%  
 overlay-scrim: #0D1A33 48% / #050B18 78%  
-status-success: #1B7058 / #9BE8CB  
-status-warning: #7A5900 / #FFD966  
-status-error: #B3261E / #FFB4AB, always with an icon and text, because it is close to rose  
+status-success: #1B7058 (green/700) / #9BE8CB (green/300)  
+status-warning: #7A5900 (amber/700) / #FFD966 (amber/300)  
+status-error: #B3261E (red/700) / #FFB4AB (red/300), always with an icon and text, because it is close to rose  
 glass-arrow: #FFFFFF 22% in both  
 glass-cover: #0D1A33 66% in both  
 glass-card: #FFFFFF 72% / #13223F 72%  
 glass-control: #FFFFFF 60% / #FFFFFF 10%  
 glass-label: #0D1A33 60% in both  
-glow-blue: #8FB4E3 in both  
-glow-rose: #F7A1BC / #B8325F  
+glow-blue: #8FB4E3 (blue/400) in both  
+glow-rose: #F7A1BC (rose/400) / #B8325F (rose/700)  
 on-image-shade: #0D1A33 from 0% to 80% in both  
-water-tint: #8FB4E3 in both  
+water-tint: #8FB4E3 (blue/400) in both  
 On image cards (both themes): on-image-text #FFFFFF, on-image-text-2 #FFFFFF 80%, on-image-badge #0D1A33 70%, bottom shade #0D1A33 from 0% to 80%
   
 The names thumb-*, action-primary-* and status-available in the old Figma variables are replaced by the names above.

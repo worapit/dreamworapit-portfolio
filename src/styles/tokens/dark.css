@@ -1,65 +1,57 @@
 /* ═══════════════════════════════════════════════════
-   DARK — only the names that differ from semantic.css.
+   DARK — every name from semantic.css, re-pointed.
    Applied by data-theme="dark" on <html>.
-   Source: DESIGN.md → SEMANTIC COLOURS, right-hand value.
+   Generated from tokens/dark.json.
 ═══════════════════════════════════════════════════ */
 [data-theme='dark'] {
-  /* ── Surfaces ── */
-  --bg-default: #0D1A33;
-  --surface-1:  #13223F;
-  --surface-2:  #1A2B4D;
-  --surface-3:  #22365C;
-  --band-dark:  #091226;
+  --bg-default:           var(--navy-950);
+  --surface-1:            var(--navy-900);
+  --surface-2:            var(--navy-850);
+  --surface-3:            var(--navy-800);
+  --band-dark:            #091226;
+  --text-primary:         var(--navy-50);
+  --text-secondary:       var(--navy-300);
+  --text-tertiary:        var(--navy-400);
+  --text-disabled:        #55678A;
+  --accent-default:       var(--rose-400);
+  --accent-hover:         var(--rose-300);
+  --accent-active:        var(--rose-500);
+  --accent-soft:          #3A2A47;
+  --on-accent:            var(--navy-950);
+  --on-strong:            var(--navy-950);
+  --strong-default:       var(--navy-50);
+  --strong-hover:         var(--navy-200);
+  --border-subtle:        #F2F6FC14;
+  --border-default:       #F2F6FC1F;
+  --border-strong:        #F2F6FC33;
+  --focus-ring:           var(--rose-400);
+  --status-success:       var(--green-300);
+  --status-warning:       var(--amber-300);
+  --status-error:         var(--red-300);
+  --glass-bg:             #FFFFFF14;
+  --glass-nav:            #0D1A33B8;
+  --glass-arrow:          #FFFFFF38;
+  --glass-cover:          #0D1A33A8;
+  --glass-card:           #13223FB8;
+  --glass-control:        #FFFFFF1A;
+  --glass-label:          #0D1A3399;
+  --overlay-scrim:        #050B18C7;
+  --glow-blue:            var(--blue-400);
+  --glow-rose:            var(--rose-700);
+  --water-tint:           var(--blue-400);
+  --on-image-text:        var(--white);
+  --on-image-text-2:      #FFFFFFCC;
+  --on-image-badge:       #0D1A33B2;
+  --on-image-shade-start: #0D1A3300;
+  --on-image-shade-end:   #0D1A33CC;
 
-  /* ── Text ── */
-  --text-primary:   #F2F6FC;
-  --text-secondary: #B9C7DE;
-  --text-tertiary:  #9DADC9;
-  --text-disabled:  #55678A;
-
-  /* ── Accent — the lighter rose, so it stays readable on navy ── */
-  --accent-default: #F7A1BC;
-  --accent-hover:   #F9B6CB;
-  --accent-active:  #F28FB0;
-  --on-accent:      #0D1A33;
-  --accent-soft:    #3A2A47;
-
-  /* ── Strong ── */
-  --strong-default: #F2F6FC;
-  --strong-hover:   #DCE6F4;
-  --on-strong:      #0D1A33;
-
-  /* ── Borders ── */
-  --border-subtle:  rgba(242, 246, 252, 0.08);
-  --border-default: rgba(242, 246, 252, 0.12);
-  --border-strong:  rgba(242, 246, 252, 0.20);
-
-  --focus-ring: #F7A1BC;
-
-  /* ── Status ── */
-  --status-success: #9BE8CB;
-  --status-warning: #FFD966;
-  --status-error:   #FFB4AB;
-
-  /* ── Glass — arrow, cover and label are identical in both themes,
-     so they are not repeated here. ── */
-  --glass-bg:      rgba(255, 255, 255, 0.08);
-  --glass-nav:     rgba(13, 26, 51, 0.72);
-  --glass-card:    rgba(19, 34, 63, 0.72);
-  --glass-control: rgba(255, 255, 255, 0.10);
-  --glass-edge:    rgba(255, 255, 255, 0.18);
-
-  --overlay-scrim: rgba(5, 11, 24, 0.78);
-
-  /* ── Glow — blue is unchanged, rose swaps to the darker tone so the
-     contact card's bottom-right light still reads against navy ── */
-  --glow-rose: #B8325F;
+  --glass-edge: rgba(255, 255, 255, 0.18);
 
   /* ── Shadows ──
-     DESIGN.md: "In dark theme, separate cards with surface colours and
-     borders, not shadows." So the card/lift shadows are switched off
-     here rather than darkened — components keep using the same token
-     name and simply stop casting. */
+     DESIGN.md: "In dark theme, separate cards with surface colours
+     and borders, not shadows." So the card/lift shadows are switched
+     off here rather than darkened — components keep using the same
+     token name and simply stop casting. */
   --shadow-xs:   none;
   --shadow-nav:  none;
   --shadow-sm:   none;
