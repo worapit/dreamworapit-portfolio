@@ -111,11 +111,6 @@
   opacity: 1;
 }
 
-.nav__resume {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 2px;
-}
 
 /* Menu button — phones only. Scoped to .nav__pill so it outranks the
    plain .icon-btn display rule further down. */

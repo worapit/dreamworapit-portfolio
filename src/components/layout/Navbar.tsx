@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowUpRight, List, Moon, Sun, X } from '@phosphor-icons/react';
+import { List, Moon, Sun, X } from '@phosphor-icons/react';
 import GlassSurface from '@/components/ui/GlassSurface';
 import IconButton from '@/components/ui/IconButton';
 import NavLink from '@/components/layout/NavLink';
@@ -16,8 +16,6 @@ const LINKS = [
   { label: 'About', href: '/about' },
 ] as const;
 
-/** Supplied as a static file, so it is a plain link, not a route. */
-const RESUME_HREF = '/resume.pdf';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -29,14 +27,6 @@ export default function Navbar() {
 
   const close = () => setOpen(false);
 
-  const resume = (
-    <span className="nav__resume">
-      <NavLink href={RESUME_HREF} external onClick={close}>
-        Resume
-      </NavLink>
-      <ArrowUpRight size={16} aria-hidden />
-    </span>
-  );
 
   return (
     <header className="nav">
@@ -61,7 +51,6 @@ export default function Navbar() {
                 {label}
               </NavLink>
             ))}
-            {resume}
             <Button href="/#contact" variant="strong" size="md">
               Get in Touch
             </Button>
@@ -87,7 +76,6 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
-          {resume}
           <Button href="/#contact" variant="strong" size="md">
             Get in Touch
           </Button>
