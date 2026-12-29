@@ -70,6 +70,10 @@
 .r-section { margin-bottom: 12pt; break-inside: avoid; }
 .r-section:last-child { margin-bottom: 0; }
 .r-section__title {
+  /* These are h2s, so globals.css's h1-h6 serif rule reaches them
+     and overrides the page's own stack. Pulled back to the body
+     font so the titles match "Livinginsider" and "ScoreOBE+". */
+  font-family: inherit;
   font-size: 10pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
   color: #000; margin-bottom: 7pt; padding-bottom: 5pt;
   border-bottom: 0.75pt solid #ccc;

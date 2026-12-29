@@ -26,6 +26,16 @@ const EXPERIENCE = [
     ],
   },
   {
+    // ponytail: placeholders, not invented facts. Dates and bullets
+    // are waiting on Dream — see CONTENT-TODO.md.
+    company: 'THAI Catering',
+    role: 'UX/UI Designer (Freelance)',
+    date: '[dates]',
+    bullets: [
+      '[What you designed for THAI Catering, and what it changed.]',
+    ],
+  },
+  {
     company: 'Engineering Student Development Unit, CMU',
     role: 'UX/UI Designer (Freelance)',
     date: 'Nov 2024 – Mar 2025',
@@ -88,19 +98,23 @@ export default function ResumePrintPage() {
           </div>
         </section>
 
-        <section className="r-section">
-          <h2 className="r-section__title">Selected Project</h2>
-          <div className="r-exp-item">
-            <div className="r-exp-item__head">
-              <span><strong>ScoreOBE+</strong>, UX/UI Designer, Frontend Developer</span>
-              <span className="r-exp-item__date">Nov 2023 – Mar 2025</span>
+        {/* Selected Project — hidden on request, kept so it can be
+            switched back on by deleting this comment wrapper. */}
+        {false && (
+          <section className="r-section">
+            <h2 className="r-section__title">Selected Project</h2>
+            <div className="r-exp-item">
+              <div className="r-exp-item__head">
+                <span><strong>ScoreOBE+</strong>, UX/UI Designer, Frontend Developer</span>
+                <span className="r-exp-item__date">Nov 2023 – Mar 2025</span>
+              </div>
+              <ul className="r-bullets">
+                <li><span className="r-bullets__marker" aria-hidden="true">•</span>Designed an outcome-based education platform that transformed a complex accreditation framework into guided workflows for <strong>800+ students, instructors, and administrators</strong>, replacing fragmented spreadsheets and email-based processes.</li>
+                <li><span className="r-bullets__marker" aria-hidden="true">•</span>Following successful pilot testing and stakeholder validation, the project was presented to <strong>Rajamangala University of Technology Lanna</strong> as a potential institutional solution.</li>
+              </ul>
             </div>
-            <ul className="r-bullets">
-              <li><span className="r-bullets__marker" aria-hidden="true">•</span>Designed an outcome-based education platform that transformed a complex accreditation framework into guided workflows for <strong>800+ students, instructors, and administrators</strong>, replacing fragmented spreadsheets and email-based processes.</li>
-              <li><span className="r-bullets__marker" aria-hidden="true">•</span>Following successful pilot testing and stakeholder validation, the project was presented to <strong>Rajamangala University of Technology Lanna</strong> as a potential institutional solution.</li>
-            </ul>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section className="r-section">
           <h2 className="r-section__title">Education</h2>
