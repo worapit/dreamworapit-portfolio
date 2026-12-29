@@ -42,10 +42,13 @@ const FEATURED = [
     cover: 'Credit & Package cover',
   },
   {
-    meta: 'ScoreOBE+ | Outcome-Based Education',
-    title: 'Enabling better academic outcomes through intuitive education tools.',
-    href: '/work/scoreobe',
-    cover: 'ScoreOBE+ cover',
+    // Swapped in for ScoreOBE+. The meta comes from the Work card,
+    // but Figma has no sentence for SDQueue — only the name — so the
+    // title is a placeholder. See CONTENT-TODO.md.
+    meta: 'SDQueue | Student Development Unit, CMU',
+    title: '[One line on SDQueue — what the queue system did and who it was for.]',
+    href: '/work/sdqueue',
+    cover: 'SDQueue cover',
   },
 ];
 

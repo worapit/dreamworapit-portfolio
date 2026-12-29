@@ -101,3 +101,8 @@ live in `src/content/<project>.ts`.
    - Livinginsider bullets 4 and 5
    - Both THAI Catering bullets
 6. **Resume — THAI Catering dates.** The entry reads `[dates]`.
+7. **Home — the SDQueue card's one-liner.** ScoreOBE+ was swapped out for
+   SDQueue on request, but Figma only gives the name, never a sentence. The
+   other three cards each carry one, so this card shows a bracketed slot until
+   you send yours. The anchor id and the progress indicator follow the href,
+   so nothing else needs touching.
