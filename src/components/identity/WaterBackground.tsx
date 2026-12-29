@@ -184,7 +184,14 @@ float rippleH(vec2 uv, float t) {
 float ptrH(vec2 uv) {
   float ar = u_res.x / u_res.y;
   float d  = length((uv - u_ptr) * vec2(ar, 1.0));
-  return exp(-d * d * 18.0) * u_ptrAmt * 0.52;
+  // Tuned per theme. Light water is almost white and its caustic
+  // floor only dips a few percent, so a disturbance barely shows
+  // unless it is pushed harder and spread wider. Dark water already
+  // carries strong caustics and sparkle, so the same push there
+  // would look like a blob — it gets a smaller, tighter pool.
+  float amp    = mix(0.90, 0.38, u_dark);
+  float spread = mix(13.0, 22.0, u_dark);
+  return exp(-d * d * spread) * u_ptrAmt * amp;
 }
 
 void main() {
