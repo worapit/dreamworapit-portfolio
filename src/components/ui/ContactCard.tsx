@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button';
 import { openContactModal } from '@/components/layout/ContactModalHost';
 
 export type ContactCardProps = {
-  /** Text in the status pill, e.g. "Open to new opportunity". */
+  /** Text in the status pill, e.g. "Open to new opportunities". */
   status: string;
   heading: ReactNode;
   /** Label on the single button. */

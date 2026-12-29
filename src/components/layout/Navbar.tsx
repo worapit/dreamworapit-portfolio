@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { List, Moon, Sun, X } from '@phosphor-icons/react';
 import GlassSurface from '@/components/ui/GlassSurface';
 import IconButton from '@/components/ui/IconButton';
@@ -22,6 +22,35 @@ export default function Navbar() {
   const { isDark, toggle } = useTheme();
   const [open, setOpen] = useState(false);
 
+  /* The pill only wears its glass once you have left the hero. Over
+     the hero it is just the controls on the water, which is what the
+     water is there for. Pages with no hero get it almost at once,
+     since their content starts right under the bar. */
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    let queued = false;
+    const measure = () => {
+      queued = false;
+      const hero = document.querySelector('.hero');
+      const threshold = hero
+        ? hero.getBoundingClientRect().height - 96
+        : 8;
+      setSolid(window.scrollY > threshold);
+    };
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [pathname]);
+
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
@@ -35,7 +64,12 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        <GlassSurface variant="navbar" as="nav" className="nav__pill" aria-label="Main">
+        <GlassSurface
+          variant="navbar"
+          as="nav"
+          className={`nav__pill ${solid ? '' : 'nav__pill--ghost'}`.trim()}
+          aria-label="Main"
+        >
           <IconButton
             label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             size="sm"

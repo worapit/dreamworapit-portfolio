@@ -67,6 +67,27 @@
   .nav__pill { gap: var(--space-4); padding-inline: var(--space-8); }
 }
 
+/* Over the hero: no fill, no border, no shadow, no blur — just the
+   controls sitting on the water. Everything fades back in together
+   once you scroll past. */
+.nav__pill--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav__pill--ghost::before { opacity: 0; }
+.nav__pill {
+  transition:
+    background-color var(--dur-slow) var(--ease-std),
+    border-color var(--dur-slow) var(--ease-std),
+    box-shadow var(--dur-slow) var(--ease-std),
+    -webkit-backdrop-filter var(--dur-slow) var(--ease-std),
+    backdrop-filter var(--dur-slow) var(--ease-std);
+}
+.nav__pill::before { transition: opacity var(--dur-slow) var(--ease-std); }
+
 .nav__links {
   display: none;
   align-items: center;

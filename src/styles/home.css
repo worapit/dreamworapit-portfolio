@@ -153,6 +153,34 @@
 }
 .home__hint:hover { color: var(--text-primary); }
 
+/* A slow bob on the chevron, to say "there is more below" without
+   shouting. The global prefers-reduced-motion rule in globals.css
+   already stops it for anyone who asked for less movement. */
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+.home__hint svg {
+  animation: hint-bob 2.6s var(--ease-std) infinite;
+}
+/* The label drifts too, half the distance and in step, so the pair
+   reads as one floating object rather than a jiggling arrow. */
+@keyframes hint-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}
+@media (min-width: 1024px) {
+  .home__hint {
+    animation: hint-float 2.6s var(--ease-std) infinite;
+    /* the bottom-centre pin is done with left/bottom, so animating
+       transform here would fight translateX(-50%) — keep the centring
+       on a wrapper-free margin instead */
+    transform: none;
+    margin-left: 0;
+    translate: -50% 0;
+  }
+}
+
 /* ── Featured projects: 960 wide, 180 apart ──────────────────────── */
 /* 960 wide and centred, with its own gutters below desktop so it never
    touches the edge. Deliberately not .wrap — that container is 1120. */
