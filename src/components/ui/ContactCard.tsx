@@ -48,9 +48,9 @@ export default function ContactCard({
         {heading}
       </h2>
 
-      {/* The page's call to action, so it is the accent button
-          rather than glass. */}
-      <Button variant="accent" size="lg" onClick={openContactModal}>
+      {/* Secondary, not the accent: black on white in light, the
+          reverse in dark. Keeps rose to a single button per screen. */}
+      <Button variant="strong" size="lg" onClick={openContactModal}>
         {action}
       </Button>
     </section>
