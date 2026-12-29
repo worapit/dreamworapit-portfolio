@@ -167,12 +167,10 @@ float rippleH(vec2 uv, float t) {
     float age = t - r.z;
     float gate = step(0.001, r.w) * step(0.0, age) * (1.0 - step(4.5, age));
     float d   = length((uv - r.xy) * sc);
-    // A soft swell under the pointer, not a travelling ring. The
-    // sin()/smoothstep pair that used to draw the expanding circle is
-    // gone; what is left just lifts the surface locally and settles,
-    // so the caustics bend where the cursor passes.
-    float env = exp(-d * d * 36.0) * exp(-age * 1.5) * r.w;
-    h += env * gate * 0.6;
+    float wf  = d - age * 0.36;
+    float env = exp(-d * 2.4) * exp(-age * 1.1) * r.w;
+    float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
+    h += osc * env * gate;
   }
   return h;
 }
