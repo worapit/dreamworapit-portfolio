@@ -46,9 +46,13 @@
 }
 @media (min-width: 900px) {
   .cmodal {
-    grid-template-columns: 1fr 1fr;
+    /* The left column hugs its copy; the form takes what is left.
+       The 400 floor is what the two-up rows need — at a plain 1fr
+       the heading's 687px max-content starved the form to 287 and
+       the Email and Budget placeholders clipped. */
+    grid-template-columns: auto minmax(400px, 1fr);
     gap: var(--space-64);
-    padding: var(--space-32);
+    padding: var(--space-40);
   }
 }
 
@@ -68,9 +72,10 @@
     max-height: min(92svh, 100svh - env(safe-area-inset-top) - 24px);
     border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
     border-bottom: 0;
+    padding: var(--space-16);
     /* The home indicator on iOS and the gesture bar on One UI both
        sit over the foot of the sheet. */
-    padding-bottom: calc(var(--space-32) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
     /* Slides up from the edge it is attached to, rather than
        settling in place the way the centred card does. */
     transform: translateY(100%);
@@ -91,7 +96,6 @@
     border-radius: var(--radius-full);
     background: var(--border-strong);
   }
-  .cmodal__close { top: var(--space-24); }
 }
 
 @media (prefers-reduced-motion: reduce) {
