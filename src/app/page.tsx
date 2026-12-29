@@ -89,19 +89,20 @@ export default function HomePage() {
             <Button href="#work" variant="accent" size="lg">
               See my work
             </Button>
-            <Button href="/resume.pdf" external variant="outline" size="lg">
+            <Button href="/resume-print" external variant="outline" size="lg">
               Resume
             </Button>
             <StatusPill surface="bare">Open to product design roles</StatusPill>
           </div>
 
+
+          {/* Sits at the foot of the hero so it is on the first
+              screen, rather than below the fold. */}
+          <a className="home__hint t-label-lead" href="#work">
+            Featured Work
+            <CaretDown size={16} aria-hidden />
+          </a>
         </section>
-
-
-        <a className="home__hint t-label-lead" href="#work">
-          Featured Work
-          <CaretDown size={16} aria-hidden />
-        </a>
 
         <section id="work" className="home__featured" aria-label="Featured work">
           {FEATURED.map(({ meta, title, href, cover }) => (

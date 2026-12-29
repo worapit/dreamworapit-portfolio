@@ -133,6 +133,17 @@
   color: var(--text-secondary);
   transition: color var(--dur-fast) var(--ease-std);
 }
+/* Inside the hero, centred on its bottom edge, so it lands on the
+   first screen instead of below the fold. */
+@media (min-width: 1024px) {
+  .home__hint {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-40);
+    transform: translateX(-50%);
+    margin-top: 0;
+  }
+}
 .home__hint:hover { color: var(--text-primary); }
 
 /* ── Featured projects: 960 wide, 180 apart ──────────────────────── */

@@ -172,10 +172,12 @@ float rippleH(vec2 uv, float t) {
     float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
     h += osc * env * gate;
   }
-  // One ripple for both themes. The only departure from the
-  // reference site is this scale: our caustic floor is shallower, so
-  // the same wave reads weaker here.
-  return h * 1.40;
+  // Light only. Dark multiplies by zero, which switches the cursor
+  // interaction off there completely — the water still moves on its
+  // own, it just stops reacting to the pointer.
+  // The 1.40 is the one departure from the reference site: our
+  // caustic floor is shallower, so the same wave reads weaker here.
+  return h * mix(1.40, 0.0, u_dark);
 }
 
 void main() {
