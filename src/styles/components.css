@@ -767,24 +767,30 @@ a.pcard:hover .pcard__arrow,
     width: 100%;
     margin-top: var(--space-24);
   }
-  /* Text buttons. These are secondary to the two actions above, so
-     they shed the chrome and keep only the label. Scoped here rather
-     than made a fourth Button variant — this is the only place that
-     wants one. */
-  .contact-card__jump .btn {
-    height: auto;
-    padding: var(--space-4) 0;
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    color: var(--text-secondary);
-    text-underline-offset: 4px;
-  }
-  .contact-card__jump .btn:hover {
-    background: transparent;
-    color: var(--text-primary);
-    text-decoration: underline;
-  }
+}
+
+/* Text buttons. Secondary to whatever sits above them, so they shed
+   the chrome and keep only the label. Two places wear this: the jump
+   nav under the contact card on phones, and the footer nav on
+   desktop. Still not a fourth Button variant — it is a look two
+   containers ask for, not a kind of button the page picks. The two
+   never show at the same width, so the look sits outside both
+   media queries and each container decides when it is visible. */
+.contact-card__jump .btn,
+.footer__nav .btn {
+  height: auto;
+  padding: var(--space-4) 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  text-underline-offset: 4px;
+}
+.contact-card__jump .btn:hover,
+.footer__nav .btn:hover {
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: underline;
 }
 
 /* ───────────────────────────────────────────────────
@@ -799,7 +805,33 @@ a.pcard:hover .pcard__arrow,
   margin-bottom: var(--space-80);
 }
 .footer__copy { color: var(--text-tertiary); }
+
+/* Desktop only — on phones the jump nav under the contact card
+   already carries Home/Work/About, and two navs would be one too
+   many on a 375 column. */
+.footer__nav { display: none; }
+@media (min-width: 768px) {
+  .footer__nav { display: flex; gap: var(--space-32); }
+}
+
 .footer__social { display: flex; gap: var(--space-8); }
+/* A white disc with a light ring, carrying the brand mark — the
+   style you sent. Three reasons the disc is a literal white rather
+   than a surface token: the marks are brand colours and have to sit
+   on the backdrop their brand guidelines assume; Gmail's envelope
+   body is not drawn at all, so this disc IS the white of the
+   envelope; and a token would flip the disc dark and break both.
+   The ring and shadow are navy-950 at low alpha, so they read the
+   same over the water in either theme. */
+.footer__social .icon-btn--bordered {
+  background: #fff;
+  border-color: #0D1A331F;
+  box-shadow: 0 1px 3px #0D1A3314;
+}
+.footer__social .icon-btn--bordered:hover {
+  background: #fff;
+  box-shadow: 0 2px 8px #0D1A3326;
+}
 
 /* ───────────────────────────────────────────────────
    Dev preview pages — never shipped to visitors
@@ -952,12 +984,14 @@ a.pcard:hover .pcard__arrow,
 @media (pointer: coarse) {
   .icon-btn,
   .nav__logo,
-  .contact-card__jump .btn {
+  .contact-card__jump .btn,
+  .footer__nav .btn {
     position: relative;
   }
   .icon-btn::after,
   .nav__logo::after,
-  .contact-card__jump .btn::after {
+  .contact-card__jump .btn::after,
+  .footer__nav .btn::after {
     content: '';
     position: absolute;
     top: 50%;
