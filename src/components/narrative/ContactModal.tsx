@@ -1,28 +1,13 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import {
-  ArrowUpRight,
-  Check,
-  EnvelopeSimple,
-  LinkedinLogo,
-  MapPin,
-  X,
-} from '@phosphor-icons/react';
+import { ArrowUpRight, Check, MapPin, X } from '@phosphor-icons/react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import Button from '@/components/ui/Button';
+import SocialLinks from '@/components/ui/SocialLinks';
 
 const FOCUSABLE =
   'button:not([disabled]),[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
-
-/* TODO(content): real handles — question 9 on your list. */
-/* brand: true renders the mark solid — an outlined company logo reads
-   as a drawing of a logo rather than the logo itself. Everything that
-   is not a brand stays Regular weight, per DESIGN.md → ICONS. */
-const SOCIALS = [
-  { label: 'Email', href: 'mailto:worapit.m@gmail.com', Icon: EnvelopeSimple, brand: false },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/worapitm', external: true, Icon: LinkedinLogo, brand: true },
-] as const;
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -179,19 +164,9 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
               Resume
               <ArrowUpRight size={16} aria-hidden />
             </Button>
-            {SOCIALS.map(({ label, href, Icon, brand, ...rest }) => (
-              <a
-                key={label}
-                href={href}
-                className="icon-btn icon-btn--bordered"
-                aria-label={label}
-                {...('external' in rest && rest.external
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-              >
-                <Icon size={20} weight={brand ? 'fill' : 'regular'} />
-              </a>
-            ))}
+            {/* The footer's buttons, the same component — see
+                SocialLinks. Changing one changes both. */}
+            <SocialLinks />
           </nav>
 
           <div className="cmodal__meta t-body-sm">

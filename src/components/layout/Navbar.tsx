@@ -102,6 +102,13 @@ export default function Navbar() {
                 {label}
               </NavLink>
             ))}
+            {/* A link like the two above it, not the outline button
+                the contact card uses. It still opens in a new tab, so
+                it says so where only a screen reader hears. */}
+            <NavLink href="/resume-print" external>
+              Resume
+              <span className="sr-only"> (opens in a new tab)</span>
+            </NavLink>
             <Button variant="strong" size="md" onClick={openContactModal}>
               Get in Touch
             </Button>
@@ -127,6 +134,10 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
+          <NavLink href="/resume-print" external onClick={close}>
+            Resume
+            <span className="sr-only"> (opens in a new tab)</span>
+          </NavLink>
           <Button
             variant="strong"
             size="md"

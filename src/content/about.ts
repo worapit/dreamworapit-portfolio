@@ -72,7 +72,11 @@ export const JOURNEY: JourneyEntry[] = [
   {
     year: 'Now',
     body: 'Continuing as a **UX/UI Designer at Livinginsider**, making property discovery more intuitive while exploring **AI-enhanced design workflows**.',
-    tile: 'AI design workflow',
+    /* Alt text, not a slot name — this one has a real picture. It
+       names what is on the screen and nothing else; the listings and
+       prices in the shot are the product's, not claims of yours. */
+    tile: 'The Livii assistant on screen at Livinginsider NEXT 9.0',
+    src: '/images/journey-now.jpg',
     offset: false,
   },
 ];
