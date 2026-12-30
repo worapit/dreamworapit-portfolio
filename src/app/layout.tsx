@@ -6,6 +6,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ContactModalHost from '@/components/layout/ContactModalHost';
 import SiteIntro, { INTRO_INIT_SCRIPT } from '@/components/identity/SiteIntro';
+import BubbleCursor from '@/components/identity/BubbleCursor';
+import PageFade from '@/components/motion/PageFade';
 
 /* ── Fonts ──
    Self-hosted by next/font, so there is no layout shift and no request
@@ -75,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Navbar />
         <main id="main" tabIndex={-1}>
-          {children}
+          <PageFade>{children}</PageFade>
         </main>
         <div className="wrap">
           <Footer />
@@ -83,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Mounted at layout level so the modal's position:fixed
             resolves against the viewport, not a transformed ancestor. */}
         <ContactModalHost />
+        {/* Decides for itself whether this device should have one. */}
+        <BubbleCursor />
       </body>
     </html>
   );

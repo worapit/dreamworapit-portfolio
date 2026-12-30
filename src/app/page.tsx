@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button';
 import StatusPill from '@/components/ui/StatusPill';
 import ImageTile from '@/components/ui/ImageTile';
 import ContactCard from '@/components/ui/ContactCard';
+import Reveal from '@/components/motion/Reveal';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
 import ProgressIndicator from '@/components/showcase/ProgressIndicator';
 import AllProjectsButton from '@/components/showcase/AllProjectsButton';
@@ -111,7 +112,16 @@ export default function HomePage() {
 
         </section>
 
-        <section id="work" className="home__featured" aria-label="Featured work">
+        {/* 0.14s apart: enough that they read as a sequence rather
+            than one block, short enough that the last card is not
+            still waiting when you reach it. */}
+        <Reveal
+          as="section"
+          id="work"
+          className="home__featured"
+          aria-label="Featured work"
+          stagger={0.14}
+        >
           {FEATURED.map(({ meta, title, href, cover }) => (
             <div key={href} id={sectionId(href)}>
               <FeaturedProjectCard
@@ -122,7 +132,7 @@ export default function HomePage() {
               />
             </div>
           ))}
-        </section>
+        </Reveal>
 
         {/* Floats bottom-right from the first project until the
             contact card comes into view. */}
@@ -139,7 +149,7 @@ export default function HomePage() {
           }))}
         />
 
-        <div className="wrap home__contact">
+        <Reveal className="wrap home__contact">
           <ContactCard
             status={CONTACT.status}
             action={CONTACT.action}
@@ -151,7 +161,7 @@ export default function HomePage() {
               </>
             }
           />
-        </div>
+        </Reveal>
       </div>
     </>
   );

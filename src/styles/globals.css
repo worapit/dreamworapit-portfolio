@@ -191,10 +191,53 @@ button {
   z-index: -1;
 }
 
+/* On a phone the canvas sits straight behind body copy with no column
+   of white in between, and the moving highlights make small text
+   harder to hold on to. It pales off over the first screen of
+   scrolling and stays there, so the hero still arrives on open water
+   and the reading below it is quiet.
+
+   Scroll-driven, so the browser runs it on the compositor: no scroll
+   listener and no JS frame budget spent on the device that has the
+   least of it. Where scroll timelines are not supported the animation
+   simply never starts and the water stays as it is today. */
+@media (max-width: 767px) {
+  .water-bg--fixed {
+    animation: water-recede linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 85vh;
+  }
+}
+@keyframes water-recede {
+  to {
+    opacity: 0.22;
+  }
+}
+
+/* Every route fades up as it arrives. Keyed on the path in PageFade,
+   so React rebuilds the subtree and the animation starts over.
+
+   Opacity and nothing else: a transform here would make the wrapper
+   the containing block for the whole page, and the water canvas is a
+   position: fixed child of it. */
+.page-fade {
+  animation: page-fade var(--dur-slow) var(--ease-out) both;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ═══════════════════════════════════════════════════
    6. Motion
 ═══════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
+  .page-fade,
+  .water-bg--fixed {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

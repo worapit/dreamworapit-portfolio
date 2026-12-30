@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import WaterBackground from '@/components/identity/WaterBackground';
 import ContactCard from '@/components/ui/ContactCard';
+import Reveal from '@/components/motion/Reveal';
 import ImageTile from '@/components/ui/ImageTile';
 import ProjectCard from '@/components/showcase/ProjectCard';
 import { WORK_PAGE, WORK_PROJECTS, CONTACT } from '@/content/work';
@@ -31,7 +32,7 @@ export default function WorkPage() {
               The section keeps the name for screen readers, which
               would otherwise reach an unlabelled group of cards. */}
           <section className="work__section" aria-label={WORK_PAGE.sectionLabel}>
-            <div className="work__grid">
+            <Reveal className="work__grid" stagger={0.1}>
               {WORK_PROJECTS.map((p) => (
                 <ProjectCard
                   key={p.title}
@@ -39,10 +40,10 @@ export default function WorkPage() {
                   media={<ImageTile label={`${p.title} cover`} ratio="4 / 5" />}
                 />
               ))}
-            </div>
+            </Reveal>
           </section>
 
-          <div className="page__contact">
+          <Reveal className="page__contact">
             <ContactCard
               size="compact"
               status={CONTACT.status}
@@ -55,7 +56,7 @@ export default function WorkPage() {
                 </>
               }
             />
-          </div>
+          </Reveal>
         </div>
       </div>
     </>
