@@ -163,8 +163,6 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
         {/* ── Left: editorial panel ── */}
         <div className="cmodal__left">
-          {/* Top of the column, same as the contact card. */}
-          <StatusPill surface="bare">Open to new opportunities</StatusPill>
           <p className="t-label-eyebrow cmodal__eyebrow">Get in Touch</p>
           <h2 className="t-display-subsection" id={titleId}>
             Let&rsquo;s build something meaningful.
@@ -174,6 +172,8 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
             <br />
             I&rsquo;d love to hear from you.
           </p>
+
+          <StatusPill surface="bare">Open to new opportunities</StatusPill>
 
           <nav className="cmodal__socials" aria-label="Contact links">
             {/* md matches the icon buttons' 40px, so the row sits on
