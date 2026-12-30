@@ -5,8 +5,10 @@ import IconButton from '@/components/ui/IconButton';
    monochrome, and the point of this row is the brand colour.
    Both are aria-hidden: the IconButton around them carries the name. */
 /* The round mark, not the rounded square: the "in" sits in a solid
-   LinkedIn-blue circle, which the white disc behind it then rings. */
-function LinkedInMark({ size = 22 }: { size?: number }) {
+   LinkedIn-blue circle, which the white disc behind it then rings.
+   24 inside the 40px button leaves 8 of disc all the way round. It
+   was 36 (a 2px ring) for about ten minutes and that was too tight. */
+function LinkedInMark({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden focusable="false">
       <circle cx="12" cy="12" r="12" fill="#0A66C2" />
@@ -20,7 +22,11 @@ function LinkedInMark({ size = 22 }: { size?: number }) {
 
 /* Gmail's envelope body is not a shape — it is whatever sits behind
    the mark, which is why .footer__social keeps a white disc in both
-   themes. */
+   themes.
+
+   The full 48 square, margins and all, at the size it started on.
+   A cropped viewBox at 30 across sat here briefly and you asked for
+   this version back. */
 function GmailMark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden focusable="false">
@@ -33,12 +39,11 @@ function GmailMark({ size = 22 }: { size?: number }) {
   );
 }
 
-/* TODO(content): real handles and address — question 9 on your list.
-   Nothing here is published until you confirm them. */
+/* Both confirmed by you on 2026-12-30 — no longer placeholders. */
 const SOCIAL = [
   {
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/worapit',
+    href: 'https://www.linkedin.com/in/worapitm',
     Mark: LinkedInMark,
   },
   {

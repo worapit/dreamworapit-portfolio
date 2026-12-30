@@ -172,12 +172,21 @@ float rippleH(vec2 uv, float t) {
     float osc = sin(wf * 30.0) * smoothstep(0.025, 0.0, wf);
     h += osc * env * gate;
   }
-  // Light only. Dark multiplies by zero, which switches the cursor
-  // interaction off there completely — the water still moves on its
-  // own, it just stops reacting to the pointer.
+  // Both themes now. Dark used to multiply by zero, which switched
+  // the pointer off there completely — the water moved on its own and
+  // ignored you.
+  //
+  // 0.55 in dark against light's 1.40, which is under half. Two
+  // reasons it has to be so much lower. skyMix below is 0.12 in dark
+  // against 0.06 in light, so the same wave height drives twice the
+  // sky reflection. And a pale wake on a near-black base is a far
+  // bigger contrast step than the same wake on near-white, so it
+  // reads louder again on top of that. 1.0 was matched on the first
+  // of those alone and came out too strong; this is the "you can see
+  // it follow you, it is not shouting" setting.
   // The 1.40 is the one departure from the reference site: our
   // caustic floor is shallower, so the same wave reads weaker here.
-  return h * mix(1.40, 0.0, u_dark);
+  return h * mix(1.40, 0.55, u_dark);
 }
 
 void main() {

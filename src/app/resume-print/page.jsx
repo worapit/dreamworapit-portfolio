@@ -7,7 +7,7 @@ const LINKS = {
   portfolio: { label: 'w0rapit.com', href: 'https://w0rapit.com' },
   email: { label: 'worapit.m@gmail.com', href: 'mailto:worapit.m@gmail.com' },
   phone: { label: '+66 98 818 7969', href: 'tel:+66988187969' },
-  linkedin: { label: 'linkedin.com/in/worapit', href: 'https://linkedin.com/in/worapit' },
+  linkedin: { label: 'linkedin.com/in/worapitm', href: 'https://www.linkedin.com/in/worapitm' },
 };
 
 const EXPERIENCE = [

@@ -11,7 +11,6 @@ import {
 } from '@phosphor-icons/react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import Button from '@/components/ui/Button';
-import StatusPill from '@/components/ui/StatusPill';
 
 const FOCUSABLE =
   'button:not([disabled]),[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -22,7 +21,7 @@ const FOCUSABLE =
    is not a brand stays Regular weight, per DESIGN.md → ICONS. */
 const SOCIALS = [
   { label: 'Email', href: 'mailto:worapit.m@gmail.com', Icon: EnvelopeSimple, brand: false },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/worapit', external: true, Icon: LinkedinLogo, brand: true },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/worapitm', external: true, Icon: LinkedinLogo, brand: true },
 ] as const;
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
@@ -172,8 +171,6 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
             <br />
             I&rsquo;d love to hear from you.
           </p>
-
-          <StatusPill surface="bare">Open to new opportunities</StatusPill>
 
           <nav className="cmodal__socials" aria-label="Contact links">
             {/* md matches the icon buttons' 40px, so the row sits on
