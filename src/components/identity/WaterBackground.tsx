@@ -203,12 +203,17 @@ void main() {
   // The light base and floor are NOT that section's numbers any more.
   // It had base #FCFEFF over floor #EEF4FA with a 3% sky mix, which
   // put the whole light palette inside a 4% band of white — the water
-  // was rendering, you just could not see it. These deepen the floor
-  // and let more sky in. Darkest point is now #D2E1F5, which still
-  // leaves text-tertiary at 4.53:1. Mirror in Figma.
-  vec3 baseL    = vec3(0.965, 0.980, 1.000);
+  // was rendering, you just could not see it.
+  //
+  // These are "near white, faintly blue": base #FDFEFF over floor
+  // #E9EFF7 with a 6% sky mix. Renders #E7EEF7 at its darkest to
+  // white at its lightest — light enough to read as white paper,
+  // with enough of a floor to keep the caustics legible.
+  // text-tertiary sits at 5.14:1 on the darkest point.
+  // Mirror in Figma.
+  vec3 baseL    = vec3(0.992, 0.996, 1.000);
   vec3 skyL     = vec3(0.560, 0.706, 0.890);
-  vec3 floorL   = vec3(0.855, 0.900, 0.960);
+  vec3 floorL   = vec3(0.914, 0.937, 0.969);
   vec3 sparkleL = vec3(0.050, 0.050, 0.050);
 
   vec3 baseD    = vec3(0.051, 0.102, 0.200);
@@ -220,7 +225,7 @@ void main() {
   vec3  sky          = mix(skyL,     skyD,     u_dark);
   vec3  causticFloor = mix(floorL,   floorD,   u_dark);
   vec3  sparkle      = mix(sparkleL, sparkleD, u_dark);
-  float skyMix       = mix(0.08,     0.12,     u_dark);
+  float skyMix       = mix(0.06,     0.12,     u_dark);
 
   vec3 col = mix(base, sky, refl * skyMix);
   col *= mix(causticFloor, vec3(1.0), c);
