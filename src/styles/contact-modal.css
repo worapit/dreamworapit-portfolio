@@ -46,12 +46,11 @@
 }
 @media (min-width: 900px) {
   .cmodal {
-    /* The left column hugs its copy; the form takes what is left.
-       The 400 floor is what the two-up rows need — at a plain 1fr
-       the heading's 687px max-content starved the form to 287 and
-       the Email and Budget placeholders clipped. */
-    grid-template-columns: auto minmax(400px, 1fr);
-    gap: var(--space-64);
+    /* Both halves fill, no column gap. The left copy is narrower
+       than its half, so its ragged right edge is the breathing room
+       between the words and the form. */
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
     padding: var(--space-40);
   }
 }
@@ -130,10 +129,23 @@
 .cmodal__meta {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: flex-start;
+  gap: var(--space-8);
   margin-top: auto;
   padding-top: var(--space-24);
   color: var(--text-tertiary);
+}
+/* Matches the status pill sitting under it — same 16/500 type and
+   the same 12px gap, so the two rows read as one pair. The pin is
+   16px against the pill's 8px dot, so it gets a narrower gap to put
+   both labels on the same left edge. */
+.cmodal__where {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 /* ── Form ── */

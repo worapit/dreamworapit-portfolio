@@ -5,12 +5,13 @@ import {
   ArrowUpRight,
   Check,
   EnvelopeSimple,
-  InstagramLogo,
   LinkedinLogo,
+  MapPin,
   X,
 } from '@phosphor-icons/react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import Button from '@/components/ui/Button';
+import StatusPill from '@/components/ui/StatusPill';
 
 const FOCUSABLE =
   'button:not([disabled]),[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -22,7 +23,6 @@ const FOCUSABLE =
 const SOCIALS = [
   { label: 'Email', href: 'mailto:worapit.m@gmail.com', Icon: EnvelopeSimple, brand: false },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/worapit', external: true, Icon: LinkedinLogo, brand: true },
-  { label: 'Instagram', href: 'https://instagram.com/', external: true, Icon: InstagramLogo, brand: true },
 ] as const;
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
@@ -196,8 +196,12 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           </nav>
 
           <div className="cmodal__meta t-body-sm">
-            <span>Based in Thailand</span>
-            <span>Open to new opportunities</span>
+            <span className="cmodal__where">
+              <MapPin size={16} aria-hidden />
+              Based in Thailand
+            </span>
+            {/* Same dot and green as the hero and the contact card. */}
+            <StatusPill surface="bare">Open to new opportunities</StatusPill>
           </div>
         </div>
 

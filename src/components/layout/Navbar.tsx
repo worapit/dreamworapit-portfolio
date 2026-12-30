@@ -57,6 +57,22 @@ export default function Navbar() {
 
   const close = () => setOpen(false);
 
+  /* The sheet covers the screen now, so it locks the page behind it
+     and answers Escape — the same two things the contact dialog does. */
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+
 
   return (
     <header className="nav">

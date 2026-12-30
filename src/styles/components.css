@@ -29,6 +29,9 @@
 /* Full-bleed, not the 1120 container: Figma puts the logo 48 from the
    left edge and the pill 48 from the right edge of the 1440 frame. */
 .nav__inner {
+  /* Above .nav__sheet, which covers the screen behind it. */
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -148,18 +151,27 @@
   .nav__pill .nav__menu-btn { display: none; }
 }
 
+/* Full screen, with the links centred in it. z-index keeps it under
+   .nav__inner so the close button and the logo stay on top of it. */
 .nav__sheet {
   pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  width: calc(100% - var(--page-pad-sm) * 2);
-  margin: var(--space-8) auto 0;
-  padding: var(--space-16);
-  border-radius: var(--radius-2xl);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+  padding: calc(var(--navbar-h) + var(--space-32)) var(--page-pad-sm)
+    calc(var(--space-32) + env(safe-area-inset-bottom));
   background: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  overscroll-behavior: contain;
+}
+/* The links are 16px in the pill; at full screen they carry the
+   page, so they take the section size. */
+.nav__sheet .nav__link {
+  font-size: 1.5rem;
 }
 @media (min-width: 768px) {
   .nav__sheet { display: none; }
