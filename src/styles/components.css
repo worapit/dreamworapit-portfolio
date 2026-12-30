@@ -670,8 +670,18 @@ a.pcard:hover .pcard__arrow,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-40);
+  /* 32, tightened from 40, to group the badge with the heading. */
+  gap: var(--space-32);
   text-align: center;
+}
+/* Optical, not geometric. A flat gap measured 30px of air above the
+   heading and 42.7px below it: the serif descender hangs ~10px past
+   its own line box, and the 48px button centres a 15px label, so
+   another ~13px of the button is empty before the words start.
+   Pulling the row up by the difference puts equal air on both sides
+   of the heading, which is what you actually see. */
+.contact-card__actions {
+  margin-top: -12px;
 }
 /* Home: 516 tall, 107 padding. Work and About: 430 tall, 64 padding. */
 .contact-card--tall { padding: clamp(var(--space-48), 9vw, 107px) var(--space-24); }
