@@ -300,13 +300,16 @@
 .bubble__pill {
   display: grid;
   place-items: center;
-  height: 44px;
+  /* The medium control height, the same as the buttons it sits over. */
+  height: var(--button-h-md);
   padding-inline: var(--space-20);
   border-radius: var(--radius-full);
   background: var(--accent-default);
   box-shadow: 0 10px 28px #0d1a3340;
   opacity: 0;
-  transform: scale(0.3);
+  /* Riding above the pointer rather than under it, so it never covers
+     the part of the card you are actually looking at. */
+  transform: translateY(-38px) scale(0.3);
 }
 
 .bubble--open .bubble__arrow {
@@ -315,7 +318,7 @@
 }
 .bubble--open .bubble__pill {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(-38px) scale(1);
 }
 
 .bubble__label {

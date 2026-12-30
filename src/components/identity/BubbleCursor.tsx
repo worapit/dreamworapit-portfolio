@@ -3,9 +3,13 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
-/** What the bubble says over each kind of target. */
+/** What the bubble says over each kind of target.
+ *
+ * pcard--interactive as well as a.pcard, because a card can carry the
+ * arrow without yet having an href — SDQueue does — and the pointer
+ * should say the same thing over every card that looks clickable. */
 const LABELS: Array<[selector: string, label: string]> = [
-  ['a.pcard', 'View project'],
+  ['a.pcard, .pcard--interactive', 'View project'],
 ];
 
 /**
