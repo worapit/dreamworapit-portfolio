@@ -196,12 +196,19 @@ void main() {
   float tilt = 1.0 - abs(norm.z);
   float refl = clamp(tilt * 8.0, 0.0, 1.0);
 
-  // Every number below is DESIGN.md → WATER BACKGROUND, verbatim.
   // sky is Dusk Blue #8FB4E3; causticFloor and sparkle are vec3, as
-  // that section asks. The pattern above is the live site's, untouched.
-  vec3 baseL    = vec3(0.990, 0.995, 1.000);
+  // DESIGN.md → WATER BACKGROUND asks. The pattern above is the live
+  // site's, untouched.
+  //
+  // The light base and floor are NOT that section's numbers any more.
+  // It had base #FCFEFF over floor #EEF4FA with a 3% sky mix, which
+  // put the whole light palette inside a 4% band of white — the water
+  // was rendering, you just could not see it. These deepen the floor
+  // and let more sky in. Darkest point is now #D2E1F5, which still
+  // leaves text-tertiary at 4.53:1. Mirror in Figma.
+  vec3 baseL    = vec3(0.965, 0.980, 1.000);
   vec3 skyL     = vec3(0.560, 0.706, 0.890);
-  vec3 floorL   = vec3(0.935, 0.957, 0.982);
+  vec3 floorL   = vec3(0.855, 0.900, 0.960);
   vec3 sparkleL = vec3(0.050, 0.050, 0.050);
 
   vec3 baseD    = vec3(0.051, 0.102, 0.200);
@@ -213,7 +220,7 @@ void main() {
   vec3  sky          = mix(skyL,     skyD,     u_dark);
   vec3  causticFloor = mix(floorL,   floorD,   u_dark);
   vec3  sparkle      = mix(sparkleL, sparkleD, u_dark);
-  float skyMix       = mix(0.03,     0.12,     u_dark);
+  float skyMix       = mix(0.08,     0.12,     u_dark);
 
   vec3 col = mix(base, sky, refl * skyMix);
   col *= mix(causticFloor, vec3(1.0), c);

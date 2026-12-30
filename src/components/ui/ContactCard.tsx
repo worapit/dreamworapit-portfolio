@@ -7,9 +7,10 @@ import StatusPill from '@/components/ui/StatusPill';
 import Button from '@/components/ui/Button';
 import { openContactModal } from '@/components/layout/ContactModalHost';
 
-/* Work and About sit behind the hamburger on a phone. The foot of
-   every page offers them directly, minus whichever one you are on. */
+/* The nav sits behind the hamburger on a phone. The foot of every
+   page offers all three directly, minus whichever one you are on. */
 const JUMP = [
+  { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
 ] as const;

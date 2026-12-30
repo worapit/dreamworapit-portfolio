@@ -29,7 +29,11 @@ export default function AboutPage() {
         <div className="wrap">
           <header className="page__head">
             <p className="t-label-eyebrow page__eyebrow">{ABOUT_PAGE.eyebrow}</p>
-            <h1 className="t-display-page">{ABOUT_PAGE.heading}</h1>
+            <h1 className="t-display-page">
+              {ABOUT_PAGE.headingLead}
+              <em>{ABOUT_PAGE.headingItalic}</em>
+              {ABOUT_PAGE.headingRest}
+            </h1>
             <p className="t-body-xl page__intro">{emphasise(ABOUT_PAGE.intro)}</p>
           </header>
 
