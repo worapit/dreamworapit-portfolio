@@ -10,6 +10,7 @@ import StatusPill from '@/components/ui/StatusPill';
 import ImageTile from '@/components/ui/ImageTile';
 import ContactCard from '@/components/ui/ContactCard';
 import Reveal from '@/components/motion/Reveal';
+import HeroCinema from '@/components/motion/HeroCinema';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
 import ProgressIndicator from '@/components/showcase/ProgressIndicator';
 import AllProjectsButton from '@/components/showcase/AllProjectsButton';
@@ -76,6 +77,10 @@ export default function HomePage() {
       {/* One canvas behind the whole page. Never inside the contact card. */}
       <WaterBackground fixed />
 
+      {/* The hero tips away and the first project stands up, both tied
+          to the scrollbar. Renders nothing. */}
+      <HeroCinema hero=".hero" card={`#${sectionId(FEATURED[0].href)}`} />
+
       <div className="home">
         <section className="hero" aria-labelledby="hero-heading">
           <h1 id="hero-heading" className="hero__sentence t-display-home">
@@ -114,13 +119,18 @@ export default function HomePage() {
 
         {/* 0.14s apart: enough that they read as a sequence rather
             than one block, short enough that the last card is not
-            still waiting when you reach it. */}
+            still waiting when you reach it.
+
+            From the second card on. The first one is the other half
+            of the hero's exit and belongs to HeroCinema; both writing
+            transforms to it would be a tug of war. */}
         <Reveal
           as="section"
           id="work"
           className="home__featured"
           aria-label="Featured work"
           stagger={0.14}
+          select=":scope > *:nth-child(n+2)"
         >
           {FEATURED.map(({ meta, title, href, cover }) => (
             <div key={href} id={sectionId(href)}>

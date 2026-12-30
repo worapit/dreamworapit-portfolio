@@ -6,6 +6,17 @@
 ═══════════════════════════════════════════════════ */
 
 .home {
+  /* The hero's exit tilt swings its bottom edge toward the viewer,
+     and a perspective projection makes that edge wider than the
+     element — about 50px over the viewport at 1280, which the browser
+     answered with a horizontal scrollbar for the whole first screen
+     of scrolling.
+
+     `clip`, not `hidden`: hidden would make this a scroll container
+     and move the scrollport off the root. clip only clips, creates no
+     containing block, and leaves the fixed progress rail and the All
+     Projects button inside it alone. */
+  overflow-x: clip;
   padding-top: var(--space-16);
   /* Figma: 28 between the contact card and the footer. The 80 below
      the footer is the footer's own bottom margin. */
