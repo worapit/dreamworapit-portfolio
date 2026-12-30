@@ -219,9 +219,18 @@ button {
 
    Opacity and nothing else: a transform here would make the wrapper
    the containing block for the whole page, and the water canvas is a
-   position: fixed child of it. */
+   position: fixed child of it.
+
+   `backwards`, never `both`. An element with a *filling* animation on
+   opacity is a stacking context for as long as the fill lasts, and
+   `both` makes that forever — which painted this whole subtree at the
+   z-index: 0 level, the water canvas with it, on top of the footer
+   underneath. `backwards` holds the first frame before the animation
+   starts and then lets go, so the finished page is an ordinary box
+   again. The footer carries a z-index of its own as well, for the
+   quarter-second while this really is animating. */
 .page-fade {
-  animation: page-fade var(--dur-slow) var(--ease-out) both;
+  animation: page-fade var(--dur-slow) var(--ease-out) backwards;
 }
 @keyframes page-fade {
   from {

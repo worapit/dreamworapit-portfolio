@@ -842,7 +842,12 @@ a.pcard:hover .pcard__arrow,
 /* ───────────────────────────────────────────────────
    Footer
 ─────────────────────────────────────────────────── */
+/* z-index, because for the 250ms a route fade is running the page
+   above is a stacking context and its fixed water canvas would
+   otherwise paint over this. See .page-fade in globals.css. */
 .footer {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
