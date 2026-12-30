@@ -21,6 +21,9 @@
   --on-strong:            var(--navy-950);
   --strong-default:       var(--navy-50);
   --strong-hover:         var(--navy-200);
+  /* A touch more than light's 4% — a pale wash on near-black is a
+     smaller contrast step than the same wash on near-white. */
+  --hover-wash:           #F2F6FC0F;
   --border-subtle:        #F2F6FC14;
   --border-default:       #F2F6FC1F;
   --border-strong:        #F2F6FC33;

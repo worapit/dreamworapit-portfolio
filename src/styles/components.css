@@ -248,11 +248,10 @@
 .btn--strong:hover,
 .btn--strong.is-hover { background: var(--strong-hover); }
 
-/* No fill, at rest or on hover — the hover used to drop a navy wash
-   behind the label, which went muddy over the water and read as the
-   button dimming rather than lifting. It borrows the social button's
-   answer instead: the edge sharpens and a soft shadow comes up, and
-   nothing behind the text changes.
+/* The hover is a wash, not a lift. A shadow here made the button
+   look like the round social buttons, which are a different kind of
+   control; the fill is the right answer, it was only ever too dark.
+   hover/wash is 4% against the 8% this used to be.
 
    border/default at rest rather than border/strong, which was a
    visible hard line next to the social buttons' hairline; strong is
@@ -264,9 +263,8 @@
 }
 .btn--outline:hover,
 .btn--outline.is-hover {
-  background: transparent;
+  background: var(--hover-wash);
   border-color: var(--border-strong);
-  box-shadow: 0 2px 8px #0D1A3326;
 }
 
 /* Forced states, for the /dev/components page only — they paint the

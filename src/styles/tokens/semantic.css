@@ -28,6 +28,10 @@
   --on-strong:            var(--white);
   --strong-default:       var(--navy-950);
   --strong-hover:         var(--navy-850);
+  /* 4%. The lightest wash that still reads as a state change.
+     border/subtle at 8% was the old button hover and went muddy
+     over the water; this is half of it. */
+  --hover-wash:           #0D1A330A;
   --border-subtle:        #0D1A3314;
   --border-default:       #0D1A331F;
   --border-strong:        #0D1A3333;
