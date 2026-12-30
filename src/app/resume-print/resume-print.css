@@ -39,6 +39,14 @@
 
 @media print {
   .resume-print__page { width: auto; min-height: 0; padding: 0; box-shadow: none; }
+  /* This is a document, so the paper is white. Without this the page
+     inherits the site's own body background (--bg-default, #F7F9FD)
+     and the generator runs with printBackground: true, so everything
+     below the last section printed as a pale blue block — 178mm
+     wide, the full @page content width. `html body` rather than
+     `body` so it outranks globals.css whichever order the two
+     stylesheets land in. */
+  html body { background: #fff; }
 }
 
 .resume-print__page {
@@ -134,7 +142,6 @@ body:has(.resume-print) .all-projects {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
 }
 .resume-actions__row { display: flex; gap: 8px; }
 .resume-actions__btn {
@@ -162,11 +169,6 @@ body:has(.resume-print) .all-projects {
   outline: 2px solid #B8325F;
   outline-offset: 2px;
 }
-.resume-actions__hint {
-  font: 400 13px/1.4 system-ui, sans-serif;
-  color: #566381;
-}
-
 /* ── Phones ───────────────────────────────────────────────────────
    The sheet is a fixed 210mm, which is 794px — more than twice a
    375px screen. On a phone it stops pretending to be a sheet: full
@@ -229,7 +231,6 @@ body:has(.resume-print) .all-projects {
   }
   .resume-actions__row { gap: 10px; }
   .resume-actions__btn { flex: 1; height: 48px; }
-  .resume-actions__hint { display: none; }
 }
 
 /* Never on paper. */

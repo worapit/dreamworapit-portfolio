@@ -34,9 +34,6 @@ export default function PrintButton() {
           Print
         </button>
       </div>
-      <span className="resume-actions__hint">
-        Print offers &ldquo;Save as PDF&rdquo; too
-      </span>
     </div>
   );
 }
