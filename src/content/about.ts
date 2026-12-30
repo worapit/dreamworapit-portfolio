@@ -50,7 +50,9 @@ export const JOURNEY: JourneyEntry[] = [
   {
     year: '2025',
     body: 'Graduated with **First-Class Honours in Computer Engineering** from Chiang Mai University and began my design career at **Livinginsider**.',
-    tile: 'Graduation',
+    /* Alt text, not a slot name — this one has a real picture. */
+    tile: 'A Chiang Mai University degree certificate on graduation day',
+    src: '/images/journey-2025.jpg',
     offset: false,
   },
   {
