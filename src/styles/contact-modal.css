@@ -203,7 +203,9 @@
   border: 1px solid var(--border-default);
 }
 .cmodal__toast--ok {
-  color: var(--status-success);
+  /* The text token, not the dot one. --status-success is the neon
+     used for the status dot and is far too light to read as words. */
+  color: var(--status-success-text);
   background: var(--surface-2);
 }
 /* status-error sits close to rose, so it always ships with an icon and

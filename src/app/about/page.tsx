@@ -14,6 +14,13 @@ function emphasise(body: string) {
   );
 }
 
+/** Renders *single asterisk* runs as the accent italic. */
+function accentise(heading: string) {
+  return heading.split(/\*(.+?)\*/g).map((run, i) =>
+    i % 2 ? <em key={i}>{run}</em> : run
+  );
+}
+
 export const metadata: Metadata = {
   title: 'About — w0rapit',
   description:
@@ -29,11 +36,7 @@ export default function AboutPage() {
         <div className="wrap">
           <header className="page__head">
             <p className="t-label-eyebrow page__eyebrow">{ABOUT_PAGE.eyebrow}</p>
-            <h1 className="t-display-page">
-              {ABOUT_PAGE.headingLead}
-              <em>{ABOUT_PAGE.headingItalic}</em>
-              {ABOUT_PAGE.headingRest}
-            </h1>
+            <h1 className="t-display-page">{accentise(ABOUT_PAGE.heading)}</h1>
             <p className="t-body-xl page__intro">{emphasise(ABOUT_PAGE.intro)}</p>
           </header>
 

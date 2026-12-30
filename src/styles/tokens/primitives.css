@@ -53,15 +53,15 @@
   --white: #FFFFFF;
 
   /* green — success messages, and the "open to new opportunities"
-     status dot. Both shades are sampled from the pill you sent on
-     2026-12-29: its gradient runs #73D789 at the light end to
-     #4DA45B at the deep end, a hue-130 family rather than the
-     hue-150 mint the export carried. Mirror them in Figma. */
-  --green-300: #73D789;
-  /* 2.9:1 on the page — low for text, fine here: the dot is
-     aria-hidden and the words beside it carry the meaning.
-     9.7:1 on navy-950, so 300 sets the dark-mode label too. */
-  --green-700: #4DA45B;
+     status dot. Neon spring green: the whole family sits at hue 151,
+     fully saturated, so the dot, the dark label and the light label
+     are three steps of one colour rather than three greens.
+     Mirror them in Figma. */
+  --green-300: #4AFFA8;   /* 13.3:1 on navy-950 — dark dot AND label */
+  /* 1.7:1 on the page. That is a colour, not a contrast, which is the
+     point of neon — the dot is aria-hidden and the words beside it
+     carry the meaning. Light-mode text uses --status-success-text. */
+  --green-700: #00E676;
 
   /* amber — warning messages only */
   --amber-300: #FFD966;

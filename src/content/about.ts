@@ -8,11 +8,10 @@
 
 export const ABOUT_PAGE = {
   eyebrow: 'About me',
-  /* Split the way /work's is, so the italic run can take the accent
-     colour — work.md calls that heading "color mixed". */
-  headingLead: 'Somewhere between ',
-  headingItalic: 'logic and creativity',
-  headingRest: '.',
+  /* *single asterisks* mark the accent-italic runs — see accentise()
+     in about/page.tsx. Only the two nouns take the accent; "and"
+     stays in the body style, as the hero does with "Hi, I'm". */
+  heading: 'Somewhere between *logic* and *creativity*.',
   /* **double asterisks** render semibold — see emphasise() in about/page.tsx. */
   intro:
     "Hello, I'm **Dream Worapitcha**, a **UX/UI Designer** based in Thailand with a background in **Computer Engineering**. I currently design **PropTech experiences at Livinginsider**.",

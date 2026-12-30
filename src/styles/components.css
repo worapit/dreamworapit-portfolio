@@ -304,11 +304,17 @@
   color: var(--text-secondary);
 }
 /* Bare: no fill, no border, no padding — just the dot and the text. */
-/* Bare pills carry the "open to new opportunities" line, so the
-   label goes green with the dot and the whole thing reads as one
-   success state. */
+/* Bare pills carry the "open to new opportunities" line. The label
+   takes --status-success, the DOT colour, not --status-success-text,
+   so the words and the dot are exactly one neon green.
+   Dream chose this on 2026-12-30 knowing the cost: in light theme
+   that neon measures ~1.6:1 on the page, under the 4.5:1 WCAG asks
+   of text. It is a deliberate call on one decorative line whose
+   meaning is not load-bearing. Everything else that says "success"
+   — the contact form's sent toast — still uses
+   --status-success-text, which stays at 5:1. */
 .status-pill--bare {
-  color: var(--status-success-text);
+  color: var(--status-success);
   height: auto;
   padding-inline: 0;
   border: 0;
