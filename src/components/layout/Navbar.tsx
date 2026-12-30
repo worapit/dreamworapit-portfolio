@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { List, Moon, Sun, X } from '@phosphor-icons/react';
+import { ArrowUpRight, List, Moon, Sun, X } from '@phosphor-icons/react';
 import GlassSurface from '@/components/ui/GlassSurface';
 import IconButton from '@/components/ui/IconButton';
 import NavLink from '@/components/layout/NavLink';
@@ -107,6 +107,9 @@ export default function Navbar() {
                 it says so where only a screen reader hears. */}
             <NavLink href="/resume-print" external>
               Resume
+              {/* 1em, so it tracks the label: 14 in the pill, 24 in
+                  the full-screen sheet, with no second number. */}
+              <ArrowUpRight size="1em" aria-hidden />
               <span className="sr-only"> (opens in a new tab)</span>
             </NavLink>
             <Button variant="strong" size="md" onClick={openContactModal}>
@@ -136,6 +139,7 @@ export default function Navbar() {
           ))}
           <NavLink href="/resume-print" external onClick={close}>
             Resume
+            <ArrowUpRight size="1em" aria-hidden />
             <span className="sr-only"> (opens in a new tab)</span>
           </NavLink>
           <Button

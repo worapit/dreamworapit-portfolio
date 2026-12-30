@@ -112,6 +112,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* For the trailing arrow on Resume. No effect on the links that
+     are a label and nothing else. */
+  gap: var(--space-4);
   text-align: center;
   color: var(--text-secondary);
   white-space: nowrap;
