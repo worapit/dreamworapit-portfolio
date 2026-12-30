@@ -1,24 +1,18 @@
-import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
-
-/* The same three the jump nav under the contact card carries on
-   phones — this one is the desktop half of that pair. */
-const PAGES = [
-  { href: '/', label: 'Home' },
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-] as const;
 
 /* Brand marks, drawn here rather than pulled from a new icon package
    for two glyphs. Phosphor has no Gmail at all and its LinkedIn is
    monochrome, and the point of this row is the brand colour.
    Both are aria-hidden: the IconButton around them carries the name. */
+/* The round mark, not the rounded square: the "in" sits in a solid
+   LinkedIn-blue circle, which the white disc behind it then rings. */
 function LinkedInMark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden focusable="false">
+      <circle cx="12" cy="12" r="12" fill="#0A66C2" />
       <path
-        fill="#0A66C2"
-        d="M20.45 2H3.55A1.53 1.53 0 0 0 2 3.51v16.98A1.53 1.53 0 0 0 3.55 22h16.9A1.53 1.53 0 0 0 22 20.49V3.51A1.53 1.53 0 0 0 20.45 2ZM8.08 18.74H5.15V9.3h2.93v9.44ZM6.61 8a1.7 1.7 0 1 1 1.7-1.7 1.7 1.7 0 0 1-1.7 1.7Zm12.24 10.74h-2.93v-4.59c0-1.09-.02-2.5-1.52-2.5s-1.76 1.19-1.76 2.42v4.67H9.71V9.3h2.81v1.29h.04a3.08 3.08 0 0 1 2.77-1.52c2.97 0 3.52 1.95 3.52 4.49v5.18Z"
+        fill="#fff"
+        d="M8.08 18.74H5.15V9.3h2.93v9.44ZM6.61 8a1.7 1.7 0 1 1 1.7-1.7 1.7 1.7 0 0 1-1.7 1.7Zm12.24 10.74h-2.93v-4.59c0-1.09-.02-2.5-1.52-2.5s-1.76 1.19-1.76 2.42v4.67H9.71V9.3h2.81v1.29h.04a3.08 3.08 0 0 1 2.77-1.52c2.97 0 3.52 1.95 3.52 4.49v5.18Z"
       />
     </svg>
   );
@@ -58,14 +52,6 @@ export default function Footer() {
   return (
     <footer className="footer">
       <span className="footer__copy t-body-sm">© 2026 w0rapit</span>
-
-      <nav className="footer__nav" aria-label="Pages">
-        {PAGES.map(({ href, label }) => (
-          <Button key={href} variant="outline" size="md" href={href}>
-            {label}
-          </Button>
-        ))}
-      </nav>
 
       <div className="footer__social">
         {SOCIAL.map(({ label, href, Mark }) => (

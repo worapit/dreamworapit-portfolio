@@ -769,15 +769,14 @@ a.pcard:hover .pcard__arrow,
   }
 }
 
-/* Text buttons. Secondary to whatever sits above them, so they shed
-   the chrome and keep only the label. Two places wear this: the jump
-   nav under the contact card on phones, and the footer nav on
-   desktop. Still not a fourth Button variant — it is a look two
-   containers ask for, not a kind of button the page picks. The two
-   never show at the same width, so the look sits outside both
-   media queries and each container decides when it is visible. */
-.contact-card__jump .btn,
-.footer__nav .btn {
+/* Text buttons. Secondary to the two actions above them, so they
+   shed the chrome and keep only the label. The jump nav is the only
+   place that wears this — the footer briefly had a matching one on
+   desktop and you took it back off. Not a fourth Button variant for
+   the same reason: one container asks for a look, which is not a
+   kind of button the page picks. Outside the jump nav's media query
+   because the nav is display: none above 767 anyway. */
+.contact-card__jump .btn {
   height: auto;
   padding: var(--space-4) 0;
   background: transparent;
@@ -786,8 +785,7 @@ a.pcard:hover .pcard__arrow,
   color: var(--text-secondary);
   text-underline-offset: 4px;
 }
-.contact-card__jump .btn:hover,
-.footer__nav .btn:hover {
+.contact-card__jump .btn:hover {
   background: transparent;
   color: var(--text-primary);
   text-decoration: underline;
@@ -805,14 +803,6 @@ a.pcard:hover .pcard__arrow,
   margin-bottom: var(--space-80);
 }
 .footer__copy { color: var(--text-tertiary); }
-
-/* Desktop only — on phones the jump nav under the contact card
-   already carries Home/Work/About, and two navs would be one too
-   many on a 375 column. */
-.footer__nav { display: none; }
-@media (min-width: 768px) {
-  .footer__nav { display: flex; gap: var(--space-32); }
-}
 
 .footer__social { display: flex; gap: var(--space-8); }
 /* A white disc with a light ring, carrying the brand mark — the
@@ -984,14 +974,12 @@ a.pcard:hover .pcard__arrow,
 @media (pointer: coarse) {
   .icon-btn,
   .nav__logo,
-  .contact-card__jump .btn,
-  .footer__nav .btn {
+  .contact-card__jump .btn {
     position: relative;
   }
   .icon-btn::after,
   .nav__logo::after,
-  .contact-card__jump .btn::after,
-  .footer__nav .btn::after {
+  .contact-card__jump .btn::after {
     content: '';
     position: absolute;
     top: 50%;
