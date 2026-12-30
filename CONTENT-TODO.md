@@ -95,11 +95,16 @@ live in `src/content/<project>.ts`.
    show two, which also looks fine.
 3. **ScoreOBE+ 88%** — confirm you may publish it, or it stays off.
 4. **SDQueue URL** — the card links out, waiting on the address.
-5. **Resume — 4 bullets to write** in `src/app/resume-print/page.jsx`. The
-   lorem ipsum is gone; what is left is four bracketed slots, each sized for
+5. **Resume — 5 bullets to write** in `src/app/resume-print/page.jsx`. The
+   lorem ipsum is gone; what is left is five bracketed slots, each sized for
    two lines so nothing reflows when you write over them:
-   - Livinginsider bullets 4 and 5
+   - Livinginsider bullets 4, 5 and 6. Six is the listing slot — what the
+     listing experience looked like before, what you changed, for whom.
    - Both THAI Catering bullets
+
+   Livinginsider carries the most bullets now that Selected Project is gone
+   (ScoreOBE+ came off the resume on 2026-12-30), so these are the slots
+   doing the most work on the page.
 6. **Resume — THAI Catering dates.** The entry reads `[dates]`.
 7. **Home — the SDQueue card's one-liner.** ScoreOBE+ was swapped out for
    SDQueue on request, but Figma only gives the name, never a sentence. The

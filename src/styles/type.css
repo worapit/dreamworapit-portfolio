@@ -29,12 +29,35 @@
   font-style: italic;
   color: var(--accent-default);
 }
+/* Steps, not a slope. The old clamp(2.125rem, 4.44vw, 4rem) was
+   fluid, so between its ends it landed on sizes the scale does not
+   contain — 54.93px at a 1237px window, for instance. These three
+   are real steps: 56 (display-case), 44 (display-subsection) and
+   32, each with that step's own line height. Any window gives one
+   of the three.
+
+   56 rather than the old 64 max because 64 does not fit: the About
+   heading measures 1194px on one line at 64 against a 1120 column,
+   so it wrapped. At 56 it is 1038 and both page headings sit on one
+   line. */
 .t-display-page {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.125rem, 4.44vw, 4rem);    /* → 64px */
-  line-height: 1.156;                          /* 74/64 */
+  font-size: 2rem;                             /* 32px */
+  line-height: 1.313;                          /* 42/32 */
   letter-spacing: -0.02em;
+}
+@media (min-width: 768px) {
+  .t-display-page {
+    font-size: 2.75rem;                        /* 44px */
+    line-height: 1.205;                        /* 53/44 */
+  }
+}
+@media (min-width: 1024px) {
+  .t-display-page {
+    font-size: 3.5rem;                         /* 56px */
+    line-height: 1.179;                        /* 66/56 */
+  }
 }
 /* work.md marks this heading "color mixed" — the italic word takes the
    brand colour, as "Worapit M." does in the hero. /work and /about

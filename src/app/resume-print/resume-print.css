@@ -136,18 +136,28 @@ body:has(.resume-print) .all-projects {
   align-items: flex-end;
   gap: 6px;
 }
+.resume-actions__row { display: flex; gap: 8px; }
 .resume-actions__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 40px;
   padding-inline: 20px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 9999px;
-  background: #0D1A33;
-  color: #fff;
   font: 600 14px/1 system-ui, sans-serif;
   letter-spacing: 0.02em;
+  text-decoration: none;
   cursor: pointer;
 }
-.resume-actions__btn:hover { background: #1A2B4D; }
+.resume-actions__btn--strong { background: #0D1A33; color: #fff; }
+.resume-actions__btn--strong:hover { background: #1A2B4D; }
+.resume-actions__btn--outline {
+  background: #fff;
+  color: #0D1A33;
+  border-color: #0D1A3333;
+}
+.resume-actions__btn--outline:hover { background: #EAF0F9; }
 .resume-actions__btn:focus-visible {
   outline: 2px solid #B8325F;
   outline-offset: 2px;
@@ -155,6 +165,71 @@ body:has(.resume-print) .all-projects {
 .resume-actions__hint {
   font: 400 13px/1.4 system-ui, sans-serif;
   color: #566381;
+}
+
+/* ── Phones ───────────────────────────────────────────────────────
+   The sheet is a fixed 210mm, which is 794px — more than twice a
+   375px screen. On a phone it stops pretending to be a sheet: full
+   width, no grey surround, no shadow, and type in px rather than pt
+   so the bullets are readable rather than A4-accurate. Printing is
+   untouched; @page still governs paper. */
+@media screen and (max-width: 768px) {
+  .resume-print {
+    display: block;
+    background: #fff;
+    padding: 0;
+  }
+  .resume-print__page {
+    width: 100%;
+    min-height: 0;
+    box-shadow: none;
+    /* Room at the foot for the pinned action bar. */
+    padding: 24px 16px calc(96px + env(safe-area-inset-bottom));
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .r-header { margin-bottom: 20px; }
+  .r-header__block { padding-bottom: 0; }
+  .r-header__bigname { font-size: 26px; line-height: 1.2; }
+  .r-header__contact-row { margin-top: 10px; font-size: 14px; line-height: 1.9; }
+
+  .r-section { margin-bottom: 24px; }
+  .r-section__title { font-size: 13px; margin-bottom: 12px; padding-bottom: 8px; }
+
+  .r-exp-list { gap: 20px; }
+  /* The date stops fighting the company name for one row. */
+  .r-exp-item__head,
+  .r-exp-item__subhead {
+    display: block;
+    font-size: 16px;
+  }
+  .r-exp-item__date { display: block; margin-top: 2px; font-size: 13px; }
+  .r-exp-item__role { font-size: 14px; }
+
+  .r-bullets { gap: 10px; margin-top: 10px; }
+  .r-bullets li { font-size: 15px; padding-left: 16px; }
+  .r-bullets__marker { width: 16px; margin-left: -16px; }
+
+  .r-skills { gap: 12px; }
+  .r-skills p { font-size: 15px; }
+
+  /* Across the foot, where a thumb is, rather than pinned top-right
+     over the name. */
+  .resume-actions {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #0D1A331F;
+  }
+  .resume-actions__row { gap: 10px; }
+  .resume-actions__btn { flex: 1; height: 48px; }
+  .resume-actions__hint { display: none; }
 }
 
 /* Never on paper. */

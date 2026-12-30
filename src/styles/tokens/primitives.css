@@ -58,10 +58,11 @@
      are three steps of one colour rather than three greens.
      Mirror them in Figma. */
   --green-300: #4AFFA8;   /* 13.3:1 on navy-950 — dark dot AND label */
-  /* 1.7:1 on the page. That is a colour, not a contrast, which is the
-     point of neon — the dot is aria-hidden and the words beside it
-     carry the meaning. Light-mode text uses --status-success-text. */
-  --green-700: #00E676;
+  /* 2.8:1 on the page. #00E676 sat here briefly and was too pale to
+     see against white — this is the deeper neon, visible next to the
+     label without leaving the hue. Still a dot colour, not a text
+     one: light-mode text uses --status-success-text. */
+  --green-700: #00B25C;
 
   /* amber — warning messages only */
   --amber-300: #FFD966;

@@ -19,12 +19,14 @@ const EXPERIENCE = [
       <>Built a <strong>40+ component design system</strong> adopted across web and mobile products, replacing fragmented one-off styling and reducing design-to-development handoff time.</>,
       <>Simplified <strong>property listing workflows</strong> across web and mobile by redesigning MyStock’s posting experience for agents managing <strong>50–200+ listings each</strong>, eliminating context-switching between disconnected tools.</>,
       <>Designing <strong>AI-powered search and content generation</strong> features to reduce friction in property discovery and listing creation.</>,
-      // Two more, waiting on you. The lorem is gone — it was reachable
-      // from the live site. Each slot runs about two lines, like the
-      // real bullets above, so nothing reflows when you write over
-      // it. See CONTENT-TODO.md.
+      // Three more, waiting on you — this is the current role, so it
+      // carries the most bullets now that Selected Project is gone.
+      // Each slot runs about two lines, like the real bullets above,
+      // so nothing reflows when you write over it. See
+      // CONTENT-TODO.md.
       '[A fourth Livinginsider bullet — what you designed, who it was for, and what changed because of it. About this long, two lines.]',
       '[A fifth Livinginsider bullet — same shape: the work, the people it served, and the result you are allowed to publish.]',
+      '[A sixth Livinginsider bullet — the listing work in its own right: what the listing experience looked like before, what you changed, and for whom.]',
     ],
   },
   {
@@ -98,20 +100,6 @@ export default function ResumePrintPage() {
                 </ul>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section className="r-section">
-          <h2 className="r-section__title">Selected Project</h2>
-          <div className="r-exp-item">
-            <div className="r-exp-item__head">
-              <span><strong>ScoreOBE+</strong>, UX/UI Designer, Frontend Developer</span>
-              <span className="r-exp-item__date">Nov 2023 – Mar 2025</span>
-            </div>
-            <ul className="r-bullets">
-              <li><span className="r-bullets__marker" aria-hidden="true">•</span>Designed an outcome-based education platform that transformed a complex accreditation framework into guided workflows for <strong>800+ students, instructors, and administrators</strong>, replacing fragmented spreadsheets and email-based processes.</li>
-              <li><span className="r-bullets__marker" aria-hidden="true">•</span>Following successful pilot testing and stakeholder validation, the project was presented to <strong>Rajamangala University of Technology Lanna</strong> as a potential institutional solution.</li>
-            </ul>
           </div>
         </section>
 
