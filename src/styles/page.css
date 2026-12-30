@@ -262,3 +262,57 @@
 @media (prefers-reduced-motion: reduce) {
   .hscroll__track { transition: none; }
 }
+
+/* ═══════════════════════════════════════════════════
+   404
+═══════════════════════════════════════════════════ */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Fills the screen so the water is the page rather than a strip
+     under a short column of text. svh, not vh, because a phone's
+     address bar should not push the buttons under the fold. */
+  min-height: 100svh;
+  justify-content: center;
+  padding-block: calc(var(--navbar-h) + var(--space-48)) var(--space-80);
+}
+
+/* The number is scenery. Stroked in the serif, in the border colour,
+   so it reads as a watermark in the page rather than a headline
+   competing with the real one underneath it. */
+.notfound__num {
+  font-family: var(--font-serif);
+  font-size: clamp(7rem, 24vw, 20rem);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--border-strong);
+  margin-bottom: var(--space-24);
+  /* It is decoration, so it should never be what a drag selects. */
+  user-select: none;
+}
+
+.notfound__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin-top: var(--space-40);
+}
+
+@media (max-width: 767px) {
+  .notfound__num {
+    -webkit-text-stroke-width: 1px;
+    margin-bottom: var(--space-16);
+  }
+  .notfound__actions {
+    margin-top: var(--space-32);
+  }
+}
