@@ -208,11 +208,6 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
         {/* ── Right: form ── */}
         <div className="cmodal__right">
           <h3 className="t-heading-section">Send a Message</h3>
-          <p className="t-body-default cmodal__desc">
-            Fill in the details below and I&rsquo;ll get back to you as soon as
-            possible.
-          </p>
-
           {status === 'success' && (
             <p className="cmodal__toast cmodal__toast--ok t-body-sm" role="status">
               <Check size={16} aria-hidden /> Message sent — I&rsquo;ll be in
