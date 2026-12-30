@@ -1,0 +1,231 @@
+/* ═══════════════════════════════════════════════════
+   The opening, and the pointer.
+
+   Two things that sit on top of every page and belong to
+   neither a component nor a layout.
+═══════════════════════════════════════════════════ */
+
+/* ── The intro ─────────────────────────────────────────────────────
+   Timeline, 2.4s end to end:
+
+     0 – 620    the drop falls, accelerating
+   620 – 720    it lands and flattens out of existence
+   660 – 1760   three rings spread from the impact, 150ms apart
+   820 – 1620   the logo rises and settles
+  1900 – 2400   the whole sheet lifts away
+
+   Every animation is fill-mode: forwards, so the end state holds
+   without JavaScript. The sheet's last frame is visibility: hidden,
+   which also stops it catching clicks. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--bg-default);
+  animation: intro-lift 500ms var(--ease-std) 1900ms forwards;
+}
+/* Seen it once this tab, or asked for less movement: never rendered.
+   .intro-done is set by INTRO_INIT_SCRIPT before first paint. */
+.intro-done .intro {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The stage is the impact point. Everything inside is absolutely
+   placed against its centre, so the drop, the rings and the logo all
+   share one origin. */
+.intro__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  color: var(--text-primary);
+}
+
+/* A circle with its top drawn out — the shape a falling drop takes.
+   It rotates 45° so the drawn-out corner leads. */
+.intro__drop {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 0 50% 50%;
+  rotate: 45deg;
+  background: var(--text-primary);
+  animation:
+    intro-fall 620ms cubic-bezier(0.55, 0, 0.85, 0.35) forwards,
+    intro-splash 100ms var(--ease-std) 620ms forwards;
+}
+@keyframes intro-fall {
+  from {
+    translate: 0 -120px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    /* Stretches on the way down, the way a real one does. */
+    translate: 0 0;
+    scale: 0.82 1.3;
+    opacity: 1;
+  }
+}
+@keyframes intro-splash {
+  to {
+    scale: 1.7 0.18;
+    opacity: 0;
+  }
+}
+
+.intro__ring {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--text-primary);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  animation: intro-ripple 1100ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.intro__ring:nth-child(1) { animation-delay: 660ms; }
+.intro__ring:nth-child(2) { animation-delay: 810ms; }
+.intro__ring:nth-child(3) { animation-delay: 960ms; }
+@keyframes intro-ripple {
+  from {
+    scale: 0.2;
+    opacity: 0.55;
+  }
+  to {
+    scale: 8;
+    opacity: 0;
+  }
+}
+
+/* Comes up out of the splash rather than fading in on the spot. */
+.intro__logo {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  animation: intro-mark 800ms var(--ease-out) 820ms forwards;
+}
+.intro__logo svg {
+  width: 98px;
+  height: 60px;
+}
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* ── The pointer ───────────────────────────────────────────────────
+   A drawn arrow, not the system one: rounded corners and a thick
+   white outline, so it keeps its shape over the water, over a photo
+   and over the dark theme without a second image.
+
+   It is a cursor image, not a div that chases the pointer. A JS
+   follower lags by a frame at best, cannot leave the window, and
+   needs a rAF loop running for as long as the page is open; the
+   browser draws this one on the compositor for free and it is never
+   anywhere but under the pointer. The cost is that it cannot
+   animate — the hover state is a second image, not a transition.
+
+   Hotspot 5 2: the tip, in the 28px the image is drawn at.
+
+   Coarse pointers never match, so a phone is untouched. */
+@media (pointer: fine) {
+  :root {
+    cursor:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M4 2 4 18.5 8.3 14.6 11 20.4 14 19 11.3 13.3 17.2 13Z' fill='%230D1A33' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>")
+        5 2,
+      auto;
+  }
+
+  /* Over anything clickable the same arrow turns rose, which is the
+     one thing on this site that already means "this does something".
+     :root in front of each so it outranks `button { cursor: pointer }`
+     in globals.css, which is imported after this file. */
+  :root a,
+  :root button,
+  :root [role='button'],
+  :root label,
+  :root summary,
+  :root select,
+  :root [tabindex]:not([tabindex='-1']) {
+    cursor:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M4 2 4 18.5 8.3 14.6 11 20.4 14 19 11.3 13.3 17.2 13Z' fill='%23B8325F' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>")
+        5 2,
+      pointer;
+  }
+
+  /* Text fields keep the I-beam. That shape says "you can type here",
+     which is information, not decoration — an arrow would take it
+     away. Same for a disabled control, which has its own answer. */
+  :root input,
+  :root textarea {
+    cursor: text;
+  }
+  :root button:disabled,
+  :root [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* Dark flips the two colours. Left as it is, the navy fill sinks
+     into the page and all that is left is the white outline — a
+     hollow arrow, which still reads but is not the same pointer.
+     Light body, dark outline keeps the shape solid on both themes. */
+  [data-theme='dark'] {
+    cursor:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M4 2 4 18.5 8.3 14.6 11 20.4 14 19 11.3 13.3 17.2 13Z' fill='%23F2F6FC' stroke='%230D1A33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>")
+        5 2,
+      auto;
+  }
+  [data-theme='dark'] a,
+  [data-theme='dark'] button,
+  [data-theme='dark'] [role='button'],
+  [data-theme='dark'] label,
+  [data-theme='dark'] summary,
+  [data-theme='dark'] select,
+  [data-theme='dark'] [tabindex]:not([tabindex='-1']) {
+    cursor:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M4 2 4 18.5 8.3 14.6 11 20.4 14 19 11.3 13.3 17.2 13Z' fill='%23F7A1BC' stroke='%230D1A33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>")
+        5 2,
+      pointer;
+  }
+}
+
+/* That mode exists because someone needs the system's own rendering.
+   Replacing their pointer with a drawing of one is the opposite of
+   helping. */
+@media (forced-colors: active) {
+  :root,
+  :root a,
+  :root button,
+  :root [role='button'],
+  :root label,
+  :root summary,
+  :root select,
+  :root [tabindex]:not([tabindex='-1']) {
+    cursor: auto;
+  }
+}

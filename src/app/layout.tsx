@@ -5,6 +5,7 @@ import { THEME_INIT_SCRIPT } from '@/hooks/useTheme';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ContactModalHost from '@/components/layout/ContactModalHost';
+import SiteIntro, { INTRO_INIT_SCRIPT } from '@/components/identity/SiteIntro';
 
 /* ── Fonts ──
    Self-hosted by next/font, so there is no layout shift and no request
@@ -58,8 +59,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           before React hydrates and the server cannot know the result.
         */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/*
+          Same reason, one tab later: marks <html> before first paint
+          if the opening has already run this session, so a second page
+          never shows the overlay even for a frame.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_INIT_SCRIPT }} />
       </head>
       <body>
+        {/* First in the body so it is painted with the first frame,
+            before anything it covers. */}
+        <SiteIntro />
         <a href="#main" className="skip-link t-label-nav">
           Skip to main content
         </a>
