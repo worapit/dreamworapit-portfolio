@@ -158,15 +158,15 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           </p>
 
           <nav className="cmodal__socials" aria-label="Contact links">
+            {/* The footer's buttons, the same component — see
+                SocialLinks. Changing one changes both. */}
+            <SocialLinks />
             {/* md matches the icon buttons' 40px, so the row sits on
                 one baseline without a size of its own. */}
             <Button variant="outline" size="md" href="/resume-print" external>
               Resume
               <ArrowUpRight size={16} aria-hidden />
             </Button>
-            {/* The footer's buttons, the same component — see
-                SocialLinks. Changing one changes both. */}
-            <SocialLinks />
           </nav>
 
           <div className="cmodal__meta t-body-sm">
