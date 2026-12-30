@@ -1,3 +1,4 @@
+import NextImage from 'next/image';
 import { Image as ImageIcon } from '@phosphor-icons/react/dist/ssr';
 import GlassSurface from '@/components/ui/GlassSurface';
 
@@ -8,6 +9,13 @@ export type ImageTileProps = {
   ratio?: string;
   /** Adds the dark glass caption at the bottom left (About, days off). */
   caption?: string;
+  /**
+   * A real file under /public. Given one, the tile stops being a grey
+   * box and becomes the picture, cropped to `ratio`. `label` is its
+   * alt text, so write that as a description of the photo, not as a
+   * slot name.
+   */
+  src?: string;
   className?: string;
 };
 
@@ -21,9 +29,25 @@ export default function ImageTile({
   label,
   ratio = '4 / 3',
   caption,
+  src,
   className = '',
 }: ImageTileProps) {
-  const tile = (
+  const tile = src ? (
+    <div
+      className={`image-tile image-tile--photo ${caption ? '' : className}`.trim()}
+      style={{ aspectRatio: ratio }}
+    >
+      {/* fill, because the frame's height comes from aspect-ratio, not
+          from the file. sizes matches the journey track: one 300px
+          column on phones, 248 in the four-up desktop row. */}
+      <NextImage
+        src={src}
+        alt={label}
+        fill
+        sizes="(max-width: 767px) 300px, 248px"
+      />
+    </div>
+  ) : (
     <div
       className={`image-tile ${caption ? '' : className}`.trim()}
       style={{ aspectRatio: ratio }}

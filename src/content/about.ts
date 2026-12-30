@@ -29,8 +29,13 @@ export type JourneyEntry = {
    * or nothing stands out.
    */
   body: string;
-  /** Placeholder label for the picture above it. */
+  /**
+   * With `src` set this is the photo's alt text; without it, the
+   * label printed inside the grey placeholder.
+   */
   tile: string;
+  /** A real file under /public. Entries without one stay placeholders. */
+  src?: string;
   /** Figma staggers the 1st and 3rd columns down by 64px. */
   offset: boolean;
 };
@@ -51,7 +56,11 @@ export const JOURNEY: JourneyEntry[] = [
   {
     year: '2026',
     body: 'Designed PropTech experiences at Livinginsider, focusing on **property listing creation and editing**, **scaling design systems**, and designing **AI-powered features**.',
-    tile: 'Livinginsider product work',
+    /* Alt text now, not a slot name — this one has a real picture.
+       Describes only what is visibly in the frame; rewrite it if you
+       would rather it said something else. */
+    tile: 'Beside the Livinginsider NEXT 9.0 stand',
+    src: '/images/journey-2026.jpg',
     offset: true,
   },
   {

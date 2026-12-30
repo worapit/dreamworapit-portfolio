@@ -6,9 +6,9 @@ import IconButton from '@/components/ui/IconButton';
    Both are aria-hidden: the IconButton around them carries the name. */
 /* The round mark, not the rounded square: the "in" sits in a solid
    LinkedIn-blue circle, which the white disc behind it then rings.
-   24 inside the 40px button leaves 8 of disc all the way round. It
-   was 36 (a 2px ring) for about ten minutes and that was too tight. */
-function LinkedInMark({ size = 24 }: { size?: number }) {
+   32 inside the 40px button leaves 4 of disc all the way round.
+   Settled there after 36 (2px, too tight) and 24 (8px, too small). */
+function LinkedInMark({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden focusable="false">
       <circle cx="12" cy="12" r="12" fill="#0A66C2" />

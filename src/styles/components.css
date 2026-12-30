@@ -495,6 +495,17 @@ a.pcard:hover .pcard__arrow,
   text-align: center;
   padding: var(--space-24);
 }
+/* The same frame with a real file in it: no padding, nothing to
+   centre, and the picture covers the box. The background stays as a
+   tint under the image while it decodes. */
+.image-tile--photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+}
+.image-tile--photo img { object-fit: cover; }
+
 .image-tile__label { color: var(--text-tertiary); }
 /* Sits right under the label, so the gap reads as one block. */
 .image-tile__ratio {

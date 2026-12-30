@@ -45,12 +45,12 @@ export default function AboutPage() {
               scrolling down. EdgeFade handles the cue at each end. */}
           <section aria-label={ABOUT_PAGE.journeyLabel}>
             <EdgeFade trackClassName="journey" label={ABOUT_PAGE.journeyLabel}>
-              {JOURNEY.map(({ year, body, tile, offset }) => (
+              {JOURNEY.map(({ year, body, tile, src, offset }) => (
                 <div
                   key={year}
                   className={`journey__col ${offset ? 'journey__col--offset' : ''}`.trim()}
                 >
-                  <ImageTile label={tile} ratio="204 / 250" />
+                  <ImageTile label={tile} ratio="204 / 250" src={src} />
                   <h2 className="t-display-subsection journey__year">{year}</h2>
                   <p className="t-body-default journey__text">{emphasise(body)}</p>
                 </div>
