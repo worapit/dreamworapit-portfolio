@@ -239,7 +239,7 @@ export default function ComponentsPage() {
         <Section title="ContactCard" note="Opaque, never has water behind it. The button opens the contact form.">
           <ContactCard
             status="Open to new opportunities"
-            heading={<>Let&rsquo;s build something<br />meaningful together.</>}
+            heading={<>Let&rsquo;s build something<br /><em>meaningful together.</em></>}
           />
         </Section>
 

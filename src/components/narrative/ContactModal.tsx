@@ -163,6 +163,8 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
         {/* ── Left: editorial panel ── */}
         <div className="cmodal__left">
+          {/* Top of the column, same as the contact card. */}
+          <StatusPill surface="bare">Open to new opportunities</StatusPill>
           <p className="t-label-eyebrow cmodal__eyebrow">Get in Touch</p>
           <h2 className="t-display-subsection" id={titleId}>
             Let&rsquo;s build something meaningful.
@@ -200,8 +202,6 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
               <MapPin size={16} aria-hidden />
               Based in Thailand
             </span>
-            {/* Same dot and green as the hero and the contact card. */}
-            <StatusPill surface="bare">Open to new opportunities</StatusPill>
           </div>
         </div>
 

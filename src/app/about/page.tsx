@@ -75,7 +75,7 @@ export default function AboutPage() {
                 <>
                   Let&rsquo;s build something
                   <br />
-                  meaningful together.
+                  <em>meaningful together.</em>
                 </>
               }
             />

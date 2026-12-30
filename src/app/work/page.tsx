@@ -51,7 +51,7 @@ export default function WorkPage() {
                 <>
                   Let&rsquo;s build something
                   <br />
-                  meaningful together.
+                  <em>meaningful together.</em>
                 </>
               }
             />

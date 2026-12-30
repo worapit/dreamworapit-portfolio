@@ -212,3 +212,18 @@
   color: var(--status-error);
   background: var(--surface-2);
 }
+
+
+/* ── Phones: what the sheet leaves out ─────────────────────────────
+   The sheet is the form plus the one line that frames it. The
+   editorial copy, the Resume/social row and the location sit on the
+   desktop dialog only — on a phone they push the first input below
+   the fold. Last in the file on purpose: these have to outrank the
+   base rules above, which set display themselves. */
+@media (max-width: 767px) {
+  .cmodal__left .cmodal__desc,
+  .cmodal__socials,
+  .cmodal__meta {
+    display: none;
+  }
+}

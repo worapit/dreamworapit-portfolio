@@ -112,7 +112,7 @@ export default function FoundationPage() {
               <>
                 Let&rsquo;s build something
                 <br />
-                meaningful together.
+                <em>meaningful together.</em>
               </>
             }
             action="Contact Me"

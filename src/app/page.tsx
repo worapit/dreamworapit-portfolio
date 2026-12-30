@@ -147,7 +147,7 @@ export default function HomePage() {
               <>
                 Let&rsquo;s build something
                 <br />
-                meaningful together.
+                <em>meaningful together.</em>
               </>
             }
           />

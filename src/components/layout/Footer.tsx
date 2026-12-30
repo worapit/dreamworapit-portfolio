@@ -1,6 +1,5 @@
 import {
   EnvelopeSimple,
-  InstagramLogo,
   LinkedinLogo,
 } from '@phosphor-icons/react/dist/ssr';
 import IconButton from '@/components/ui/IconButton';
@@ -15,12 +14,6 @@ const SOCIAL = [
     /* Brand marks are solid. An outlined company logo reads as a
        drawing of a logo rather than the logo itself. Everything that
        is not a brand stays Regular weight, per DESIGN.md → ICONS. */
-    brand: true,
-  },
-  {
-    label: 'Instagram',
-    href: 'https://instagram.com/',
-    Icon: InstagramLogo,
     brand: true,
   },
   {

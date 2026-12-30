@@ -26,16 +26,13 @@
 .page__eyebrow { color: var(--text-secondary); }
 
 @media (min-width: 1024px) {
-  /* DESIGN.md sets Display Page at 64/74 — a 74px box, i.e. ONE line,
-     and about.md draws it the same way. Source Serif 4 in a browser
-     needs 1193px for this string at 64px, but the column is 1120, so
-     64px would wrap to two lines and break the single-line box both
-     documents specify. 59px in a pinned 74px line box honours the
-     box, the single line, and every y-position below it. */
-  .page--about .page__head h1 {
-    font-size: 3.6875rem;
-    line-height: 74px;
-  }
+  /* The 59px/74px override that used to sit here is gone. It kept
+     this heading on one line — Source Serif 4 needs 1193px for the
+     string at 64px and the column is 1120 — but it also meant /about
+     and /work rendered the same style at two different sizes. The
+     shared scale wins: both are t-display-page now, and this one
+     wraps to two lines. */
+
   /* Figma's intro block carries 64px of bottom padding before the
      timeline starts. */
   .page--about .page__head { padding-bottom: var(--space-64); }
@@ -124,7 +121,7 @@
     grid-auto-columns: 300px;
     grid-template-columns: none;
     justify-content: start;
-    gap: var(--space-24);
+    gap: var(--space-8);
     /* The stagger would make the track as tall as its deepest column
        plus 64, with the shallow ones floating. Off here. */
     padding-block: 0;

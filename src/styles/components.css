@@ -747,11 +747,10 @@ a.pcard:hover .pcard__arrow,
     display: flex;
     justify-content: center;
     gap: var(--space-32);
-    /* The card's own 40px gap already sits above this; the rule and
-       its padding separate these from the two real actions. */
+    /* Outside the card now, so it drops the divider it used to need
+       and sits on the page under it. */
     width: 100%;
-    padding-top: var(--space-24);
-    border-top: 1px solid var(--border-default);
+    margin-top: var(--space-24);
   }
   /* Text buttons. These are secondary to the two actions above, so
      they shed the chrome and keep only the label. Scoped here rather

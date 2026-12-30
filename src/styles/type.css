@@ -37,10 +37,12 @@
   letter-spacing: -0.02em;
 }
 /* work.md marks this heading "color mixed" — the italic word takes the
-   brand colour, as "Worapit M." does in the hero. Only /work has one;
-   the About heading is a single colour. */
+   brand colour, as "Worapit M." does in the hero. /work and /about
+   both have one, and so does the contact card. */
 .t-display-page em,
-.t-display-page .is-italic {
+.t-display-page .is-italic,
+.t-display-section em,
+.t-display-section .is-italic {
   font-style: italic;
   color: var(--accent-default);
 }

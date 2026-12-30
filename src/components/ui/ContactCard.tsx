@@ -45,6 +45,7 @@ export default function ContactCard({
   const jump = JUMP.filter((l) => l.href !== pathname);
 
   return (
+    <>
     <section
       className={`contact-card contact-card--${size}`}
       id="contact"
@@ -73,14 +74,16 @@ export default function ContactCard({
         </Button>
       </div>
 
-      {/* Phones only — see JUMP above. */}
-      <nav className="contact-card__jump" aria-label="More pages">
-        {jump.map(({ href, label }) => (
-          <Button key={href} variant="outline" size="md" href={href}>
-            {label}
-          </Button>
-        ))}
-      </nav>
     </section>
+
+    {/* Phones only, and outside the card — see JUMP above. */}
+    <nav className="contact-card__jump" aria-label="More pages">
+      {jump.map(({ href, label }) => (
+        <Button key={href} variant="outline" size="md" href={href}>
+          {label}
+        </Button>
+      ))}
+    </nav>
+    </>
   );
 }
