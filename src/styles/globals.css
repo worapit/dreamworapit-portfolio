@@ -68,7 +68,10 @@
    3. Base
 ═══════════════════════════════════════════════════ */
 html {
-  scroll-behavior: smooth;
+  /* No scroll-behavior: smooth. The App Router scrolls to the top on
+     every navigation, and smooth made that an animated ride up the
+     whole page instead of landing at the top. Anchors (#main, #work)
+     jump instantly now, which is the browser default. */
   /* so an anchor never lands underneath the floating navbar */
   scroll-padding-top: calc(var(--navbar-h) + var(--space-24));
   -webkit-text-size-adjust: 100%;

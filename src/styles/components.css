@@ -170,8 +170,15 @@
 }
 /* The links are 16px in the pill; at full screen they carry the
    page, so they take the section size. */
-.nav__sheet .nav__link {
+.nav__sheet .nav__link,
+.nav__sheet .btn {
   font-size: 1.5rem;
+}
+/* 24px type does not fit the 40px md height, so the button sizes to
+   its label here instead. */
+.nav__sheet .btn {
+  height: auto;
+  padding: var(--space-12) var(--space-24);
 }
 @media (min-width: 768px) {
   .nav__sheet { display: none; }

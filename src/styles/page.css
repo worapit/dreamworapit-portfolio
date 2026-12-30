@@ -121,7 +121,7 @@
     grid-auto-columns: 300px;
     grid-template-columns: none;
     justify-content: start;
-    gap: var(--space-8);
+    gap: var(--space-16);
     /* The stagger would make the track as tall as its deepest column
        plus 64, with the shallow ones floating. Off here. */
     padding-block: 0;
