@@ -232,10 +232,15 @@
 
 /* ── The bubble ────────────────────────────────────────────────────
    The pointer's own shape, cast in glass. Same arrow as the CSS
-   cursor above, one and a third times the size, used here as a clip
-   path rather than a drawn one — so what you see is the two radial
-   gradients inside it: a bright off-centre highlight where a light
+   cursor above, at the size a system pointer actually is, and used
+   here as a mask — so what you see through it is the two radial
+   gradients beneath: a bright off-centre highlight where a light
    would catch a real bead of water, and a tinted pool opposite.
+
+   A mask rather than a clip path, because the mask is an SVG and an
+   SVG can round its own corners. The path is stroked as well as
+   filled, with round joins, so every corner of the arrow comes out
+   soft — a clip path would cut all six of them square.
 
    The rim is stacked drop-shadows, not a border. A border follows the
    element's box and the box here is a rectangle; drop-shadow follows
@@ -266,18 +271,23 @@
 }
 
 .bubble__arrow {
-  width: 28px;
-  height: 32px;
-  clip-path: path('M5.2 2.6 5.2 24.05 10.79 18.98 14.3 26.52 18.2 24.7 14.69 17.29 22.36 16.9Z');
+  width: 24px;
+  height: 24px;
+  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 2 4 18.5 8.3 14.6 11 20.4 14 19 11.3 13.3 17.2 13Z' fill='%23000' stroke='%23000' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 2 4 18.5 8.3 14.6 11 20.4 14 19 11.3 13.3 17.2 13Z' fill='%23000' stroke='%23000' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   background:
-    radial-gradient(circle at 36% 22%, #ffffffeb 0%, #ffffff5c 30%, #ffffff17 52%),
-    radial-gradient(circle at 62% 78%, var(--glow-blue) 0%, #ffffff0d 70%);
-  filter: drop-shadow(0 0 0.6px #ffffffe6) drop-shadow(0 1px 0.6px #ffffffb3)
-    drop-shadow(0 3px 7px #0d1a3359);
+    radial-gradient(circle at 34% 20%, #ffffffeb 0%, #ffffff5c 28%, #ffffff17 50%),
+    radial-gradient(circle at 58% 76%, var(--glow-blue) 0%, #ffffff0d 68%);
+  filter: drop-shadow(0 0 0.5px #ffffffe6) drop-shadow(0 1px 0.5px #ffffffb3)
+    drop-shadow(0 2px 5px #0d1a3359);
   /* The tip sits on the pointer, not the middle. JS centres the whole
-     thing, so the arrow shifts by the distance from its box centre to
-     the tip of the path. */
-  transform: translate(8.8px, 13.4px);
+     thing, so the arrow shifts by the distance from its box centre
+     (12, 12) to the tip of the path (4, 2). */
+  transform: translate(8px, 10px);
 }
 
 /* Over a project card the arrow drops away and a pill swells up in
@@ -301,7 +311,7 @@
 
 .bubble--open .bubble__arrow {
   opacity: 0;
-  transform: translate(8.8px, 13.4px) scale(0.5);
+  transform: translate(8px, 10px) scale(0.5);
 }
 .bubble--open .bubble__pill {
   opacity: 1;
