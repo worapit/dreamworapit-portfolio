@@ -8,10 +8,12 @@
 
 export const ABOUT_PAGE = {
   eyebrow: 'About me',
-  /* *single asterisks* mark the accent-italic runs — see accentise()
-     in about/page.tsx. Only the two nouns take the accent; "and"
-     stays in the body style, as the hero does with "Hi, I'm". */
-  heading: 'Somewhere between *logic* and *creativity*.',
+  /* One style the whole way across. "logic" and "creativity" were
+     the accent italic for a day; they now match "and" — same ink,
+     same upright serif — so nothing in the line is picked out.
+     /work's heading still has its accent word, so the
+     .t-display-page em rule stays in type.css for that one. */
+  heading: 'Somewhere between logic and creativity.',
   /* **double asterisks** render semibold — see emphasise() in about/page.tsx. */
   intro:
     "Hello, I'm **Dream Worapitcha**, a **UX/UI Designer** based in Thailand with a background in **Computer Engineering**. I currently design **PropTech experiences at Livinginsider**.",
