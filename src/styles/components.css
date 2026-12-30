@@ -205,6 +205,7 @@
     background-color var(--dur-fast) var(--ease-std),
     border-color var(--dur-fast) var(--ease-std),
     color var(--dur-fast) var(--ease-std),
+    box-shadow var(--dur-fast) var(--ease-std),
     transform var(--dur-fast) var(--ease-std);
 }
 .btn:active,
@@ -247,16 +248,26 @@
 .btn--strong:hover,
 .btn--strong.is-hover { background: var(--strong-hover); }
 
-/* Border stays border/strong — the strongest of the three border
-   tokens, so it holds its edge over the water without turning into
-   a hard line. */
+/* No fill, at rest or on hover — the hover used to drop a navy wash
+   behind the label, which went muddy over the water and read as the
+   button dimming rather than lifting. It borrows the social button's
+   answer instead: the edge sharpens and a soft shadow comes up, and
+   nothing behind the text changes.
+
+   border/default at rest rather than border/strong, which was a
+   visible hard line next to the social buttons' hairline; strong is
+   now where it goes on hover, so the edge has somewhere to travel. */
 .btn--outline {
   background: transparent;
-  border-color: var(--border-strong);
+  border-color: var(--border-default);
   color: var(--text-primary);
 }
 .btn--outline:hover,
-.btn--outline.is-hover { background: var(--border-subtle); }
+.btn--outline.is-hover {
+  background: transparent;
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 8px #0D1A3326;
+}
 
 /* Forced states, for the /dev/components page only — they paint the
    same ring the real :focus-visible does, so the two cannot drift. */

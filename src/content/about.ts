@@ -47,7 +47,7 @@ export const JOURNEY: JourneyEntry[] = [
     year: '2024',
     body: 'Designed and developed **SDQueue**, an **end-to-end digital queuing system** for Chiang Mai University, as a **freelance project** during my university studies.',
     /* Alt text, not a slot name — this one has a real picture. */
-    tile: 'SDQueue on a tablet: the counter dashboard, its broadcast-notification panel, and the alerts students receive',
+    tile: 'SDQueue on three phone screens: the counter view, sign-in, and a student ticket',
     src: '/images/journey-2024.jpg',
     offset: true,
   },
