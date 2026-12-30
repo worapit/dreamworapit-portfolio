@@ -33,17 +33,26 @@ function LinkedInMark({ size = 32 }: { size?: number }) {
   );
 }
 
-/* Gmail's envelope body is not a shape — it is whatever sits behind
-   the mark, which is why .social-btn keeps a white disc in both
-   themes. */
-function GmailMark({ size = 22 }: { size?: number }) {
+/* Built to match LinkedInMark: same 32px circle, same 16px mark
+   sitting in it, so the two buttons read as a pair. The disc is a
+   faint grey rather than a brand colour — Gmail has no single one,
+   and a loud fill next to LinkedIn's blue would make this the louder
+   of the two.
+
+   The envelope is drawn in a 48 viewBox and spans x 3-45, y 8.6-40,
+   so the group is scaled 0.2857 (42 units down to 12 of the 24 box =
+   16px) and offset to put its centre on the circle's. */
+function GmailMark({ size = 32 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden focusable="false">
-      <path fill="#4CAF50" d="M45 16.2 40 18.95l-5 4.75V40h7a3 3 0 0 0 3-3V16.2Z" />
-      <path fill="#1E88E5" d="M3 16.2l3.61 1.71L13 23.7V40H6a3 3 0 0 1-3-3V16.2Z" />
-      <path fill="#E53935" d="M35 11.2 24 19.45 13 11.2l-1 5.8 1 6.7 11 8.25 11-8.25 1-6.7Z" />
-      <path fill="#C62828" d="M3 12.3v3.9l10 7.5V11.2L9.88 8.86A4.3 4.3 0 0 0 3 12.3Z" />
-      <path fill="#FBC02D" d="M45 12.3v3.9l-10 7.5V11.2l3.12-2.34A4.3 4.3 0 0 1 45 12.3Z" />
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden focusable="false">
+      <circle cx="12" cy="12" r="12" fill="#EDEFF3" />
+      <g transform="translate(5.143 5.057) scale(.2857)">
+        <path fill="#4CAF50" d="M45 16.2 40 18.95l-5 4.75V40h7a3 3 0 0 0 3-3V16.2Z" />
+        <path fill="#1E88E5" d="M3 16.2l3.61 1.71L13 23.7V40H6a3 3 0 0 1-3-3V16.2Z" />
+        <path fill="#E53935" d="M35 11.2 24 19.45 13 11.2l-1 5.8 1 6.7 11 8.25 11-8.25 1-6.7Z" />
+        <path fill="#C62828" d="M3 12.3v3.9l10 7.5V11.2L9.88 8.86A4.3 4.3 0 0 0 3 12.3Z" />
+        <path fill="#FBC02D" d="M45 12.3v3.9l-10 7.5V11.2l3.12-2.34A4.3 4.3 0 0 1 45 12.3Z" />
+      </g>
     </svg>
   );
 }
