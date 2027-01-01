@@ -28,6 +28,8 @@ type Props = {
   hero: string;
   /** The first project card, which stands up in its place. */
   card: string;
+  /** The deck of project cards, which settles one card at a time. */
+  deck: string;
 };
 
 /**
@@ -41,7 +43,7 @@ type Props = {
  * rail and the All Projects button are both position: fixed children
  * of the page — they would start scrolling with it.
  */
-export default function HeroCinema({ hero, card }: Props) {
+export default function HeroCinema({ hero, card, deck }: Props) {
   useEffect(() => {
     const mm = gsap.matchMedia();
 
@@ -130,6 +132,41 @@ export default function HeroCinema({ hero, card }: Props) {
             },
           });
         }
+        /* Settle on a card, never in the gap beside one.
+
+           Every card is a sticky 100svh section, so the deck's scroll
+           range divides evenly: with n cards there are n resting
+           places at progress 0, 1/(n-1), … 1. Snapping on progress is
+           what makes this work at all — CSS scroll-snap reads a
+           sticky box's snap area at its stuck position, so all n
+           points pile up on whichever card is currently pinned and a
+           scroll two screens down is hauled back to the first.
+
+           delay waits for the scroll to actually be over, so it
+           finishes a stop you had already made instead of grabbing
+           the wheel mid-flick. The duration is short and capped:
+           long enough to read as a settle, too short to feel like
+           the page is steering. */
+        const deckEl = document.querySelector<HTMLElement>(deck);
+        const cards = deckEl?.childElementCount ?? 0;
+        if (wide && deckEl && cards > 1) {
+          ScrollTrigger.create({
+            trigger: deckEl,
+            start: 'top top',
+            end: 'bottom bottom',
+            snap: {
+              snapTo: 1 / (cards - 1),
+              /* Nearest card, not the next one along. GSAP defaults to
+                 directional, which turns a 100px nudge past a card
+                 into a full card of travel — the page steering rather
+                 than tidying up after you. */
+              directional: false,
+              duration: { min: 0.15, max: 0.4 },
+              delay: 0.1,
+              ease: 'power2.inOut',
+            },
+          });
+        }
       },
     );
 
@@ -137,7 +174,7 @@ export default function HeroCinema({ hero, card }: Props) {
     return () => {
       mm.revert();
     };
-  }, [hero, card]);
+  }, [hero, card, deck]);
 
   return null;
 }

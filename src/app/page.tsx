@@ -79,7 +79,7 @@ export default function HomePage() {
 
       {/* The hero tips away and the first project stands up, both tied
           to the scrollbar. Renders nothing. */}
-      <HeroCinema hero=".hero" card={`#${sectionId(FEATURED[0].href)}`} />
+      <HeroCinema hero=".hero" card={`#${sectionId(FEATURED[0].href)}`} deck=".home__featured" />
 
       <div className="home">
         <section className="hero" aria-labelledby="hero-heading">
@@ -99,10 +99,6 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <StatusPill surface="bare" className="hero__status">
-            Open to new opportunities
-          </StatusPill>
-
           <div className="hero__actions">
             <Button href="#work" variant="accent" size="lg">
               <CaretDoubleDown size={18} aria-hidden className="btn__bob" />
@@ -112,6 +108,12 @@ export default function HomePage() {
               Resume
               <ArrowUpRight size={16} aria-hidden />
             </Button>
+            {/* Sits with the buttons rather than above them, so the
+                row reads as one line: act, act, and the standing
+                invitation behind both. */}
+            <StatusPill surface="bare" className="hero__status">
+              Open to new opportunities
+            </StatusPill>
           </div>
 
 
