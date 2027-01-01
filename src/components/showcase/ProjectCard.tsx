@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, CalendarBlank } from '@phosphor-icons/react/dist/ssr';
+import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
 import GlassSurface from '@/components/ui/GlassSurface';
 
 export type ProjectCardProps = {
@@ -17,9 +17,9 @@ export type ProjectCardProps = {
    * missing, so the card matches the Figma frame.
    */
   showArrow?: boolean;
-  /** Shown top-right with a calendar mark. Omit and no badge
-      appears — a card with an invented date is worse than one with
-      no date, so these are filled in only where the year is known. */
+  /** Sits above the title, at the foot of the card. Omit and nothing
+      shows — a card with an invented date is worse than one with no
+      date, so these are filled in only where the year is known. */
   year?: string;
   /** The picture. Falls back to the plain surface-2 thumbnail. */
   media?: ReactNode;
@@ -59,17 +59,12 @@ export default function ProjectCard({
         <span className="pcard__shade" aria-hidden />
       )}
 
-      {/* Top right, opposite the coming-soon badge, so the two never
-          collide even on a card that somehow carried both. */}
-      {year && (
-        <span className="pcard__year t-label-overline">
-          <CalendarBlank size={14} weight="bold" aria-hidden />
-          {year}
-        </span>
-      )}
-
       <span className="pcard__content">
+        {/* Year, title, client — all down the same side at the foot
+            of the card. The corner is left to the coming-soon
+            badge. */}
         <span className="pcard__text">
+          {year && <span className="pcard__year t-label-overline">{year}</span>}
           <span className="pcard__title t-title-card">{title}</span>
           <span className="pcard__meta t-label-overline">{client}</span>
         </span>

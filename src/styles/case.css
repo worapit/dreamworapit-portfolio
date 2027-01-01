@@ -11,8 +11,11 @@
 /* Full bleed. The page's own padding lives on .case-band__inner, which
    is a .wrap, so a band's background reaches both edges while its
    content still lines up with every other page on the site. */
+/* 56, not 80. The bands were reading as more air than content — at
+   80 top and bottom every join between two bands was 160px of
+   nothing, and the page ran to 9,500px. */
 .case-band {
-  padding-block: var(--space-80);
+  padding-block: 56px;
 }
 .case-band--plain {
   background: var(--bg-default);
@@ -25,10 +28,41 @@
   color: var(--on-image-text);
 }
 
+/* The opening band carries the reference hero's two-tone wash: cool
+   slate blue low and left, warm taupe high and right, over the navy.
+   Sampled from the ScoreOBE+ hero (#5B6A85 bottom-left, #9D8973
+   top-right) and walked down in value — at the reference's own
+   mid-tone the 18px eyebrow would sit at 3.6:1 on white, under AA.
+   Here the same two hues keep the band dark enough for white text. */
+/* Two glows over the shared near-black: one warm out of the top
+   right, one cool out of the bottom left. Every project opens on this
+   same gradient and only the pair of colours changes — each case
+   study sets its own in `heroTint` (see content/cases/types.ts). */
+.case-band--dark:first-child {
+  background:
+    radial-gradient(125% 95% at 88% 0%, var(--hero-warm, #4a4036) 0%, transparent 58%),
+    radial-gradient(110% 95% at 8% 100%, var(--hero-cool, #2b3a55) 0%, transparent 62%),
+    var(--hero-base, var(--band-dark));
+}
+
 .case-band__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-64);
+  gap: var(--space-40);
+}
+
+/* ── Reading container ───────────────────────────────────────────
+   The whole case study is 896 wide, not just its text. Insetting the
+   paragraphs inside a 1120 band left every picture, panel and rule
+   hanging 100-plus pixels wider than the words beside them, which
+   read as a mistake rather than as a choice.
+   Set on the band's own wrap, not on .page--case: the case study
+   reads at 896, while More projects and the contact card stay on the
+   site's 1120 grid like they do on every other page. --content-w is
+   what .wrap resolves, so overriding it here re-widths every band at
+   every breakpoint with no second padding. */
+.case-band__inner {
+  --content-w: var(--w-reading);
 }
 
 /* The dark band's own text colours. Set once here rather than on every
@@ -47,17 +81,46 @@
 .case-band--dark .case-card__body {
   color: var(--on-image-text-2);
 }
+/* An empty slot on a navy band was a light grey card punched into
+   the picture. Lifted navy instead, the way the group cards go. */
+.case-band--dark .image-tile:not(.image-tile--photo) {
+  background: #ffffff0a;
+  border-color: #ffffff1f;
+  color: var(--on-image-text-2);
+}
+.case-band--dark .image-tile__label,
+.case-band--dark .image-tile__ratio {
+  color: var(--on-image-text-2);
+}
 
 /* ── Hero ────────────────────────────────────────────────────────── */
 
-/* Its own dark band, starting at the navbar's bottom edge rather than
-   behind it — margin, not padding, so the strip the navbar sits on
-   keeps the page background and the navbar's own dark text stays
-   legible on first paint. */
+/* Runs to the very top of the page, with the navbar floating on it
+   rather than sitting above it — the band is the navbar's background,
+   the way the water is everywhere else. The pill turns solid at once
+   on this page (see Navbar.tsx) so its text clears the navy. */
 .case-band--dark:first-child {
-  margin-top: var(--navbar-h);
+  margin-top: 0;
+  padding-top: calc(var(--navbar-h) + var(--space-40));
+  /* The containing block for the scroll cue, which is pinned to the
+     fold rather than to the end of the band. */
+  position: relative;
 }
 
+/* One screen, no more. The heading block sits at the top left and the
+   mockups take whatever height is left, so the first thing below the
+   fold is the lede rather than the bottom half of a placeholder. */
+@media (min-width: 768px) {
+  .case-band--dark:first-child {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding-block: calc(var(--navbar-h) + var(--space-40)) var(--space-40);
+  }
+}
+
+/* Eyebrow and headline centred over the mockups, as the SDQueue
+   frame has them. */
 .case-hero {
   display: flex;
   flex-direction: column;
@@ -70,8 +133,11 @@
   text-transform: none;
   letter-spacing: 0;
 }
+/* 34ch so the sentence lands on two lines, the way the frame has
+   it — at 24ch the same copy ran to three and pushed the picture
+   off the screen. */
 .case-hero__title {
-  max-width: 20ch;
+  max-width: 34ch;
   color: var(--on-image-text);
 }
 /* Italic in the same white, not the accent — the hero already carries
@@ -91,11 +157,118 @@
   align-items: end;
   gap: var(--space-8);
   width: 100%;
-  margin-top: var(--space-48);
+  margin-top: var(--space-32);
+  align-self: center;
 }
 .case-hero__mockups[data-count='5'] {
   grid-template-columns: repeat(2, 1fr);
 }
+/* One file already holding all three phones — it is the picture, so
+   it takes the column rather than a third of a row. */
+.case-hero__mockups[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+/* Centred by margin, not by justify-items: the picture inside is an
+   absolutely-positioned fill, so a shrink-to-fit track has nothing
+   to measure and collapses the tile to zero. */
+.case-hero__mockups[data-count='1'] .image-tile {
+  max-width: min(560px, 100%);
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  /* Width-led, off the frame: the picture is 611 of the 1440 the
+     frame is drawn at, so it keeps that share and the band grows to
+     hold it. It was height-led before, which pinned it to the window
+     rather than the design and kept it small — the band is allowed
+     to run past one screen, which is what min-height: 100svh rather
+     than height already allows. */
+  .case-hero__mockups[data-count='1'] .image-tile {
+    max-width: min(611px, 100%);
+  }
+}
+/* ── The scroll cue ───────────────────────────────────────────────
+   Pinned to the fold, left-aligned with the reading container. The
+   band is the containing block, and the cue is a full-width row with
+   the container's measure, so the chevron lands on the container's
+   own left edge without a magic number.
+
+   Hidden where the band is not a full screen — below 768 it is a
+   short band and the next section is already visible. */
+.case-hero__cue {
+  display: none;
+  position: absolute;
+  top: calc(100svh - 104px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(var(--w-reading), 100% - var(--page-pad) * 2);
+}
+.case-hero__cue-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--on-image-text-2);
+}
+@media (min-width: 768px) {
+  .case-hero__cue {
+    display: block;
+  }
+}
+
+/* ── The chips beside the picture ─────────────────────────────────
+   Two white pills outside the picture, one high on the left and one
+   low on the right, at the offsets the frame gives them. They are
+   placed against the picture rather than the band, so they keep
+   their relationship to it at any width, and they are allowed to
+   hang outside the reading container — which is where the frame
+   puts them.
+
+   Below 900 there is no room either side, so they go. The numbers
+   are all repeated in the result section further down, so nothing
+   is lost on a phone. */
+.case-hero__stage {
+  position: relative;
+  width: 100%;
+  margin-top: var(--space-32);
+}
+.case-hero__stage .case-hero__mockups {
+  margin-top: 0;
+}
+/* Glass, not a white card: they float on the picture the way the
+   frosted tiles do on the old site's hero. The fill, blur and edge
+   light all come from .glass--card — only the shape and the text
+   colour are set here. */
+.case-hero__chip {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  padding: var(--space-12) var(--space-16);
+  text-align: left;
+  white-space: nowrap;
+}
+.case-hero__chip-value {
+  margin: 0;
+  color: var(--on-image-text);
+}
+.case-hero__chip-label {
+  margin: var(--space-4) 0 0;
+  color: var(--on-image-text-2);
+}
+@media (min-width: 900px) {
+  .case-hero__chip {
+    display: block;
+  }
+  /* The side is set on the element, not counted in CSS: the chips
+     share the stage with the picture's own wrapper, so nth-of-type
+     counts that too and put the first chip on the wrong side. */
+  .case-hero__chip[data-side='left'] {
+    right: calc(50% + 250px);
+  }
+  .case-hero__chip[data-side='right'] {
+    left: calc(50% + 250px);
+  }
+}
+
 /* At a third of a phone's width there is no room for the slot name
    under the icon. The tile keeps it as its aria-label. */
 @media (max-width: 767px) {
@@ -108,9 +281,31 @@
   }
 }
 @media (min-width: 768px) {
+  /* One cluster rather than three separate pictures: the middle
+     screen is taller and in front, the outer two sit lower and tuck
+     behind it. Same bottom line for all three. */
   .case-hero__mockups[data-count='3'] {
     grid-template-columns: 1fr 1.28fr 1fr;
-    gap: var(--space-12);
+    gap: 0;
+    /* The tiles carry their own aspect-ratio, so height follows from
+       width: the middle 9:16 screen is 0.69 x the cluster. Capping
+       the width in svh is what keeps the whole band on one screen. */
+    max-width: min(920px, 72svh);
+    margin-inline: auto;
+  }
+  .case-hero__mockups[data-count='3'] > * {
+    transform: translateY(6%);
+  }
+  .case-hero__mockups[data-count='3'] > :nth-child(2) {
+    position: relative;
+    z-index: 1;
+    transform: none;
+  }
+  .case-hero__mockups[data-count='3'] > :nth-child(1) {
+    margin-right: -12%;
+  }
+  .case-hero__mockups[data-count='3'] > :nth-child(3) {
+    margin-left: -12%;
   }
   .case-hero__mockups[data-count='5'] {
     grid-template-columns: repeat(5, 1fr);
@@ -120,8 +315,11 @@
 
 /* ── Lede ────────────────────────────────────────────────────────── */
 
+/* No measure of its own — it fills the reading container, which is
+   the measure. 896 of 32px serif is about 56 characters a line,
+   inside what a lede is for. An extra cap on top of the container
+   only left a ragged gap down the right. */
 .case-lede {
-  max-width: 34ch;
   color: var(--text-primary);
 }
 /* Italic in the body colour, not the accent — the same choice the
@@ -130,12 +328,6 @@
 .case-lede em {
   font-style: italic;
 }
-@media (min-width: 768px) {
-  .case-lede {
-    max-width: 46ch;
-  }
-}
-
 /* ── Meta row ────────────────────────────────────────────────────── */
 
 .case-meta {
@@ -147,13 +339,30 @@
   border-block: 1px solid var(--border-subtle);
 }
 @media (min-width: 768px) {
+  /* One row, however many facts there are: auto-flow column, so a
+     page with three and a page with four both read across. */
   .case-meta {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
   }
 }
 .case-meta__label {
   color: var(--text-tertiary);
   margin-bottom: var(--space-8);
+}
+/* Status is the one fact that is a state rather than a label, so it
+   carries the site's success colour. --status-success-text, not
+   --status-success: the first is the one tuned for text contrast. */
+.case-meta__item[data-meta='status'] .case-meta__value {
+  color: var(--status-success-text);
+}
+/* The quieter second line: "5 days" under "2025". Its own line, so
+   the year stays the thing you read first. */
+.case-meta__note {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--text-tertiary);
 }
 .case-meta__value {
   margin: 0;
@@ -169,12 +378,12 @@
    One column on a phone, heading first. */
 .case-section {
   display: grid;
-  gap: var(--space-24);
+  gap: var(--space-20);
 }
 @media (min-width: 1024px) {
   .case-section {
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-64);
+    gap: var(--space-48);
     align-items: start;
   }
 }
@@ -199,9 +408,13 @@
   color: var(--text-secondary);
 }
 
-/* A section that is only a heading — the dark "From tokens to
-   components" band — centres instead of splitting. */
-.case-section:not(:has(.case-section__body)) {
+/* A section that is only a heading centres instead of splitting —
+   but only on a dark band, where it is a full-bleed title card
+   ("From tokens to components"). On a light band a lone heading is
+   introducing the row underneath it ("What I learned", "Process"),
+   and a centred heading over a left-aligned row of four reads as a
+   mistake. */
+.case-band--dark .case-section:not(:has(.case-section__body)) {
   justify-items: center;
   text-align: center;
 }
@@ -310,6 +523,12 @@
     grid-template-columns: repeat(2, 1fr);
   }
   .case-cards--groups[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  /* Five across would give each card 160px in the reading container,
+     which is narrower than its own padding plus a word. Three and
+     two reads better than two, two and one. */
+  .case-cards--groups[data-count='5'] {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -507,8 +726,11 @@
   color: var(--text-primary);
 }
 @media (min-width: 768px) {
+  /* 44ch of 44px serif measures 1024px, which would break back out
+     of the 896 container — min() keeps whichever is smaller, so the
+     ch cap decides on narrow screens and the container on wide. */
   .case-statement {
-    max-width: 44ch;
+    max-width: min(44ch, var(--w-reading));
   }
 }
 .case-statement em {
@@ -577,7 +799,10 @@
 /* ── Foot of the page ────────────────────────────────────────────── */
 
 /* More projects and the contact card keep the site's own background,
-   so the last band does not run into them. */
-.case-foot {
-  padding-bottom: var(--space-40);
-}
+   so the last band does not run into them.
+
+   No padding-bottom here. .page already carries 40px under every
+   page, and a second 40 on this wrap stacked on top of it — the
+   contact card sat 80px off the footer on a case study against 40
+   on /work and /about. The class stays as the wrap for this block;
+   the space below the page belongs to the page shell alone. */

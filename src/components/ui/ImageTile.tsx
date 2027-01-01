@@ -16,6 +16,18 @@ export type ImageTileProps = {
    * slot name.
    */
   src?: string;
+  /**
+   * The file is a cut-out on transparency — device frames with
+   * nothing behind them. Drawn with no card, no border and no crop,
+   * so whatever the tile sits on shows through.
+   */
+  bare?: boolean;
+  /**
+   * The `sizes` hint for the real file. The default is the About
+   * journey track, which is where most of these live; a full-width
+   * case-study panel has to say so or it is served a 248px file.
+   */
+  sizes?: string;
   className?: string;
 };
 
@@ -30,22 +42,21 @@ export default function ImageTile({
   ratio = '4 / 3',
   caption,
   src,
+  bare = false,
+  sizes = '(max-width: 767px) 300px, 248px',
   className = '',
 }: ImageTileProps) {
   const tile = src ? (
     <div
-      className={`image-tile image-tile--photo ${caption ? '' : className}`.trim()}
+      className={`image-tile image-tile--photo${bare ? ' image-tile--bare' : ''} ${
+        caption ? '' : className
+      }`.trim()}
       style={{ aspectRatio: ratio }}
     >
       {/* fill, because the frame's height comes from aspect-ratio, not
-          from the file. sizes matches the journey track: one 300px
-          column on phones, 248 in the four-up desktop row. */}
-      <NextImage
-        src={src}
-        alt={label}
-        fill
-        sizes="(max-width: 767px) 300px, 248px"
-      />
+          from the file. The default sizes matches the journey track:
+          one 300px column on phones, 248 in the four-up desktop row. */}
+      <NextImage src={src} alt={label} fill sizes={sizes} />
     </div>
   ) : (
     <div

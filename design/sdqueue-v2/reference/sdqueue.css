@@ -1,0 +1,39 @@
+/* SDQueue+ reference. Content is 896 px wide (the reading container).
+   In the real project, use the existing tokens and t-* text classes. */
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-opsz-normal.woff2);font-weight:200 900}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-opsz-italic.woff2);font-weight:200 900;font-style:italic}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000}
+:root{--w-reading:896px;--pad:20px;--bg-default:#F7F9FD;--surface-1:#fff;--surface-2:#EAF0F9;--band-dark:#0D1A33;--text-primary:#0D1A33;--text-secondary:#3D4A66;--text-tertiary:#566381;--accent-default:#B8325F;--border-default:rgba(13,26,51,.12);--border-strong:rgba(13,26,51,.2);--on-image-text:#fff;--on-image-text-2:rgba(255,255,255,.8);--status-success-text:#1B7058;--tracker-blue:#B9D0F0;--serif:"Source Serif 4",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{background:var(--bg-default);color:var(--text-primary);font:400 16px/27px var(--sans)}img{display:block;max-width:100%}em{font-style:italic}
+.wrap{width:100%;max-width:calc(var(--w-reading) + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
+.band{padding-block:56px}.stack{display:grid;gap:32px}.tint{background:var(--surface-2)}.dark{background:var(--band-dark);color:var(--on-image-text)}
+h2{font:400 clamp(26px,2.5vw + 16px,36px)/1.2 var(--serif);letter-spacing:-.02em}h3{font:700 18px/22px var(--sans)}p{color:var(--text-secondary)}.dark p{color:var(--on-image-text-2)}
+.eyebrow{font:700 14px/24px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--text-tertiary)}.rose{color:var(--accent-default)}
+.sec-head{display:grid;gap:16px}
+/* hero: plain navy, phones cropped by the bottom edge */
+.hero{background:var(--band-dark);text-align:center;padding:112px var(--pad) 0;overflow:hidden}
+.hero__eyebrow{font:500 15px/25px var(--sans);color:var(--on-image-text-2)}.hero h1{max-width:900px;margin:12px auto 0;color:#fff;font:400 clamp(32px,4vw,56px)/1.18 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.hero__stage{position:relative;width:100%;max-width:var(--w-reading);height:min(112vw,460px);margin:32px auto 0;overflow:hidden}.hero__stage>img{width:min(92%,540px);margin-inline:auto}
+.chip{position:absolute;display:grid;gap:2px;padding:12px 16px;border-radius:16px;background:var(--surface-1);border:1px solid var(--border-default);text-align:left}.chip b{font:700 20px/24px var(--sans);color:var(--text-primary)}.chip span{font-size:14px;line-height:21px;color:var(--text-secondary)}.chip--l{left:0;top:38%}.chip--r{right:0;top:62%}
+.lede{font:400 clamp(22px,2.6vw,30px)/1.32 var(--serif);letter-spacing:-.01em;color:var(--text-primary)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--border-default)}.facts dt{font:600 12px/19px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:6px}.facts dd{font:600 14px/20px var(--sans);margin:0}.facts small{display:block;font:400 14px/20px var(--sans);color:var(--text-tertiary)}.facts div:last-child dd{color:var(--status-success-text)}
+.intro{padding-bottom:32px}.overview{padding-top:32px}.wide{width:100%;aspect-ratio:1120/489;object-fit:cover;border-radius:20px}
+.two,.problems,.steps,.stats,.quotes,.lessons{display:grid;gap:16px}
+.card{padding:24px 28px;border-radius:20px;background:var(--surface-1);border:1px solid var(--border-default)}.card p{margin-top:6px}
+.problem{display:flex;flex-direction:column;padding:22px;border-radius:20px;background:var(--surface-1);border:1px solid var(--border-default)}.problem__top{display:flex;justify-content:space-between;margin-bottom:28px}.icon{width:40px;height:40px;fill:var(--accent-default)}.problem p,.step p{margin-top:6px}
+.step{padding-top:20px;border-top:1px solid var(--border-strong)}.step h3{margin-top:10px}
+/* split: text above a small picture on one side, one big picture on the other */
+.split{display:grid;gap:20px}.split__text{display:grid;gap:12px;align-content:start}.split img{width:100%;object-fit:cover}.split__small{aspect-ratio:352/338;border-radius:20px}.split__main{aspect-ratio:744/700;border-radius:24px;order:-1}.split__text{order:-2}
+/* tracker: text and picture share one blue, so there is no line between them */
+.tracker{background:var(--tracker-blue);text-align:center;padding-top:72px}.tracker .wrap{display:grid;gap:8px;padding-bottom:32px}.tracker .eyebrow,.tracker p{color:var(--text-primary)}.tracker h2{font-size:clamp(28px,4vw,48px)}.tracker img{width:100%;aspect-ratio:1440/582;object-fit:cover}
+.video{position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:24px;background:#22365C;cursor:pointer}.video__play{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:var(--accent-default)}.video svg{fill:#fff}
+.stat{padding:28px;border-radius:24px;background:var(--surface-1);border:1px solid var(--border-default)}.stat b{display:block;font:400 48px/56px var(--serif);letter-spacing:-.02em}.stat span{color:var(--text-secondary)}
+.quotes{gap:32px;margin-top:8px}.quotes blockquote{font:500 22px/28px var(--serif);letter-spacing:-.015em}.quotes figure{margin:0}.quotes figcaption{margin-top:12px;font-size:14px;line-height:24px;color:var(--text-tertiary)}
+.lessons{gap:32px}.lessons p{margin-top:8px}.learned{padding-bottom:40px}
+@media(min-width:600px) and (max-width:899px){.problems,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:599px){.chip--l{top:4%;left:0}.chip--r{top:72%}.chip{padding:10px 12px}}
+@media(min-width:768px){:root{--pad:32px}.band{padding-block:72px}.two{grid-template-columns:1fr 1fr}.stats,.quotes,.lessons{grid-template-columns:repeat(3,1fr)}.facts{grid-template-columns:repeat(4,1fr)}.sec-head{grid-template-columns:1.15fr 1fr;gap:40px}.sec-head>p{padding-top:6px}
+.split{grid-template-columns:280fr 592fr;grid-template-rows:auto 1fr;column-gap:24px;row-gap:0;padding-block:0}.split__text{grid-area:1/1;order:0}.split__small{grid-area:2/1;align-self:end;order:0}.split__main{grid-area:1/2/3/3;order:0}
+.split.flip{grid-template-columns:592fr 280fr}.flip .split__text{grid-area:1/2}.flip .split__small{grid-area:2/2}.flip .split__main{grid-area:1/1/3/2}.split h2{font-size:clamp(26px,3vw,34px)}}
+@media(min-width:900px){.problems,.steps{grid-template-columns:repeat(4,1fr)}}
+.nb{white-space:nowrap}

@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
-import {
-  ArrowUpRight,
-  CaretDoubleDown,
-  Image as ImageIcon,
-} from '@phosphor-icons/react/dist/ssr';
+import { CaretDoubleDown, Image as ImageIcon } from '@phosphor-icons/react/dist/ssr';
 import WaterBackground from '@/components/identity/WaterBackground';
 import Button from '@/components/ui/Button';
 import StatusPill from '@/components/ui/StatusPill';
 import ImageTile from '@/components/ui/ImageTile';
 import ContactCard from '@/components/ui/ContactCard';
 import Reveal from '@/components/motion/Reveal';
+import SnapToCards from '@/components/motion/SnapToCards';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
 import ProgressIndicator from '@/components/showcase/ProgressIndicator';
 import AllProjectsButton from '@/components/showcase/AllProjectsButton';
@@ -57,11 +54,14 @@ const FEATURED = [
   },
 ];
 
-/** The inline picture chip inside the headline. One, beside the name —
- *  the two further down the sentence are gone. */
-function Chip({ label }: { label: string }) {
+/** The inline picture chips inside the headline. */
+function Chip({ size, label }: { size: 'a' | 'b' | 'c'; label: string }) {
   return (
-    <span className="hero__chip" role="img" aria-label={`Placeholder: ${label}`}>
+    <span
+      className={`hero__chip hero__chip--${size}`}
+      role="img"
+      aria-label={`Placeholder: ${label}`}
+    >
       <ImageIcon size={20} aria-hidden />
     </span>
   );
@@ -72,6 +72,7 @@ export default function HomePage() {
     <>
       {/* One canvas behind the whole page. Never inside the contact card. */}
       <WaterBackground fixed />
+      <SnapToCards cards=".home__featured" />
 
       {/* The hero tips away and the first project stands up, both tied
           to the scrollbar. Renders nothing. */}
@@ -81,13 +82,15 @@ export default function HomePage() {
           <h1 id="hero-heading" className="hero__sentence t-display-home">
             <span className="hero__line">
               <span>Hi, I&rsquo;m</span>
-              <Chip label="photo of you" />
+              <Chip size="a" label="photo of you" />
               <em>Worapit M.</em>
             </span>
             <span className="hero__line">
               <span>I turn complex workflows</span>
+              <Chip size="b" label="a film you love" />
             </span>
             <span className="hero__line">
+              <Chip size="c" label="a film you love" />
               <span>into products that feel natural,</span>
             </span>
           </h1>
@@ -97,13 +100,10 @@ export default function HomePage() {
               <CaretDoubleDown size={18} aria-hidden className="btn__bob" />
               Explore my work
             </Button>
-            <Button href="/resume-print" external variant="outline" size="lg">
-              Resume
-              <ArrowUpRight size={16} aria-hidden />
-            </Button>
-            {/* Sits with the buttons rather than above them, so the
-                row reads as one line: act, act, and the standing
-                invitation behind both. */}
+            {/* Sits beside the button rather than above it, so the
+                row reads as one line: the thing to do, and the
+                standing invitation behind it. Resume is in the
+                navbar, which is on screen the whole way down. */}
             <StatusPill surface="bare" className="hero__status">
               Open to new opportunities
             </StatusPill>

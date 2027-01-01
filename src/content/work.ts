@@ -17,9 +17,9 @@ export const WORK_PAGE = {
 /**
  * Six cards, three per row.
  *
- * SDQueue shows the arrow, matching the Figma frame, but has no href
- * yet so the card is not clickable. Add `href` here the moment you
- * have a URL and it becomes a normal card — nothing else to change.
+ * Every card that shows an arrow now has a page behind it. Add `href`
+ * here the moment a project has one and the card becomes clickable —
+ * nothing else to change.
  */
 export const WORK_PROJECTS: ProjectCardProps[] = [
   /* `year` draws the calendar badge top-right. The two coming-soon
@@ -43,7 +43,12 @@ export const WORK_PROJECTS: ProjectCardProps[] = [
     href: '/work/credit-package',
     year: '2026',
   },
-  { title: 'SDQueue', client: 'Student Development Unit, CMU', showArrow: true, year: '2024' },
+  {
+    title: 'SDQueue',
+    client: 'Student Development Unit, CMU',
+    href: '/work/sdqueue',
+    year: '2024',
+  },
   { title: 'AI Search', client: 'Livinginsider', comingSoon: true },
   { title: 'Property Detail', client: 'Livinginsider', comingSoon: true },
 ];

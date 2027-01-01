@@ -28,15 +28,28 @@ export default function Navbar() {
      water is there for. Pages with no hero get it almost at once,
      since their content starts right under the bar. */
   const [solid, setSolid] = useState(false);
+  /* The logo sits bare, outside the pill, so on a page whose first
+     band is navy it would be navy on navy. True while the bar is
+     still over that band. */
+  const [onDark, setOnDark] = useState(false);
   useEffect(() => {
     let queued = false;
     const measure = () => {
       queued = false;
-      const hero = document.querySelector('.hero');
-      const threshold = hero
-        ? hero.getBoundingClientRect().height - 96
-        : 8;
-      setSolid(window.scrollY > threshold);
+      // A case study's opening band is a hero too — one full screen
+      // of picture — so the pill stays bare across it and takes its
+      // glass at the same moment it would on Home. Pages with
+      // neither have content right under the bar, so 8px of scroll
+      // is enough.
+      const dark = document.querySelector('.case-band--dark:first-child');
+      const hero = document.querySelector('.hero') ?? dark;
+      const threshold = hero ? hero.getBoundingClientRect().height - 96 : 8;
+      const past = window.scrollY > threshold;
+
+      setSolid(past);
+      // Same measurement, so the bare pill and its light text always
+      // turn over together — a glass pill never carries white text.
+      setOnDark(!!dark && !past);
     };
     const onScroll = () => {
       if (queued) return;
@@ -52,8 +65,9 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+  // Exact match only. A case study is its own page, not /work, so
+  // the Work link carries no underline once you are inside one.
+  const isActive = (href: string) => pathname === href;
 
   const close = () => setOpen(false);
 
@@ -75,7 +89,7 @@ export default function Navbar() {
 
 
   return (
-    <header className="nav">
+    <header className={`nav${onDark ? ' nav--on-dark' : ''}`}>
       <div className="nav__inner">
         <Link href="/" className="nav__logo" aria-label="w0rapit — home">
           <Logo />

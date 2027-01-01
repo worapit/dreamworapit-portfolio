@@ -11,6 +11,10 @@ export const CREDIT_PACKAGE: CaseStudy = {
   title: 'Credit & Package',
   description:
     'Designing a credit purchase experience that fits each user group, helping users understand the value of each package and decide to post more easily.',
+  /* The ScoreOBE+ hero you sent, sampled on a 7 × 7 grid: slate blue
+     in the bottom-left corner, sand across the top right, over a
+     grey that is neither. Note the contrast — see CONTENT-TODO.md. */
+  heroTint: { warm: '#9B8976', cool: '#58647D', base: '#8A8C92' },
   blocks: [
     {
       kind: 'hero',
@@ -28,12 +32,12 @@ export const CREDIT_PACKAGE: CaseStudy = {
     },
     {
       kind: 'meta',
+      // Four, so the row reads as two lines of two.
       items: [
         { label: 'My role', value: 'UX/UI Designer' },
         { label: 'Team', value: 'Senior UX/UI Designer\nDevelopers' },
-        { label: 'Timeline', value: '5 days · 2025' },
-        { label: 'Platforms', value: 'Web and mobile' },
-        { label: 'Tools', value: 'Figma' },
+        { label: 'Timeline', value: '2025', note: '5 days' },
+        { label: 'Status', value: 'In production' },
       ],
     },
     {
@@ -176,7 +180,11 @@ export const CREDIT_PACKAGE: CaseStudy = {
     {
       kind: 'section',
       eyebrow: 'Outcome & reflection',
-      heading: 'What we shipped, *and what I learned*.',
+      /* Was "What we shipped, and what I learned." — the frame's own
+         words, changed on your say-so so no case study leads with
+         "what I learned" any more. The body below is untouched; it
+         still opens on that phrase. See CONTENT-TODO.md. */
+      heading: 'What we shipped, *and what it changed*.',
       body: [
         'The new credit purchase and package selection flow helps users understand the differences between packages, the costs, and the terms before they decide.',
         "What I learned: designing for business goals doesn’t always mean pushing users to spend more. It means understanding how each group sees value, then helping them decide with confidence.",

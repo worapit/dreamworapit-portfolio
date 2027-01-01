@@ -21,6 +21,10 @@ export type Tile = {
   /** CSS aspect-ratio, e.g. '4 / 3'. */
   ratio?: string;
   src?: string;
+  /** A cut-out on a transparent background — phones with nothing
+   *  behind them. Drawn with no card, no border and no crop, so the
+   *  band's own colour shows through. */
+  bare?: boolean;
 };
 
 /**
@@ -37,14 +41,41 @@ export type Card = {
 };
 
 export type Block =
-  /** The dark opening band: eyebrow, serif heading, a row of mockups. */
-  | { kind: 'hero'; eyebrow: string; heading: string; mockups: Tile[] }
+  /** The dark opening band: eyebrow, serif heading, a row of mockups,
+   *  and any number of small figures floating beside them. */
+  | {
+      kind: 'hero';
+      eyebrow: string;
+      heading: string;
+      mockups: Tile[];
+      /** White pills that sit left and right of the picture, odd ones
+       *  on the left and even on the right, top to bottom. A bracketed
+       *  value drops the whole chip. */
+      chips?: { value: string; label: string }[];
+    }
   /** The one-sentence summary under the hero. */
   | { kind: 'lede'; text: string }
   /** Role / team / timeline / platform, between two rules. */
-  | { kind: 'meta'; items: { label: string; value: string }[] }
+  /** `note` is a quieter second line under the value — the duration
+   *  under a timeline's year. Bracketed notes are dropped like any
+   *  other unfinished text. */
+  | { kind: 'meta'; items: { label: string; value: string; note?: string }[] }
   /** Eyebrow and serif heading left, paragraphs right. Opens a band. */
-  | { kind: 'section'; eyebrow?: string; heading: string; body?: string[]; tone?: Tone }
+  | {
+      kind: 'section';
+      eyebrow?: string;
+      heading: string;
+      body?: string[];
+      tone?: Tone;
+      /**
+       * What the index rail down the right calls this section.
+       * Omitted it uses the eyebrow, or the heading. `false` keeps
+       * the section off the rail entirely — which is how a run of
+       * numbered sections becomes one bar: the first names the run,
+       * the rest opt out.
+       */
+      rail?: string | false;
+    }
   /** One rounded panel split into columns by hairlines, a note at the
       foot of each. The "who this is for" row. */
   | { kind: 'tiles'; items: Tile[]; notes?: { label: string; text: string }[] }
@@ -71,8 +102,40 @@ export type CaseStudy = {
   /** Browser tab and search result. */
   title: string;
   description: string;
+  /**
+   * The opening band's colour, so every project opens on the same
+   * gradient in its own palette: `warm` rises from the top right,
+   * `cool` from the bottom left, and `base` is what they sit on.
+   *
+   * `base` matters as much as the glows. Left out it is the site's
+   * navy, which reads as blue however warm the glows are — a project
+   * whose colour is not blue has to say so here.
+   *
+   * Pick all three dark. White sits on this band.
+   */
+  heroTint?: { warm: string; cool: string; base?: string };
   blocks: Block[];
 };
 
 /** Unfinished copy the renderer must not print. */
 export const isTodo = (value: string) => value.trim().startsWith('[');
+
+/** Strips the *emphasis* marks, leaving the words. */
+export const plain = (text: string) => text.replace(/\*/g, '');
+
+/** The anchor a section block is given, derived from its own words so
+ *  it stays stable as long as the heading does. */
+export const sectionId = (block: Extract<Block, { kind: 'section' }>) =>
+  'sec-' +
+  plain(block.eyebrow ?? block.heading)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** Every section on the page, for the index rail down the right —
+ *  minus the ones that opted out with `rail: false`. */
+export const sectionsOf = (study: CaseStudy) =>
+  study.blocks
+    .filter((b): b is Extract<Block, { kind: 'section' }> => b.kind === 'section')
+    .filter((b) => b.rail !== false)
+    .map((b) => ({ id: sectionId(b), label: plain(b.rail || b.eyebrow || b.heading) }));

@@ -55,28 +55,37 @@ export default function ProgressIndicator({
     );
     elements.forEach((el) => io.observe(el));
 
-    // A second, full-viewport observer decides whether the indicator
-    // belongs on screen at all. Kept separate from the one above so
-    // the "which section" margins stay independent of the "is any of
-    // this on screen" question.
-    let presence: IntersectionObserver | undefined;
-    if (autoHide) {
-      const onScreen = new Set<Element>();
-      presence = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) =>
-            e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)
-          );
-          setShown(onScreen.size > 0);
-        },
-        { threshold: 0 }
+    // Whether the indicator belongs on screen at all is a different
+    // question: is the viewport anywhere inside the run of sections,
+    // from the top of the first to the bottom of the last? Not "is
+    // any one section visible" — that blinks the rail out over every
+    // untracked block in between. So it is down over the hero, up
+    // through the body, and down again over More projects and the
+    // contact card.
+    //
+    // A scroll listener, not an observer: IntersectionObserver only
+    // fires when an element's intersecting flag flips, so dragging
+    // the scrollbar from the hero straight into the body left the
+    // rail stuck hidden — both ends read "not intersecting" before
+    // and after, so nothing fired.
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    const check = () =>
+      setShown(
+        first.getBoundingClientRect().top < window.innerHeight &&
+          last.getBoundingClientRect().bottom > 0
       );
-      elements.forEach((el) => presence?.observe(el));
+
+    if (autoHide) {
+      check();
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
     }
 
     return () => {
       io.disconnect();
-      presence?.disconnect();
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
     };
   }, [sections, autoHide]);
 
@@ -107,8 +116,12 @@ export default function ProgressIndicator({
                 className="progress__btn"
                 onClick={() => go(id)}
                 aria-current={current}
-                aria-label={label}
               >
+                {/* The name of the section this bar stands for. Held
+                    at opacity 0 until you point at it or tab to it —
+                    still in the accessibility tree, so it is also what
+                    names the button. No second copy needed. */}
+                <span className="progress__label t-label-overline">{label}</span>
                 <span className="progress__bar" />
               </button>
             </li>

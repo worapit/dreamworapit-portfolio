@@ -312,9 +312,48 @@
   transform: translateY(-38px) scale(0.3);
 }
 
-.bubble--open .bubble__arrow {
+/* Over a project card the arrow gives way to the pill; over anything
+   else clickable it gives way to the hand below. Same glass either
+   way — the pointer never becomes the operating system's own. */
+.bubble--open .bubble__arrow,
+.bubble--action .bubble__arrow {
   opacity: 0;
   transform: translate(8px, 10px) scale(0.5);
+}
+
+/* The hand: the same fill, rim and mask trick as the arrow, so the
+   two read as one object changing shape rather than two icons
+   swapping places.
+
+   One finger and a mitten, not four fingers — at 26px the knuckles
+   of a literal hand close into a blob. The fingertip is at (12, 2.2)
+   of the 24 grid where the arrow's tip was at (4, 2), so this one
+   shifts straight down instead of down and across. */
+.bubble__hand {
+  grid-area: 1 / 1;
+  width: 26px;
+  height: 26px;
+  --hand: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M11.2 2.2c1 0 1.8.8 1.8 1.8v6.2c.4-.5 1-.8 1.7-.8 1 0 1.9.6 2.2 1.5.4-.3.9-.5 1.4-.5 1.2 0 2.2 1 2.2 2.2v2.9c0 3.6-2.9 6.5-6.5 6.5h-1c-2.1 0-4.1-1-5.3-2.8l-3.1-4.4c-.6-.8-.4-1.9.4-2.5.8-.6 1.9-.4 2.5.4l.9 1.2V4c0-1 .8-1.8 1.8-1.8z' fill='%23000' stroke='%23000' stroke-width='1.1' stroke-linejoin='round'/></svg>");
+  -webkit-mask-image: var(--hand);
+  mask-image: var(--hand);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  background:
+    radial-gradient(circle at 34% 20%, #ffffffeb 0%, #ffffff5c 28%, #ffffff17 50%),
+    radial-gradient(circle at 58% 76%, var(--glow-blue) 0%, #ffffff0d 68%);
+  filter: drop-shadow(0 0 0.5px #ffffffe6) drop-shadow(0 1px 0.5px #ffffffb3)
+    drop-shadow(0 2px 5px #0d1a3359);
+  opacity: 0;
+  transform: translate(1px, 10px) scale(0.6);
+  transition:
+    opacity var(--dur-fast) var(--ease-std),
+    transform var(--dur-slow) var(--ease-out);
+}
+.bubble--action .bubble__hand {
+  opacity: 1;
+  transform: translate(1px, 10px) scale(1);
 }
 .bubble--open .bubble__pill {
   opacity: 1;

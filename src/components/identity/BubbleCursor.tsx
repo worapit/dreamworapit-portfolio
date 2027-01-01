@@ -12,6 +12,12 @@ const LABELS: Array<[selector: string, label: string]> = [
   ['a.pcard, .pcard--interactive', 'View project'],
 ];
 
+/** Everything else that does something on a click. Over these the
+ *  glass arrow becomes a glass hand — same cursor, second shape. The
+ *  system's own pointer never appears; the page hides it. */
+const ACTION =
+  'a, button, [role="button"], label, summary, select, [tabindex]:not([tabindex="-1"])';
+
 /**
  * The pointer, cast in glass, and a pill reading "View project" that
  * swells up in its place over a project card.
@@ -67,6 +73,7 @@ export default function BubbleCursor() {
       const hit = t?.closest ? LABELS.find(([sel]) => t.closest(sel)) : undefined;
       labelEl.textContent = hit ? hit[1] : '';
       el.classList.toggle('bubble--open', Boolean(hit));
+      el.classList.toggle('bubble--action', !hit && Boolean(t?.closest?.(ACTION)));
     };
 
     // Off the window entirely, so it does not sit frozen at the edge.
@@ -93,6 +100,7 @@ export default function BubbleCursor() {
   return (
     <div className="bubble" ref={ref} aria-hidden="true">
       <span className="bubble__arrow" />
+      <span className="bubble__hand" />
       <span className="bubble__pill">
         <span className="bubble__label" ref={labelRef} />
       </span>

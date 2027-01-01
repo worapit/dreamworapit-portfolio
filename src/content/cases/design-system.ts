@@ -12,6 +12,10 @@ export const DESIGN_SYSTEM: CaseStudy = {
   title: 'Design System',
   description:
     "Building a scalable design system to make product development faster and more consistent across Livinginsider’s web and mobile surfaces.",
+  /* Blue and green, as you asked — Create/Edit Post has since moved
+     to the pixelParade palette, so these two no longer match. Say
+     the word and this one follows it. */
+  heroTint: { warm: '#2F5744', cool: '#24465E' },
   blocks: [
     {
       kind: 'hero',
@@ -32,11 +36,13 @@ export const DESIGN_SYSTEM: CaseStudy = {
     },
     {
       kind: 'meta',
+      // The same four facts, in the same order, as every other case
+      // study: role, team, timeline, status. Platform is gone — it
+      // was never on Credit & Package and the row is a format now.
       items: [
         { label: 'My role', value: 'UX/UI Designer' },
         { label: 'Team', value: '[Who you worked with]' },
-        { label: 'Timeline', value: '2025–2026' },
-        { label: 'Platform', value: '[Web / Mobile]' },
+        { label: 'Timeline', value: '2025–2026', note: '[How long]' },
         { label: 'Status', value: 'In development' },
       ],
     },

@@ -1,8 +1,11 @@
-import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import type { CSSProperties } from 'react';
+import { ArrowRight, CaretDoubleDown } from '@phosphor-icons/react/dist/ssr';
+import GlassSurface from '@/components/ui/GlassSurface';
 import ImageTile from '@/components/ui/ImageTile';
 import Reveal from '@/components/motion/Reveal';
 import {
   isTodo,
+  sectionId,
   type Block,
   type Card,
   type CaseStudy as Case,
@@ -17,7 +20,18 @@ function italic(text: string) {
   return text.split(/\*(.+?)\*/g).map((run, i) => (i % 2 ? <em key={i}>{run}</em> : run));
 }
 
-const tile = (t: Tile) => <ImageTile label={t.label} ratio={t.ratio} src={t.src} />;
+/* A case-study panel is the width of the reading container, so it
+   has to say so — the tile's default `sizes` is the About journey's
+   248px column, which would serve a thumbnail into a 896px frame. */
+const tile = (t: Tile) => (
+  <ImageTile
+    label={t.label}
+    ratio={t.ratio}
+    src={t.src}
+    bare={t.bare}
+    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 90vw, 896px"
+  />
+);
 
 /** 01, 02, 03 — the numbering on the steps and the callouts. */
 const ordinal = (i: number) => String(i + 1).padStart(2, '0');
@@ -43,22 +57,61 @@ function renderBlock(block: Block, key: number) {
     case 'hero':
       return (
         <header className="case-hero" key={key}>
-          <p className="t-label-eyebrow case-hero__eyebrow">{block.eyebrow}</p>
+          <p className="t-body-xl case-hero__eyebrow">{block.eyebrow}</p>
           <h1 className="t-display-case case-hero__title">{italic(block.heading)}</h1>
-          <Reveal className="case-hero__mockups" data-count={block.mockups.length} stagger={0.08}>
-            {block.mockups.map((m, i) => (
-              <div className="case-hero__mockup" key={i}>
-                {tile(m)}
-              </div>
-            ))}
-          </Reveal>
+          <div className="case-hero__stage">
+            <Reveal
+              className="case-hero__mockups"
+              data-count={block.mockups.length}
+              stagger={0.08}
+            >
+              {block.mockups.map((m, i) => (
+                <div className="case-hero__mockup" key={i}>
+                  {tile(m)}
+                </div>
+              ))}
+            </Reveal>
+            {/* Floating figures, left and right of the picture. A
+                bracketed value is a number that is not in yet. */}
+            {block.chips
+              ?.filter((c) => !isTodo(c.value))
+              .map((c, i) => (
+                <GlassSurface
+                  variant="card"
+                  className="case-hero__chip"
+                  /* Alternating sides, and the drop down the picture
+                     the frame gives each one. */
+                  data-side={i % 2 ? 'right' : 'left'}
+                  style={{ top: `${25 + i * 32}%` }}
+                  key={c.label}
+                >
+                  <p className="t-label-value case-hero__chip-value">{c.value}</p>
+                  <p className="t-body-default case-hero__chip-label">{c.label}</p>
+                </GlassSurface>
+              ))}
+          </div>
+
+          {/* Scroll cue, bottom left of the first screen. The picture
+              now makes the band taller than the window, so this is
+              pinned to the fold rather than to the end of the band —
+              a cue you have to scroll to reach is not a cue.
+
+              The same double chevron and the same bob as "Explore my
+              work" on the home page. Decorative: it tells a screen
+              reader nothing the page does not already say. */}
+          <p className="case-hero__cue" aria-hidden="true">
+            <span className="case-hero__cue-inner t-label-overline">
+              <CaretDoubleDown size={16} className="btn__bob" />
+              Scroll down
+            </span>
+          </p>
         </header>
       );
 
     case 'lede':
       return (
         <Reveal key={key}>
-          <p className="t-display-case case-lede">{italic(block.text)}</p>
+          <p className="t-title-project case-lede">{italic(block.text)}</p>
         </Reveal>
       );
 
@@ -68,12 +121,21 @@ function renderBlock(block: Block, key: number) {
       const items = block.items.filter((i) => !isTodo(i.value));
       if (!items.length) return null;
       return (
-        <Reveal key={key}>
+        <Reveal key={key} select=".case-meta__item" stagger={0.06}>
           <dl className="case-meta">
             {items.map((item) => (
-              <div className="case-meta__item" key={item.label}>
+              <div
+                className="case-meta__item"
+                data-meta={item.label.toLowerCase()}
+                key={item.label}
+              >
                 <dt className="t-label-overline case-meta__label">{item.label}</dt>
-                <dd className="t-label-meta case-meta__value">{item.value}</dd>
+                <dd className="t-label-meta case-meta__value">
+                  {item.value}
+                  {item.note && !isTodo(item.note) && (
+                    <span className="t-body-default case-meta__note">{item.note}</span>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -83,12 +145,12 @@ function renderBlock(block: Block, key: number) {
 
     case 'section':
       return (
-        <Reveal as="section" className="case-section" key={key}>
+        <Reveal as="section" id={sectionId(block)} className="case-section" key={key}>
           <div className="case-section__head">
             {block.eyebrow && (
               <p className="t-label-eyebrow case-section__eyebrow">{block.eyebrow}</p>
             )}
-            <h2 className="t-display-section case-section__title">{italic(block.heading)}</h2>
+            <h2 className="t-title-project case-section__title">{italic(block.heading)}</h2>
           </div>
           {block.body && (
             <div className="case-section__body">
@@ -153,7 +215,7 @@ function renderBlock(block: Block, key: number) {
                 {card.tag && <p className="t-label-overline case-card__tag">{card.tag}</p>}
                 <h3
                   className={`case-card__title ${
-                    block.layout === 'steps' ? 't-heading-section' : 't-display-subsection'
+                    block.layout === 'steps' ? 't-heading-section' : 't-title-card'
                   }`}
                 >
                   {italic(card.title)}
@@ -175,7 +237,13 @@ function renderBlock(block: Block, key: number) {
       const index = (p: Card) => block.points.indexOf(p);
 
       return (
-        <Reveal className="case-showcase" data-flank={flank || undefined} key={key}>
+        <Reveal
+          className="case-showcase"
+          select=".case-showcase__stage, .case-point"
+          stagger={0.08}
+          data-flank={flank || undefined}
+          key={key}
+        >
           {flank && <div className="case-showcase__side case-showcase__side--left">
             {left.map((p) => point(p, index(p)))}
           </div>}
@@ -283,7 +351,21 @@ function toBands(blocks: Block[]) {
 export default function CaseStudy({ study }: { study: Case }) {
   let key = 0;
   return (
-    <article className="case">
+    <article
+      className="case"
+      /* The opening band's two glows. Inline because they belong to
+         the project, not to the stylesheet — a new case study is a
+         new file in content/cases and nothing else. */
+      style={
+        study.heroTint
+          ? ({
+              '--hero-warm': study.heroTint.warm,
+              '--hero-cool': study.heroTint.cool,
+              ...(study.heroTint.base ? { '--hero-base': study.heroTint.base } : {}),
+            } as CSSProperties)
+          : undefined
+      }
+    >
       {toBands(study.blocks).map((band, i) => (
         <div className={`case-band case-band--${band.tone}`} key={i}>
           <div className="wrap case-band__inner">

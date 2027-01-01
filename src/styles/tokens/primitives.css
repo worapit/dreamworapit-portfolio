@@ -53,16 +53,15 @@
   --white: #FFFFFF;
 
   /* green — success messages, and the "open to new opportunities"
-     status dot. Neon spring green: the whole family sits at hue 151,
-     fully saturated, so the dot, the dark label and the light label
-     are three steps of one colour rather than three greens.
-     Mirror them in Figma. */
+     status dot. Light mode sits at hue 154, ~69% saturation: the
+     softer emerald sampled from the reference pill, not the old neon
+     hue 151. Mirror them in Figma. */
   --green-300: #4AFFA8;   /* 13.3:1 on navy-950 — dark dot AND label */
-  /* 2.8:1 on the page. #00E676 sat here briefly and was too pale to
-     see against white — this is the deeper neon, visible next to the
-     label without leaving the hue. Still a dot colour, not a text
-     one: light-mode text uses --status-success-text. */
-  --green-700: #00B25C;
+  /* The reference pill's own fill, sampled at its midpoint (it runs
+     #2DCB81 to #1DC181 top to bottom). 2.2:1 on white — a dot and
+     fill colour, never text. Light-mode text uses
+     --status-success-text, which walks the same hue down to AA. */
+  --green-700: #25C681;
 
   /* amber — warning messages only */
   --amber-300: #FFD966;
@@ -84,6 +83,15 @@
   --section-gap:  120px;
   --content-w:    1120px;
   --navbar-h:     64px;
+
+  /* ── Container scale ──
+     Four widths, nothing else. Each is the width of the CONTENT, not
+     of the box: .wrap adds the page margin on top, so a container
+     hits its number at wide viewports and the margin only bites once
+     the screen is narrower. */
+  --w-wide:       1280px;  /* Tailwind max-w-7xl  — widest media     */
+  --w-content:    1120px;  /* the page grid                          */
+  --w-reading:     896px;  /* Tailwind max-w-4xl  — text blocks      */
 
   /* Side padding per breakpoint — DESIGN.md RESPONSIVE.
      The desktop value is the page margin; tablet and phone are the

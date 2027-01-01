@@ -3,7 +3,7 @@ import WaterBackground from '@/components/identity/WaterBackground';
 import ContactCard from '@/components/ui/ContactCard';
 import Reveal from '@/components/motion/Reveal';
 import ImageTile from '@/components/ui/ImageTile';
-import EdgeFade from '@/components/ui/EdgeFade';
+import HScroll from '@/components/ui/HScroll';
 import { ABOUT_PAGE, JOURNEY, OFF_DUTY } from '@/content/about';
 import { CONTACT } from '@/content/work';
 
@@ -36,9 +36,9 @@ export default function AboutPage() {
 
           {/* Four columns side by side on desktop; on a phone the same
               four become a swipeable track, which beats 4500px of
-              scrolling down. EdgeFade handles the cue at each end. */}
+              scrolling down. One swipe moves one column. */}
           {/* The four years deal themselves out left to right. The
-              columns belong to EdgeFade's track, not to this element,
+              columns belong to HScroll's track, not to this element,
               so Reveal is pointed at them by selector. */}
           <Reveal
             as="section"
@@ -46,7 +46,7 @@ export default function AboutPage() {
             stagger={0.12}
             select=".journey__col"
           >
-            <EdgeFade trackClassName="journey" label={ABOUT_PAGE.journeyLabel}>
+            <HScroll trackClassName="journey" label={ABOUT_PAGE.journeyLabel}>
               {JOURNEY.map(({ year, body, tile, src, offset }) => (
                 <div
                   key={year}
@@ -57,7 +57,7 @@ export default function AboutPage() {
                   <p className="t-body-default journey__text">{emphasise(body)}</p>
                 </div>
               ))}
-            </EdgeFade>
+            </HScroll>
           </Reveal>
 
           <section className="off-duty" aria-labelledby="off-duty">

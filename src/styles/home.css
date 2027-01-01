@@ -88,18 +88,26 @@
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
   color: var(--text-tertiary);
-  width: 1.571em;               /* 110/70 */
 }
-/* On a phone the chip lands on a line of its own, above "Hi" rather
-   than cutting the greeting in half. */
+.hero__chip--a { width: 1.571em; }  /* 110/70 */
+.hero__chip--b { width: 2.529em; }  /* 177/70 */
+.hero__chip--c { width: 1.857em; }  /* 130/70 */
+
+/* On a phone the sentence wraps to six lines and the chips land on
+   lines of their own. Only the portrait stays, and it moves above
+   "Hi" rather than cutting the greeting in half. */
 @media (max-width: 767px) {
+  .hero__chip--b,
+  .hero__chip--c {
+    display: none;
+  }
   /* Order the chip first, then a zero-height full-basis pseudo after
      it forces the words to wrap onto the next row. Row gap drops to
      6px so the two rows read as one line of the sentence. */
   .hero__line:first-child {
     row-gap: 6px;
   }
-  .hero__line:first-child .hero__chip {
+  .hero__line:first-child .hero__chip--a {
     order: -2;
   }
   .hero__line:first-child::before {
@@ -240,6 +248,16 @@
     margin-top: var(--space-80);
   }
 }
+
+/* Settling the nearest card into the middle of the screen is done in
+   SnapToCards, not here.
+
+   CSS scroll-snap cannot do it. proximity has a reach of its own that
+   cannot be tuned, and the cards are 800px apart: stopping in the
+   middle of a gap left the page 296px from one card and 383px from
+   another with no snap at all. mandatory is worse — it has no range,
+   so it owns the whole document: every scroll came back to card one
+   and the footer could not be reached at all. Measured both. */
 
 /* ── Contact + footer ────────────────────────────────────────────── */
 .home__contact { margin-top: var(--space-80); }

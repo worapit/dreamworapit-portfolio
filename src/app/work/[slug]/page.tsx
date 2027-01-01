@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import WaterBackground from '@/components/identity/WaterBackground';
 import ContactCard from '@/components/ui/ContactCard';
 import Reveal from '@/components/motion/Reveal';
 import MoreProjects from '@/components/showcase/MoreProjects';
 import CaseStudy from '@/components/case/CaseStudy';
+import ProgressIndicator from '@/components/showcase/ProgressIndicator';
 import { CASES, CASE_SLUGS } from '@/content/cases';
+import { sectionsOf } from '@/content/cases/types';
 import { WORK_PROJECTS, CONTACT } from '@/content/work';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -33,9 +34,20 @@ export default async function CasePage({ params }: Params) {
 
   return (
     <>
-      <WaterBackground fixed />
-
+      {/* No water canvas here. A case study is a long scroll past a
+          lot of pictures, and a second animated surface behind them
+          costs frames for nothing — the bands carry the colour. */}
       <div className="page page--case">
+        {/* The index down the right edge, one bar per section. Point
+            at a bar and it names its section. It only tracks the
+            sections, so it fades away over the hero and again over
+            More projects and the contact card. */}
+        <ProgressIndicator
+          sections={sectionsOf(study)}
+          label={`${study.title} sections`}
+          autoHide
+        />
+
         <CaseStudy study={study} />
 
         <div className="wrap case-foot">

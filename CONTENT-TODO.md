@@ -135,3 +135,95 @@ live in `src/content/<project>.ts`.
    `TIMELINE` reads **5 days · 2025**; the work card's badge reads **2026**,
    which is what you asked for. The page shows 2025 because that is what the
    design says. Tell me which is right and I will make both agree.
+11. **GitHub profile URL — inferred, not confirmed.** You asked for a GitHub
+   button and did not give the address, so I took the account from this
+   repo's own git remote (`github.com/worapit/dreamworapit-portfolio`) and
+   linked **https://github.com/worapit**. That is where the code lives, but
+   it is not necessarily the account you want recruiters sent to. Confirm
+   it, or give me the handle you'd rather use — it is one string in
+   `src/components/ui/SocialLinks.tsx`.
+12. **SDQueue+ — every picture is still a slot.** The page is built and the
+   copy is transcribed word for word from the frames you sent, but none of
+   the screens are exported yet, so all ten panels draw as labelled
+   placeholders. They are named after what belongs in each, in
+   `src/content/cases/sdqueue.ts`:
+   - Hero, three phones — "Queue management, staff side", "Sign in to
+     SDQueue", "Ticket queue, student side"
+   - Overview — "The staff console and the student app, side by side"
+   - 01 — "Queue management, counters and service topics"
+   - 02 — "Setting up a reminder notification" and "A queue update on the
+     lock screen"
+   - 03 — "Take a number, watch the queue, rate the service"
+   - 04 — "The feedback dashboard and the rating screen"
+   - "A short video of the final prototype" — this one is a video in the
+     frame, and right now it is a still slot with no play control. Say
+     whether you want a real `<video>` there and I will build it.
+
+   **Before you export these:** several screens show real student IDs
+   (`640610611`, `660617678`, `650612341`, `670612601` and others) next to
+   real names. Blur or replace them before they go on a public site.
+13. **SDQueue+ — two small inconsistencies I did not silently fix.**
+   - `STATUS` reads **In Production** on the SDQueue frame and **In
+     production** on Credit & Package. Both are on the page as written. Say
+     which casing you want and I will make them agree.
+   - The work card's badge says **2024**; the frame's timeline says **Nov
+     2024 – Mar 2025**. The card is probably meant to be the start year, but
+     tell me if it should read 2025.
+14. **SDQueue+ — three blocks borrowed a layout that is close, not exact.**
+   No new components were built for this page, so three rows use the
+   nearest thing the case-study renderer already has:
+   - The four challenge cards are drawn as the numbered "steps" row. The
+     frame gives them a white card, a border and an icon; ours has the
+     number and the text, no box and no icon.
+   - The three user quotes and the three "What I learned" items are drawn as
+     bordered cards. The frame has neither border.
+
+   All the words are right. Say the word and I will add a quote block and a
+   bordered-card variant to match the frames properly.
+15. **SDQueue+ — the pictures are in, and they carry real student IDs.**
+   Twelve files were pulled from the older portfolio
+   (`w0rapit.vercel.app/projects/sdqueue`) into `/public/work/sdqueue`.
+   Ten are wired up; `queue-counter.png`, `notify-tablet.png` and
+   `feedback-form.png` are downloaded but unused, ready if you want a
+   third panel in any row.
+
+   **Student IDs are legible in several of them** — 650610673 in the
+   queue tables, and 640610611 / 660617678 / 650612341 / 670612601 in
+   the hero. They are next to real names. They are already public on
+   the old site, but this site is the one you are sending to
+   recruiters. Blur or replace them.
+
+   Still missing: the video for **See it in motion**. The old site has
+   no video file, so that band is a labelled slot.
+16. **Create/Edit Post — built, and entirely without pictures.** The
+   frames draw their own UI rather than placing exports, and the older
+   portfolio has no Create Post page to pull from, so all eight panels
+   are labelled slots in `src/content/cases/create-edit-post.ts`.
+
+   Three other things the frames say that the page does not:
+   - **A fifth meta column**, `PLATFORM` · "Website and app". Dropped,
+     because you asked every case study to carry the same four facts.
+     Say the word and it comes back on all four pages.
+   - **The three step names** in the 11 → 3 diagram are still
+     `[Step 1 name]`, `[Step 2 name]`, `[Step 3 name]`. The whole
+     diagram is one picture slot until you name them.
+   - **The third result stat** is `[Metric]`, labelled "time to post,
+     before and after". Two stats show meanwhile.
+
+   One thing in the frame looks like a leftover: the big panel under
+   **01 · Create post** is labelled `SCOREOBE+ OVERVIEW`, which is a
+   different project. I named the slot for what belongs there rather
+   than copy it.
+17. **"What I learned" is gone, and one heading was reworded.** You
+   asked for the section to come out: SDQueue+ lost its *What I
+   learned* heading and the three cards under it. Credit & Package's
+   closing heading read *"What we shipped, and what I learned."* and
+   now reads *"What we shipped, and what it changed."* — the body
+   below it is untouched and still opens with "What I learned:", so
+   tell me if you want that sentence reworded too, or the old heading
+   back.
+18. **Hero gradients are now per-project.** Each case study sets its
+   own pair in `heroTint`: SDQueue+ takes indigo and gold, sampled off
+   its hero on the old site; Create/Edit Post and Design System share
+   a blue and a green. Credit & Package keeps the original navy and
+   warm grey. Two hex values per project, at the top of its file.

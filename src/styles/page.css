@@ -206,73 +206,37 @@
 }
 
 
-/* ── EdgeFade ──────────────────────────────────────────────────────
-   A horizontal track whose ends fade out, except at whichever end you
-   have reached. The fade is a mask on the track, not a gradient laid
-   over it: the water sits behind every page, and a solid gradient
-   would read as a grey band in light and a dark one in dark.
-
-   The two stops are registered properties so the mask can transition
-   — a plain custom property would jump. */
-@property --fade-start {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-@property --fade-end {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
+/* ── HScroll ───────────────────────────────────────────────────────
+   A horizontal track that moves one column per swipe. No edge fade:
+   the cue is the next card's edge sitting at the margin, not a soft
+   band, and mandatory snap means you never come to rest between two
+   cards. */
 .hscroll { position: relative; }
 .hscroll__track {
-  --fade-start: 0px;
-  --fade-end: 0px;
   /* Visible by default. overflow-x: auto with a visible y computes
      the y to auto too, which would make this a scroll container on
      desktop and clip the staggered columns. */
   overflow: visible;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 var(--fade-start),
-    #000 calc(100% - var(--fade-end)),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 var(--fade-start),
-    #000 calc(100% - var(--fade-end)),
-    transparent 100%
-  );
-  transition:
-    --fade-start var(--dur-base) var(--ease-std),
-    --fade-end var(--dur-base) var(--ease-std);
 }
 .hscroll__track::-webkit-scrollbar { display: none; }
-.hscroll__track > * { scroll-snap-align: start; }
 
-/* Fade on both sides by default; each one lifts at its own edge. A
-   track that does not scroll reports both edges at once, so desktop
-   never paints either. */
 @media (max-width: 767px) {
   .hscroll__track {
     overflow-x: auto;
-    --fade-start: 40px;
-    --fade-end: 40px;
+    /* mandatory, not proximity: proximity let a short swipe settle
+       halfway between two columns. */
+    scroll-snap-type: x mandatory;
   }
-  .hscroll--at-start .hscroll__track { --fade-start: 0px; }
-  .hscroll--at-end .hscroll__track { --fade-end: 0px; }
+  /* snap-stop: always caps a fling at the very next column, so one
+     swipe is one column rather than a throw out to the fourth. */
+  .hscroll__track > * {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hscroll__track { transition: none; }
-}
 
 /* ═══════════════════════════════════════════════════
    404

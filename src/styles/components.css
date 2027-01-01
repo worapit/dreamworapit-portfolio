@@ -52,8 +52,26 @@
   pointer-events: auto;
   display: block;
   color: var(--text-primary);
-  transition: opacity var(--dur-fast) var(--ease-std);
+  transition:
+    opacity var(--dur-fast) var(--ease-std),
+    color var(--dur-base) var(--ease-std);
 }
+/* Over a case study's navy opening band the mark goes white, or it
+   vanishes into the background. */
+.nav--on-dark .nav__logo { color: var(--on-image-text); }
+
+/* ...and so does everything inside the bare pill. Scoped to --ghost:
+   once the pill takes its glass it is a light surface again, and
+   white labels on it would be the same problem in reverse. */
+.nav--on-dark .nav__pill--ghost .nav__link { color: var(--on-image-text-2); }
+.nav--on-dark .nav__pill--ghost .nav__link:hover,
+.nav--on-dark .nav__pill--ghost .nav__link[aria-current='page'] {
+  color: var(--on-image-text);
+}
+.nav--on-dark .nav__pill--ghost .nav__link::after {
+  background: var(--on-image-text);
+}
+.nav--on-dark .nav__pill--ghost .icon-btn { color: var(--on-image-text); }
 .nav__logo:hover { opacity: 0.7; }
 
 .nav__pill {
@@ -145,7 +163,6 @@
   background: var(--accent-default);
   opacity: 1;
 }
-
 
 /* Menu button — phones only. Scoped to .nav__pill so it outranks the
    plain .icon-btn display rule further down. */
@@ -517,23 +534,11 @@ a.pcard:hover .pcard__arrow,
 
 /* The year, top right. Same pill as the coming-soon badge on the
    other corner, so the two read as one family. */
-.pcard__year {
-  position: absolute;
-  top: var(--space-12);
-  right: var(--space-12);
-  height: 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding-inline: var(--space-12);
-  border-radius: var(--radius-full);
-  background: var(--on-image-badge);
-  color: var(--on-image-text);
-}
-.pcard--featured .pcard__year {
-  top: var(--space-24);
-  right: var(--space-24);
-}
+/* The year, stacked above the title with the rest of the card's
+   details. It used to be a badge in the top-right corner; down here
+   it reads as part of the card rather than a label stuck on the
+   picture. Dimmer than the title, same weight as the client line. */
+.pcard__year { color: var(--on-image-text-2); }
 
 /* ───────────────────────────────────────────────────
    ImageTile — the grey placeholder standing in for a
@@ -562,6 +567,16 @@ a.pcard:hover .pcard__arrow,
   padding: 0;
 }
 .image-tile--photo img { object-fit: cover; }
+
+/* A cut-out, not a photograph: no card under it, no border round it
+   and nothing cropped off. The band it sits on is the background. */
+.image-tile--bare {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.image-tile--bare img { object-fit: contain; }
 
 .image-tile__label { color: var(--text-tertiary); }
 /* Sits right under the label, so the gap reads as one block. */
@@ -669,13 +684,67 @@ a.pcard:hover .pcard__arrow,
   pointer-events: none;
 }
 .progress__btn {
-  display: block;
+  /* How wide this row's bar is. The label is placed off the same
+     number, so the gap between them is the same on every row. */
+  --bar-w: 24px;
+  /* The label sits to the left of the bar, which stays put — so the
+     bars keep their straight right edge however long a title is. */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-12);
   padding-block: 8px; /* a 19px tall hit area around a 3px bar */
   margin-block: -8px;
 }
+.progress__label {
+  /* Laid out but not in the flow: a long section name must not widen
+     the rail and push the bars off the edge of the page. A pill with
+     its own fill, because the rail floats over running body copy and
+     bare text on text is unreadable. */
+  position: absolute;
+  /* 4px clear of the bar on this row — the row's own bar, not the
+     widest one. The current bar is 40px and the rest are 24, so a
+     fixed 40 left every unselected row sitting 20px out. --bar-w is
+     the one number both the bar and this offset read. */
+  right: calc(var(--bar-w) + var(--space-4));
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-std),
+    transform var(--dur-base) var(--ease-out),
+    /* In step with the bar's own width, so a pill held open while
+       the current section changes slides rather than jumps. */
+    right var(--dur-base) var(--ease-std);
+}
+.progress__btn:hover .progress__label,
+.progress__btn:focus-visible .progress__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* Over a navy band the pill inverts rather than punching a light
+   hole in the picture. */
+.progress--on-dark .progress__label {
+  color: var(--on-image-text);
+  background: #ffffff1f;
+  border-color: #ffffff33;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+.progress li {
+  position: relative;
+}
 .progress__bar {
   display: block;
-  width: 24px;
+  flex: none;
+  width: var(--bar-w);
   height: 3px;
   border-radius: 2px;
   background: var(--border-strong);
@@ -684,8 +753,10 @@ a.pcard:hover .pcard__arrow,
     background-color var(--dur-base) var(--ease-std);
 }
 .progress__btn:hover .progress__bar { background: var(--text-tertiary); }
+.progress__btn[aria-current='true'] {
+  --bar-w: 40px;
+}
 .progress__btn[aria-current='true'] .progress__bar {
-  width: 40px;
   background: var(--accent-default);
 }
 /* Over a navy band the faint bars would vanish, so they switch to a
@@ -701,12 +772,23 @@ a.pcard:hover .pcard__arrow,
 .more__head { display: flex; flex-direction: column; gap: 13px; margin-bottom: var(--space-40); }
 .more__eyebrow { color: var(--text-secondary); }
 .more__title { color: var(--text-primary); }
+/* The site's one emphasised word per heading: italic serif in the
+   brand colour, as on /work and /about. */
+.more__title em {
+  font-style: italic;
+  color: var(--accent-default);
+}
 
 .more__track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 352px;
-  gap: var(--space-32);
+  /* Three cards and a 56px sliver of the fourth, whatever the
+     container is. Three 352px cards and a 32px gap came to exactly the
+     1120px wrap, so a fourth card was invisible and the row looked
+     complete. Tightening the gap and taking the peek out of the card
+     width is what replaces the arrow buttons. */
+  grid-auto-columns: calc((100% - 3 * var(--space-24) - 56px) / 3);
+  gap: var(--space-24);
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
@@ -715,6 +797,14 @@ a.pcard:hover .pcard__arrow,
   margin-inline: calc(var(--space-4) * -1);
 }
 .more__track::-webkit-scrollbar { display: none; }
+
+/* Three cards and nothing more: fill the row instead of holding a
+   56px gap open for a card that does not exist. The peek above only
+   earns its space once there is a fourth card to peek at. */
+.more__track:not(:has(> :nth-child(4))) {
+  grid-auto-columns: 1fr;
+}
+
 .more__track > * { scroll-snap-align: start; }
 @media (max-width: 767px) {
   .more__track { grid-auto-columns: 78%; gap: var(--space-16); }
