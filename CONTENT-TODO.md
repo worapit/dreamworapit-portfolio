@@ -227,3 +227,30 @@ live in `src/content/<project>.ts`.
    its hero on the old site; Create/Edit Post and Design System share
    a blue and a green. Credit & Package keeps the original navy and
    warm grey. Two hex values per project, at the top of its file.
+19. **SDQueue+ is rebuilt to the v2 kit, and it drops its hero
+   gradient.** `design/sdqueue-v2/SPEC.md` asks for a plain navy hero
+   with no glow, which is also what your reference picture shows, so
+   the indigo-and-gold wash from item 18 is gone from this one page
+   only. The other three keep theirs. Say the word and it comes back.
+
+   Three other things the reference page has that this one does not:
+   - **"What I learned"** — the reference still carries it, but you
+     asked for it out in item 17, so it stays out. It is three short
+     cards (*Managing my time*, *Using more than design*, *Designing
+     for every screen*) if you want them back.
+   - **Result numbers are 64px, not the spec's 48.** The spec shrinks
+     them because "40 days" was too tight in the card; at 896 it fits
+     on one line, and 64 is what the other three case studies use.
+   - **The screens still show real student names and ID numbers**
+     (650610673, 640610611, 660617678, 650612341, 670612601 among
+     them), legible in the queue and feedback pictures. Item 15 again,
+     and `SPEC.md` repeats the warning: blur them or re-export with
+     sample data before this page is public.
+20. **The "open to new opportunities" green follows your picture
+   now.** Sampled off it: the pill runs #58BA86 to #64C887, and
+   `--green-700` / `--green-300` are its midpoint, #5EC186. The pill's
+   style did not change — still the dot and the words, no fill. The
+   words take `--status-success-text`, now #2F794D: the same hue
+   walked down until it clears AA (4.6:1 at worst). The picture's own
+   green is 2.1:1 on the page background, so it can be the dot but
+   not the text.

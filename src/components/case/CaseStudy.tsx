@@ -1,7 +1,15 @@
 import type { CSSProperties } from 'react';
-import { ArrowRight, CaretDoubleDown } from '@phosphor-icons/react/dist/ssr';
-import GlassSurface from '@/components/ui/GlassSurface';
+import {
+  ArrowRight,
+  CaretDoubleDown,
+  ChatCircleSlash,
+  GraduationCap,
+  HourglassMedium,
+  ListNumbers,
+} from '@phosphor-icons/react/dist/ssr';
 import ImageTile from '@/components/ui/ImageTile';
+import StatChip from '@/components/ui/StatChip';
+import VideoEmbed from '@/components/case/VideoEmbed';
 import Reveal from '@/components/motion/Reveal';
 import {
   isTodo,
@@ -9,6 +17,7 @@ import {
   type Block,
   type Card,
   type CaseStudy as Case,
+  type ProblemIcon,
   type Tile,
   type Tone,
 } from '@/content/cases/types';
@@ -17,8 +26,29 @@ import {
  *  Figma headings mark the emphasised phrase. Sibling of emphasise() in
  *  about/page.tsx, which does **semibold** for body copy instead. */
 function italic(text: string) {
-  return text.split(/\*(.+?)\*/g).map((run, i) => (i % 2 ? <em key={i}>{run}</em> : run));
+  /* [\s\S], not `.`: an emphasised phrase may carry the \n that
+     says where its line breaks, and `.` does not match a newline. */
+  return text.split(/\*([\s\S]+?)\*/g).map((run, i) => {
+    /* A \n in a heading is a line break the frame asks for, which is
+       usually where the italic half starts. */
+    const lines = run.split('\n').map((line, j) => (
+      <span key={j}>
+        {j > 0 && <br />}
+        {line}
+      </span>
+    ));
+    return i % 2 ? <em key={i}>{lines}</em> : <span key={i}>{lines}</span>;
+  });
 }
+
+/** The four `problems` icons. The content file names what a card is
+ *  about; which glyph that is belongs here, with the other markup. */
+const PROBLEM_ICONS: Record<ProblemIcon, typeof ListNumbers> = {
+  queue: ListNumbers,
+  scholarship: GraduationCap,
+  waiting: HourglassMedium,
+  feedback: ChatCircleSlash,
+};
 
 /* A case-study panel is the width of the reading container, so it
    has to say so — the tile's default `sizes` is the About journey's
@@ -58,8 +88,15 @@ function renderBlock(block: Block, key: number) {
       return (
         <header className="case-hero" key={key}>
           <p className="t-body-xl case-hero__eyebrow">{block.eyebrow}</p>
-          <h1 className="t-display-case case-hero__title">{italic(block.heading)}</h1>
-          <div className="case-hero__stage">
+          <h1
+            className="t-display-case case-hero__title"
+            /* A heading that says where it breaks gets the room to
+               break there — see case.css. */
+            data-wrap={block.heading.includes('\n') ? 'manual' : undefined}
+          >
+            {italic(block.heading)}
+          </h1>
+          <div className="case-hero__stage" data-crop={block.crop || undefined}>
             <Reveal
               className="case-hero__mockups"
               data-count={block.mockups.length}
@@ -76,18 +113,19 @@ function renderBlock(block: Block, key: number) {
             {block.chips
               ?.filter((c) => !isTodo(c.value))
               .map((c, i) => (
-                <GlassSurface
-                  variant="card"
+                <StatChip
+                  size="sm"
+                  value={c.value}
+                  label={c.label}
                   className="case-hero__chip"
                   /* Alternating sides, and the drop down the picture
                      the frame gives each one. */
                   data-side={i % 2 ? 'right' : 'left'}
-                  style={{ top: `${25 + i * 32}%` }}
+                  /* A custom property rather than `top`, so a phone
+                     can move it without fighting an inline style. */
+                  style={{ '--chip-top': `${38 + i * 24}%` } as CSSProperties}
                   key={c.label}
-                >
-                  <p className="t-label-value case-hero__chip-value">{c.value}</p>
-                  <p className="t-body-default case-hero__chip-label">{c.label}</p>
-                </GlassSurface>
+                />
               ))}
           </div>
 
@@ -273,6 +311,77 @@ function renderBlock(block: Block, key: number) {
         </Reveal>
       );
     }
+
+    case 'split':
+      return (
+        <Reveal
+          as="section"
+          id={sectionId(block)}
+          className="case-split"
+          data-flip={block.flip || undefined}
+          select=".case-split__text, .case-split__main, .case-split__small"
+          stagger={0.08}
+          key={key}
+        >
+          <div className="case-split__text">
+            <p className="t-label-eyebrow case-split__eyebrow">{block.eyebrow}</p>
+            <h2 className="t-title-project case-split__title">{italic(block.heading)}</h2>
+            {block.body && <p className="t-body-lg case-split__body">{block.body}</p>}
+          </div>
+          <div className="case-split__main">{tile(block.main)}</div>
+          <div className="case-split__small">{tile(block.small)}</div>
+        </Reveal>
+      );
+
+    case 'problems':
+      return (
+        <Reveal className="case-problems" stagger={0.08} select=".case-problem" key={key}>
+          {block.items.map((item, i) => {
+            const Icon = PROBLEM_ICONS[item.icon];
+            return (
+              <article className="case-problem" key={i}>
+                <div className="case-problem__top">
+                  <Icon size={40} className="case-problem__icon" aria-hidden />
+                  <span className="t-label-overline case-problem__num">{ordinal(i)}</span>
+                </div>
+                <h3 className="t-heading-section case-problem__title">{item.title}</h3>
+                <p className="t-body-lg case-problem__body">{item.body}</p>
+              </article>
+            );
+          })}
+        </Reveal>
+      );
+
+    case 'tracker':
+      /* Full page width, not the reading container: the picture's own
+         blue runs edge to edge and the heading sits in the same blue
+         above it, so there is no line between the two. */
+      return (
+        <Reveal as="section" id={sectionId(block)} className="case-tracker" key={key}>
+          <div className="case-tracker__head">
+            <p className="t-label-eyebrow case-tracker__eyebrow">{block.eyebrow}</p>
+            <h2 className="t-display-subsection case-tracker__title">
+              {italic(block.heading)}
+            </h2>
+            {block.body && <p className="t-body-lg case-tracker__body">{block.body}</p>}
+          </div>
+          <div className="case-tracker__media">
+            <ImageTile
+              label={block.tile.label}
+              ratio={block.tile.ratio}
+              src={block.tile.src}
+              sizes="100vw"
+            />
+          </div>
+        </Reveal>
+      );
+
+    case 'video':
+      return (
+        <Reveal key={key}>
+          <VideoEmbed youtubeId={block.youtubeId} label={block.label} cover={block.cover} />
+        </Reveal>
+      );
 
     case 'stats': {
       const items = block.items.filter((s) => !isTodo(s.value));

@@ -143,6 +143,7 @@ export default function HomePage() {
             looking at. Only on screen while the projects are. */}
         <ProgressIndicator
           autoHide
+          hoverLabel={false}
           label="Featured projects progress"
           sections={FEATURED.map(({ href, meta }) => ({
             id: sectionId(href),

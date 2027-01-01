@@ -140,6 +140,36 @@
   max-width: 34ch;
   color: var(--on-image-text);
 }
+/* A title that carries its own line break gets its own measure,
+   wider than the 896 reading container. The band is full width and
+   the title is centred in it, and the frame gives the title 900 of
+   its 1120 for the same reason: at 896 and 56px, SDQueue's title
+   has no two-line break to find — either half runs past 34
+   characters. Centred on the parent's centre, which is the
+   viewport's, so it stays centred at any width and never reaches
+   past the page padding. */
+.case-hero__title[data-wrap='manual'] {
+  /* Never narrower than the container it sits in, never wider than
+     the 1000 the frame gives it, and never closer than 32 to the
+     edge of the window.
+
+     Symmetrical negative margins rather than a width and a
+     translate: a margin's percentage is the parent's own width, so
+     the box always grows evenly about the parent's centre. The
+     translate version read 50% off a containing block that is not
+     the one it looked like, and at 1024 it hung 16px off the left
+     of the window. And not --page-pad: that is a flat 80 at the
+     root and only narrows inside .wrap. */
+  margin-inline: calc((100% - max(100%, min(1000px, 100vw - 64px))) / 2);
+  max-width: none;
+}
+/* On a phone the line is a third of the width and the frame's break
+   only adds a fourth line. The words wrap where they fall. */
+@media (max-width: 767px) {
+  .case-hero__title br {
+    display: none;
+  }
+}
 /* Italic in the same white, not the accent — the hero already carries
    all the contrast it needs against the navy. */
 .case-hero__title em {
@@ -202,6 +232,10 @@
   right: 0;
   margin: 0 auto;
   width: min(var(--w-reading), 100% - var(--page-pad) * 2);
+  /* The band centres its text, and that centred the cue with it.
+     The cue belongs at the left edge of the reading container,
+     under the first word of the title. */
+  text-align: left;
 }
 .case-hero__cue-inner {
   display: inline-flex;
@@ -234,38 +268,79 @@
 .case-hero__stage .case-hero__mockups {
   margin-top: 0;
 }
-/* Glass, not a white card: they float on the picture the way the
-   frosted tiles do on the old site's hero. The fill, blur and edge
-   light all come from .glass--card — only the shape and the text
-   colour are set here. */
+/* White cards, as the frame draws them — .stat-chip--sm already is
+   one, so only the placing is here. They sit at the two edges of
+   the reading container, not against the picture: the picture is a
+   cut-out with its own margins and nothing to measure from. */
 .case-hero__chip {
   display: none;
   position: absolute;
   z-index: 1;
-  padding: var(--space-12) var(--space-16);
+  /* Set per chip by the renderer: the drop down the picture the
+     frame gives each one. */
+  top: var(--chip-top, 38%);
   text-align: left;
   white-space: nowrap;
 }
-.case-hero__chip-value {
-  margin: 0;
-  color: var(--on-image-text);
-}
-.case-hero__chip-label {
-  margin: var(--space-4) 0 0;
-  color: var(--on-image-text-2);
+/* On a phone they sit in the two corners the frame gives them —
+   above the phones and below them, rather than beside. */
+@media (max-width: 599px) {
+  .case-hero__chip {
+    display: flex;
+    padding: var(--space-8) var(--space-12);
+  }
+  .case-hero__chip[data-side='left'] {
+    left: 0;
+    --chip-top: 2%;
+  }
+  .case-hero__chip[data-side='right'] {
+    right: 0;
+    --chip-top: 70%;
+  }
 }
 @media (min-width: 900px) {
   .case-hero__chip {
-    display: block;
+    display: flex;
   }
   /* The side is set on the element, not counted in CSS: the chips
      share the stage with the picture's own wrapper, so nth-of-type
      counts that too and put the first chip on the wrong side. */
   .case-hero__chip[data-side='left'] {
-    right: calc(50% + 250px);
+    left: 0;
   }
   .case-hero__chip[data-side='right'] {
-    left: calc(50% + 250px);
+    right: 0;
+  }
+}
+
+/* ── The cropped hero ─────────────────────────────────────────────
+   SDQueue's opening: the phones are cut off by the bottom of the
+   band rather than fitted above it, which is the frame's way of
+   saying there is more below. A fixed-height window with the
+   picture anchored to its top, so what falls out of the bottom is
+   the bottom of the phones. */
+.case-hero__stage[data-crop] {
+  height: min(112vw, 460px);
+  overflow: hidden;
+}
+.case-hero__stage[data-crop] .image-tile,
+.case-hero__stage[data-crop] .case-hero__mockups[data-count='1'] .image-tile {
+  max-width: min(540px, 92%);
+}
+@media (min-width: 768px) {
+  /* The band is still a full screen, but its content sits at the
+     bottom of it, so the crop happens exactly at the fold. No
+     bottom padding: a gap there would show navy under the cut. */
+  .case-band--dark:first-child:has(.case-hero__stage[data-crop]) {
+    align-content: end;
+    padding-bottom: 0;
+  }
+  /* And the cue moves with it — off the fold, onto the band's own
+     bottom edge, clear of the centred phones. */
+  .case-band--dark:first-child:has(.case-hero__stage[data-crop]) .case-hero__cue {
+    top: auto;
+    bottom: var(--space-24);
+    z-index: 2;
   }
 }
 
@@ -549,6 +624,25 @@
   gap: var(--space-12);
 }
 
+/* Quotes — what someone said, and who said it. No card and no
+   border: three boxed quotes read as a comparison table, and what
+   the frame draws is three voices. Wider gaps do the separating. */
+.case-cards--quotes {
+  gap: var(--space-32);
+}
+@media (min-width: 768px) {
+  .case-cards--quotes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.case-cards--quotes .case-card__title {
+  font-weight: 500;
+}
+.case-cards--quotes .case-card__body {
+  margin-top: var(--space-12);
+  color: var(--text-tertiary);
+}
+
 /* Callouts — two screens in the middle, their notes on the outside.
    The cards are display: contents so their halves can be placed on the
    parent's grid: note, screen, screen, note. */
@@ -794,6 +888,181 @@
 }
 .case-band--dark .case-figure__caption {
   color: var(--on-image-text);
+}
+
+/* ── Split ───────────────────────────────────────────────────────
+   Text and a small picture down one side, one tall picture down the
+   other. The two pictures share a bottom edge: the small one is in
+   the second row of a two-row grid and pushed to the foot of it,
+   while the big one spans both rows. Widths are the frame's own,
+   280 and 592 with 24 between, which is exactly 896.
+
+   Stacked on a phone in reading order — words, the picture they are
+   about, then the detail. */
+.case-split {
+  display: grid;
+  gap: var(--space-20);
+  /* 72 between one numbered solution and the next: the band's own
+     40 plus 16 from each side. At 40 alone, 01 ran into 02 and both
+     ran into the tracker — four numbered sections reading as one
+     long block. The tracker carries the same 16 for the same
+     reason. */
+  margin-block: var(--space-16);
+}
+.case-split__text {
+  display: grid;
+  gap: var(--space-12);
+  align-content: start;
+}
+.case-split__eyebrow {
+  color: var(--accent-default);
+}
+.case-split__body {
+  color: var(--text-secondary);
+}
+@media (min-width: 768px) {
+  .case-split {
+    grid-template-columns: 280fr 592fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-24);
+    row-gap: 0;
+  }
+  .case-split__text { grid-area: 1 / 1; }
+  /* Pinned to the foot of its row, which is where it lines up with
+     the bottom of the tall picture beside it. */
+  .case-split__small { grid-area: 2 / 1; align-self: end; }
+  .case-split__main { grid-area: 1 / 2 / 3 / 3; }
+
+  /* Mirrored: the tall picture takes the left. */
+  .case-split[data-flip] { grid-template-columns: 592fr 280fr; }
+  .case-split[data-flip] .case-split__text { grid-area: 1 / 2; }
+  .case-split[data-flip] .case-split__small { grid-area: 2 / 2; }
+  .case-split[data-flip] .case-split__main { grid-area: 1 / 1 / 3 / 2; }
+}
+
+/* ── Problems ────────────────────────────────────────────────────
+   Four cards, each an icon on the left and its number on the right,
+   then a gap, then the words. */
+.case-problems {
+  display: grid;
+  gap: var(--space-16);
+}
+.case-problem {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+}
+.case-problem__top {
+  display: flex;
+  justify-content: space-between;
+  /* 28: the frame's own gap, between the 24 and 32 steps. */
+  margin-bottom: 28px;
+}
+.case-problem__icon { color: var(--accent-default); }
+.case-problem__num { color: var(--text-tertiary); }
+.case-problem__title { margin: 0; }
+.case-problem__body {
+  margin: var(--space-8) 0 0;
+  color: var(--text-secondary);
+}
+@media (min-width: 600px) {
+  .case-problems { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .case-problems { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Tracker ─────────────────────────────────────────────────────
+   The one band that is wider than the reading container: the
+   picture's own blue runs to both edges of the page and the heading
+   sits in the same blue above it, so the two read as one field of
+   colour with no seam across it.
+
+   The blue is fixed, in both themes. It is the picture's background,
+   and a dark-theme version of the band with the same picture on it
+   would show a line where one stopped and the other started. The
+   words go navy on it for the same reason. */
+.case-tracker {
+  --tracker-blue: #b9d0f0;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  background: var(--tracker-blue);
+  /* 72 clear of the pictures above and below — see the note on
+     .case-split. This used to pull the band's gap back to zero, and
+     the blue ran straight into the picture on either side of it. */
+  margin-block: var(--space-16);
+  /* 72: the frame's own space above the heading. */
+  padding-top: 72px;
+  text-align: center;
+  color: var(--text-primary);
+}
+.case-tracker__head {
+  display: grid;
+  gap: var(--space-8);
+  width: min(var(--w-reading), 100% - var(--page-pad) * 2);
+  margin-inline: auto;
+  padding-bottom: var(--space-32);
+}
+.case-tracker__eyebrow,
+.case-tracker__title,
+.case-tracker__body {
+  margin: 0;
+  /* Navy on the blue in both themes — see above. */
+  color: #0d1a33;
+}
+.case-tracker__media .image-tile {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+/* At 390 the full 1440 x 582 picture is 158px tall and the three
+   phones in it are thumbnails. Cropped to a square instead, which
+   keeps the middle phone at a size you can read. The tile carries
+   its ratio as an inline style — the file's own, so the picture is
+   never squashed — and only !important outranks that. */
+@media (max-width: 767px) {
+  .case-tracker__media .image-tile {
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
+/* ── Video ───────────────────────────────────────────────────────
+   A cover and a play button. The YouTube player is only fetched on
+   the click (see VideoEmbed.tsx), so the page costs nothing until
+   someone wants it. */
+.case-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-3xl);
+  background: #22365c;
+}
+.case-video--cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+.case-video__play {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  background: var(--accent-default);
+  color: var(--white);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.case-video--cover:hover .case-video__play { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .case-video__play { transition: none; }
 }
 
 /* ── Foot of the page ────────────────────────────────────────────── */

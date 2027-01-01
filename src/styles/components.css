@@ -729,6 +729,17 @@ a.pcard:hover .pcard__arrow,
   opacity: 1;
   transform: translateX(0);
 }
+/* Home: bars only. The pill would float over the hero, so pointing
+   at a bar does nothing visible — but tabbing to it still opens the
+   pill, which is the only way a keyboard reader gets the name. */
+.progress--no-hover-label .progress__btn:hover .progress__label {
+  opacity: 0;
+  transform: translateX(6px);
+}
+.progress--no-hover-label .progress__btn:focus-visible .progress__label {
+  opacity: 1;
+  transform: translateX(0);
+}
 /* Over a navy band the pill inverts rather than punching a light
    hole in the picture. */
 .progress--on-dark .progress__label {
@@ -800,9 +811,16 @@ a.pcard:hover .pcard__arrow,
 
 /* Three cards and nothing more: fill the row instead of holding a
    56px gap open for a card that does not exist. The peek above only
-   earns its space once there is a fourth card to peek at. */
-.more__track:not(:has(> :nth-child(4))) {
-  grid-auto-columns: 1fr;
+   earns its space once there is a fourth card to peek at.
+
+   Desktop only. Unscoped it also beat the phone rule below — the
+   :has() carries the specificity of its argument, so (0,2,0) against
+   (0,1,0) — and three cards shared 390px between them, which cut
+   every title in half. */
+@media (min-width: 768px) {
+  .more__track:not(:has(> :nth-child(4))) {
+    grid-auto-columns: 1fr;
+  }
 }
 
 .more__track > * { scroll-snap-align: start; }

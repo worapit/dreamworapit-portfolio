@@ -14,6 +14,10 @@
 
 export type Tone = 'plain' | 'tint' | 'dark';
 
+/** The four `problems` icons, by what they stand for rather than by
+ *  the Phosphor name — the renderer owns that mapping. */
+export type ProblemIcon = 'queue' | 'scholarship' | 'waiting' | 'feedback';
+
 export type Tile = {
   /** Alt text once there is a picture; the slot name until then. */
   label: string;
@@ -52,6 +56,10 @@ export type Block =
        *  on the left and even on the right, top to bottom. A bracketed
        *  value drops the whole chip. */
       chips?: { value: string; label: string }[];
+      /** true runs the picture off the bottom of the band instead of
+       *  fitting it above the fold — the phones are cut by the edge
+       *  of the screen, which is what makes you scroll. */
+      crop?: boolean;
     }
   /** The one-sentence summary under the hero. */
   | { kind: 'lede'; text: string }
@@ -82,7 +90,9 @@ export type Block =
   /** `callouts` flanks two screenshots with numbered notes, `groups` is
       the bordered two-up on the dark band, `steps` numbers them 01–04
       under a picture each. */
-  | { kind: 'cards'; layout: 'callouts' | 'groups' | 'steps'; items: Card[] }
+  /** `quotes` drops the card entirely: the words in the serif, the
+      name under them, nothing drawn round either. */
+  | { kind: 'cards'; layout: 'callouts' | 'groups' | 'steps' | 'quotes'; items: Card[] }
   /**
    * A screen held in a panel with its points called out around it.
    * `before` puts the old screen beside it with an arrow between.
@@ -90,6 +100,40 @@ export type Block =
    * the right.
    */
   | { kind: 'showcase'; tile: Tile; before?: Tile; points: Card[]; side?: 'flank' | 'right' }
+  /**
+   * Text and a small picture on one side, one big picture on the
+   * other, the two pictures sharing a bottom edge. The numbered
+   * solutions run on this. `flip` puts the big picture on the left.
+   */
+  | {
+      kind: 'split';
+      eyebrow: string;
+      heading: string;
+      body?: string;
+      main: Tile;
+      small: Tile;
+      flip?: boolean;
+      rail?: string | false;
+    }
+  /** Four cards, each an icon over a number, a title and a line. */
+  | { kind: 'problems'; items: { icon: ProblemIcon; title: string; body: string }[] }
+  /**
+   * A band of its own in the picture's own blue, the full width of
+   * the page rather than the reading container. The heading sits
+   * centred in the blue and the picture carries the same blue at its
+   * top edge, so the two meet with no seam.
+   */
+  | {
+      kind: 'tracker';
+      eyebrow: string;
+      heading: string;
+      body?: string;
+      tile: Tile;
+      rail?: string | false;
+    }
+  /** A cover with a play button. The YouTube player is only fetched
+   *  once you press it, and from the no-cookie domain. */
+  | { kind: 'video'; youtubeId: string; label: string; cover?: string }
   /** Big number cards. */
   | { kind: 'stats'; items: { value: string; label: string; highlight?: boolean }[] }
   /** A large serif statement, centred. */
@@ -123,9 +167,17 @@ export const isTodo = (value: string) => value.trim().startsWith('[');
 /** Strips the *emphasis* marks, leaving the words. */
 export const plain = (text: string) => text.replace(/\*/g, '');
 
+/** Every block that opens a section of the page: one that carries its
+ *  own heading, and so its own anchor and its own bar on the rail. */
+export type HeadedBlock = Extract<Block, { kind: 'section' | 'split' | 'tracker' }>;
+
+const HEADED = ['section', 'split', 'tracker'];
+
+const isHeaded = (b: Block): b is HeadedBlock => HEADED.includes(b.kind);
+
 /** The anchor a section block is given, derived from its own words so
  *  it stays stable as long as the heading does. */
-export const sectionId = (block: Extract<Block, { kind: 'section' }>) =>
+export const sectionId = (block: HeadedBlock) =>
   'sec-' +
   plain(block.eyebrow ?? block.heading)
     .toLowerCase()
@@ -136,6 +188,6 @@ export const sectionId = (block: Extract<Block, { kind: 'section' }>) =>
  *  minus the ones that opted out with `rail: false`. */
 export const sectionsOf = (study: CaseStudy) =>
   study.blocks
-    .filter((b): b is Extract<Block, { kind: 'section' }> => b.kind === 'section')
+    .filter(isHeaded)
     .filter((b) => b.rail !== false)
     .map((b) => ({ id: sectionId(b), label: plain(b.rail || b.eyebrow || b.heading) }));

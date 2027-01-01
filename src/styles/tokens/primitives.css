@@ -53,15 +53,17 @@
   --white: #FFFFFF;
 
   /* green — success messages, and the "open to new opportunities"
-     status dot. Light mode sits at hue 154, ~69% saturation: the
-     softer emerald sampled from the reference pill, not the old neon
-     hue 151. Mirror them in Figma. */
-  --green-300: #4AFFA8;   /* 13.3:1 on navy-950 — dark dot AND label */
-  /* The reference pill's own fill, sampled at its midpoint (it runs
-     #2DCB81 to #1DC181 top to bottom). 2.2:1 on white — a dot and
-     fill colour, never text. Light-mode text uses
-     --status-success-text, which walks the same hue down to AA. */
-  --green-700: #25C681;
+     status dot. Hue 144 at 44% saturation, sampled off the pill
+     picture you sent: it runs #58BA86 in its bottom-left corner to
+     #64C887 in its top right, and this is the midpoint. Softer and
+     yellower than the hue-154 emerald that was here before.
+     Mirror them in Figma. */
+  /* 7.8:1 on navy-950 — dark-mode dot AND label. */
+  --green-300: #5EC186;
+  /* The picture's own green. 2.2:1 on white — a dot and fill
+     colour, never text. Light-mode text uses --status-success-text,
+     which walks the same hue down to AA. */
+  --green-700: #5EC186;
 
   /* amber — warning messages only */
   --amber-300: #FFD966;

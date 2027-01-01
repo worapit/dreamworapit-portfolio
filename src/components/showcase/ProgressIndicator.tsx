@@ -20,6 +20,12 @@ export type ProgressIndicatorProps = {
    * always up; on Home it only appears while you are in the projects.
    */
   autoHide?: boolean;
+  /**
+   * false keeps the name pill down on hover — Home wants bare bars
+   * over the hero. Keyboard focus still opens it, so tabbing the
+   * rail still tells you where each bar goes.
+   */
+  hoverLabel?: boolean;
 };
 
 /**
@@ -32,6 +38,7 @@ export default function ProgressIndicator({
   onDark = false,
   label = 'Sections',
   autoHide = false,
+  hoverLabel = true,
 }: ProgressIndicatorProps) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? '');
   const [shown, setShown] = useState(!autoHide);
@@ -102,6 +109,7 @@ export default function ProgressIndicator({
         className={[
           'progress',
           onDark && 'progress--on-dark',
+          !hoverLabel && 'progress--no-hover-label',
           !shown && 'progress--hidden',
         ]
           .filter(Boolean)
