@@ -287,6 +287,19 @@
   }
 }
 
+/* "Explore my work" should land on the first card, not 88px above it.
+
+   The root sets scroll-padding-top so an anchored heading is not left
+   under the fixed navbar. The deck needs none of that: each card gets
+   a whole screen with the card centred in it, so nothing can hide
+   behind the navbar, and the 88px offset only puts the first card a
+   tenth of the way into its arc out. Cancelling it lands the jump on
+   the card's resting position, which is also where the snap would
+   have put you. */
+.home__featured {
+  scroll-margin-top: calc(-1 * (var(--navbar-h) + var(--space-24)));
+}
+
 /* Landing on a card rather than in the space beside one is done in
    HeroCinema, not here. CSS scroll snap reads a sticky element's snap
    area at its stuck position, so with every card pinned to the top

@@ -79,7 +79,7 @@ export default function HomePage() {
 
       {/* The hero tips away and the first project stands up, both tied
           to the scrollbar. Renders nothing. */}
-      <HeroCinema hero=".hero" card={`#${sectionId(FEATURED[0].href)}`} deck=".home__featured" />
+      <HeroCinema hero=".hero" deck=".home__featured" />
 
       <div className="home">
         <section className="hero" aria-labelledby="hero-heading">
@@ -119,21 +119,13 @@ export default function HomePage() {
 
         </section>
 
-        {/* 0.14s apart: enough that they read as a sequence rather
-            than one block, short enough that the last card is not
-            still waiting when you reach it.
-
-            From the second card on. The first one is the other half
-            of the hero's exit and belongs to HeroCinema; both writing
-            transforms to it would be a tug of war. */}
-        <Reveal
-          as="section"
-          id="work"
-          className="home__featured"
-          aria-label="Featured work"
-          stagger={0.14}
-          select=":scope > *:nth-child(n+2)"
-        >
+        {/* No Reveal here. Every card's entrance is the arc in
+            HeroCinema, tied to the scrollbar rather than fired once
+            on arrival — two of them writing transform and opacity to
+            the same card is a tug of war, and the fade-up was what
+            made the deck read as cards appearing rather than cards
+            turning. */}
+        <section id="work" className="home__featured" aria-label="Featured work">
           {FEATURED.map(({ meta, title, href, cover }) => (
             <div key={href} id={sectionId(href)}>
               <FeaturedProjectCard
@@ -144,7 +136,7 @@ export default function HomePage() {
               />
             </div>
           ))}
-        </Reveal>
+        </section>
 
         {/* Floats bottom-right from the first project until the
             contact card comes into view. */}

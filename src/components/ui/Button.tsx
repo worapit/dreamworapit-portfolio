@@ -46,6 +46,20 @@ export default function Button(props: ButtonProps) {
         </a>
       );
     }
+    /* A link to a place on this page is not a navigation, and routing
+       it as one breaks it: the App Router compares the URL it is
+       asked for with the one it is on, finds them equal the second
+       time you press "Explore my work", and does nothing. A plain
+       anchor re-runs the browser's own scroll-to-fragment every
+       time, which is the behaviour being asked for. */
+    if (props.href.startsWith('#')) {
+      return (
+        <a className={cls} href={props.href}>
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link className={cls} href={props.href}>
         {children}
