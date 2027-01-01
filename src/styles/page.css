@@ -86,6 +86,17 @@
   .work__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
 }
 
+/* On a phone the grid is one card per screen, so the two coming-soon
+   cards are two full screens of scrolling that say nothing yet. They
+   are worth the space in a three-across grid, where they read as the
+   shape of what is next; on their own they are just a wait. Desktop
+   keeps them. */
+@media (max-width: 767px) {
+  .work__grid .pcard--soon {
+    display: none;
+  }
+}
+
 /* ── About: the journey timeline ─────────────────────────────────── */
 /* Figma draws these at 204, which was sized for the old one-line
    entries. The copy you sent runs 25+ words, and 204 gives it about

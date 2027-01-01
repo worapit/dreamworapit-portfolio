@@ -242,8 +242,45 @@
 }
 @media (min-width: 1024px) {
   .home__featured {
-    gap: 180px;
     margin-top: 345px;
+  }
+}
+
+/* ── The deck ───────────────────────────────────────────────────
+   Each project holds the middle of the screen while the next one
+   climbs up over it, instead of the four of them filing past.
+
+   It is plain sticky, which is how the reference does it too: give
+   every card a full screen of its own and pin it at the top of that
+   screen. Card one reaches the top and stays; card two's screen
+   scrolls up and covers it; and so on, until the last one releases
+   as the section ends. No scroll listener, no pinning library, no
+   spacer element injected into the layout — the browser does it on
+   the compositor.
+
+   The gap goes to zero here. With every card pinned, a gap is not
+   space between two cards, it is a stretch of scrolling where one
+   card sits alone doing nothing.
+
+   Desktop only. A phone has one card per screen already, and
+   stacking them there just hides three of the four behind the
+   first. */
+@media (min-width: 768px) {
+  .home__featured {
+    gap: 0;
+  }
+  .home__featured > * {
+    position: sticky;
+    top: 0;
+    /* svh, so an address bar appearing does not retune the deck. */
+    min-height: 100svh;
+    /* grid, not flex. A flex item with align-items: center is sized
+       to its content, and a card whose children are all absolutely
+       positioned has no content to be sized by — every card
+       collapsed to nothing. Grid stretches the column by default and
+       align-content centres the row. */
+    display: grid;
+    align-content: center;
   }
 }
 

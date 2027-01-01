@@ -22,10 +22,28 @@ export const WORK_PAGE = {
  * have a URL and it becomes a normal card — nothing else to change.
  */
 export const WORK_PROJECTS: ProjectCardProps[] = [
-  { title: 'Create/Edit Post', client: 'Livinginsider', href: '/work/create-edit-post' },
-  { title: 'Design System', client: 'Livinginsider', href: '/work/design-system' },
-  { title: 'Credit & Package', client: 'Livinginsider', href: '/work/credit-package' },
-  { title: 'SDQueue', client: 'Student Development Unit, CMU', showArrow: true },
+  /* `year` draws the calendar badge top-right. The two coming-soon
+     cards have none on purpose — a date on something unreleased is a
+     promise. Add one here and the badge appears. */
+  {
+    title: 'Create/Edit Post',
+    client: 'Livinginsider',
+    href: '/work/create-edit-post',
+    year: '2025–2026',
+  },
+  {
+    title: 'Design System',
+    client: 'Livinginsider',
+    href: '/work/design-system',
+    year: '2025–2026',
+  },
+  {
+    title: 'Credit & Package',
+    client: 'Livinginsider',
+    href: '/work/credit-package',
+    year: '2026',
+  },
+  { title: 'SDQueue', client: 'Student Development Unit, CMU', showArrow: true, year: '2024' },
   { title: 'AI Search', client: 'Livinginsider', comingSoon: true },
   { title: 'Property Detail', client: 'Livinginsider', comingSoon: true },
 ];
