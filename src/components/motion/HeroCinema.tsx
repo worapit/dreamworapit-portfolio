@@ -14,7 +14,14 @@ const PERSPECTIVE = 1500;
 /* The transform trails the scrollbar by this much and catches up.
    It is what turns a wheel's notches into a glide; at 0 the hero
    steps down the page in the same jerks the wheel arrives in. */
-const SCRUB = 0.6;
+const SCRUB = 0.7;
+
+/* How far the hero is pushed back down by the end of its range, in
+   pixels. It is what the scroll has to overcome, so the hero drifts
+   up at roughly half the page's speed instead of matching it. Near a
+   screen's worth: much less and the recede is over before you have
+   seen it, much more and the hero refuses to leave. */
+const HOLD_BACK = 420;
 
 type Props = {
   /** The hero that tips away. */
@@ -50,18 +57,37 @@ export default function HeroCinema({ hero, card }: Props) {
         const heroEl = document.querySelector<HTMLElement>(hero);
         const cardEl = document.querySelector<HTMLElement>(card);
 
-        /* The hero tips back around its own top edge as it leaves, and
-           shrinks away from the page edges — which is what makes the
-           page background appear around it and turns it into a card
-           rather than a screen. Only on a wide screen: a phone has no
-           room either side for the reveal to be visible, and the tilt
-           at that width is mostly distortion. */
+        /* The hero tips back around its own top edge, shrinks away
+           from the page edges, and fades — but the part that makes it
+           read as receding rather than merely leaving is HOLD_BACK.
+
+           Scrolling moves the hero up at exactly the speed of the
+           page, so on its own the whole move was over in the eight
+           hundred pixels it took to clear the screen, and there was
+           nothing to watch. A positive y fights that: by the end of
+           the range the hero has been pushed back down by most of a
+           screen, so it has travelled half as far as the page has.
+           It hangs there, getting smaller and further away, while the
+           work slides up over it — which is the shot.
+
+           It still leaves. The tween stops once the hero's layout box
+           clears the top, and from there the frozen end state carries
+           on up with the document.
+
+           Only on a wide screen: a phone has no room either side for
+           the reveal to be visible, and the tilt at that width is
+           mostly distortion. */
         if (wide && heroEl) {
           gsap.to(heroEl, {
-            scale: 0.91,
-            rotateX: 8,
-            y: -40,
-            opacity: 0.55,
+            scale: 0.86,
+            rotateX: 10,
+            y: HOLD_BACK,
+            /* Far enough down that what is left reads as haze at
+               depth rather than as UI. At 0.3 the hero's own buttons
+               were still legible beside the navbar while the first
+               project was already full height in front of them, and
+               two sets of controls on screen at once is a muddle. */
+            opacity: 0.12,
             transformPerspective: PERSPECTIVE,
             transformOrigin: '50% 0%',
             ease: 'none',
@@ -74,22 +100,32 @@ export default function HeroCinema({ hero, card }: Props) {
           });
         }
 
-        /* And the card comes up to meet you: lying back, a little
-           small, a little low, arriving flat and full size by the time
-           it is comfortably on screen. On a phone it keeps the rise
-           and the scale and drops the rotation. */
+        /* And the card comes up to meet you: lying back, low, a
+           little small, arriving flat and full size by the time it is
+           comfortably on screen.
+
+           A long way down and a long range to climb it — the rise
+           starts the moment the card's top crosses the bottom edge
+           and is still going a third of the way up the screen, so it
+           is a slow arrival rather than a pop. It passes in front of
+           the hero on the way, which is what joins the two halves
+           into one move: later in the document, same paint level, so
+           it is simply on top.
+
+           On a phone it keeps the rise and the scale and drops the
+           rotation. */
         if (cardEl) {
           gsap.from(cardEl, {
-            y: wide ? 90 : 48,
-            scale: wide ? 0.94 : 0.97,
-            rotateX: wide ? -8 : 0,
+            y: wide ? 150 : 56,
+            scale: wide ? 0.92 : 0.97,
+            rotateX: wide ? -9 : 0,
             transformPerspective: PERSPECTIVE,
             transformOrigin: '50% 100%',
             ease: 'none',
             scrollTrigger: {
               trigger: cardEl,
               start: 'top bottom',
-              end: 'top 55%',
+              end: 'top 35%',
               scrub: SCRUB,
             },
           });
