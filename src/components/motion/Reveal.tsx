@@ -21,6 +21,11 @@ gsap.registerPlugin(ScrollTrigger);
    so the hook order is stable. */
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
+/* Starts while the piece is still arriving, so by the time it is
+   comfortably on screen the motion is over and reading is not
+   interrupted. */
+const START = 'top 88%';
+
 type Props = HTMLAttributes<HTMLElement> & {
   as?: 'div' | 'section' | 'ul';
   /** Seconds between children. 0 reveals the whole block as one piece. */
@@ -52,21 +57,51 @@ export default function Reveal({
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      const pieces = select ? el.querySelectorAll(select) : el.children;
-      gsap.from(stagger ? Array.from(pieces) : el, {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power2.out',
-        stagger,
-        /* 88% rather than the viewport edge: it starts while the card
-           is still arriving, so by the time it is comfortably on screen
-           the motion is over and reading is not interrupted. */
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        /* Leave nothing behind. A lingering transform, even an identity
-           one, makes the element a containing block, which silently
-           breaks any position: fixed inside it. */
-        clearProps: 'transform,opacity',
+      /* No stagger: the block is one piece, on one trigger. */
+      if (!stagger) {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: START, once: true },
+          clearProps: 'transform,opacity',
+        });
+        return;
+      }
+
+      const pieces = Array.from(select ? el.querySelectorAll(select) : el.children);
+      if (!pieces.length) return;
+
+      /* batch, not one staggered tween on a single trigger.
+
+         A single trigger watches THIS element, and this element is the
+         whole section. Its top crosses the line once, near the top of
+         the first card, and the stagger then ran for every card at
+         once — including the ones two and three thousand pixels below
+         the fold, which finished long before anyone scrolled to them.
+         Only the first card ever looked animated.
+
+         batch gives each piece its own trigger and groups the ones
+         that arrive together. So four columns side by side still deal
+         themselves out as one run, and four cards stacked down a page
+         each wait their turn. Same call site, both behaviours. */
+      gsap.set(pieces, { y: 24, opacity: 0 });
+      ScrollTrigger.batch(pieces, {
+        start: START,
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+            stagger,
+            /* Leave nothing behind. A lingering transform, even an
+               identity one, makes the element a containing block,
+               which silently breaks any position: fixed inside it. */
+            clearProps: 'transform,opacity',
+          }),
       });
     }, el);
 
