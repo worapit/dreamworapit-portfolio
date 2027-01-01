@@ -88,26 +88,18 @@
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
   color: var(--text-tertiary);
+  width: 1.571em;               /* 110/70 */
 }
-.hero__chip--a { width: 1.571em; }  /* 110/70 */
-.hero__chip--b { width: 2.529em; }  /* 177/70 */
-.hero__chip--c { width: 1.857em; }  /* 130/70 */
-
-/* On a phone the sentence wraps to six lines and the chips land on
-   lines of their own. Only the portrait stays, and it moves above
-   "Hi" rather than cutting the greeting in half. */
+/* On a phone the chip lands on a line of its own, above "Hi" rather
+   than cutting the greeting in half. */
 @media (max-width: 767px) {
-  .hero__chip--b,
-  .hero__chip--c {
-    display: none;
-  }
   /* Order the chip first, then a zero-height full-basis pseudo after
      it forces the words to wrap onto the next row. Row gap drops to
      6px so the two rows read as one line of the sentence. */
   .hero__line:first-child {
     row-gap: 6px;
   }
-  .hero__line:first-child .hero__chip--a {
+  .hero__line:first-child .hero__chip {
     order: -2;
   }
   .hero__line:first-child::before {
@@ -245,68 +237,9 @@
 }
 @media (min-width: 1024px) {
   .home__featured {
-    margin-top: 345px;
+    margin-top: var(--space-80);
   }
 }
-
-/* ── The deck ───────────────────────────────────────────────────
-   Each project holds the middle of the screen while the next one
-   climbs up over it, instead of the four of them filing past.
-
-   It is plain sticky, which is how the reference does it too: give
-   every card a full screen of its own and pin it at the top of that
-   screen. Card one reaches the top and stays; card two's screen
-   scrolls up and covers it; and so on, until the last one releases
-   as the section ends. No scroll listener, no pinning library, no
-   spacer element injected into the layout — the browser does it on
-   the compositor.
-
-   The gap goes to zero here. With every card pinned, a gap is not
-   space between two cards, it is a stretch of scrolling where one
-   card sits alone doing nothing.
-
-   Desktop only. A phone has one card per screen already, and
-   stacking them there just hides three of the four behind the
-   first. */
-@media (min-width: 768px) {
-  .home__featured {
-    gap: 0;
-  }
-  .home__featured > * {
-    position: sticky;
-    top: 0;
-    /* svh, so an address bar appearing does not retune the deck. */
-    min-height: 100svh;
-    /* grid, not flex. A flex item with align-items: center is sized
-       to its content, and a card whose children are all absolutely
-       positioned has no content to be sized by — every card
-       collapsed to nothing. Grid stretches the column by default and
-       align-content centres the row. */
-    display: grid;
-    align-content: center;
-  }
-}
-
-/* "Explore my work" should land on the first card, not 88px above it.
-
-   The root sets scroll-padding-top so an anchored heading is not left
-   under the fixed navbar. The deck needs none of that: each card gets
-   a whole screen with the card centred in it, so nothing can hide
-   behind the navbar, and the 88px offset only puts the first card a
-   tenth of the way into its arc out. Cancelling it lands the jump on
-   the card's resting position, which is also where the snap would
-   have put you. */
-.home__featured {
-  scroll-margin-top: calc(-1 * (var(--navbar-h) + var(--space-24)));
-}
-
-/* Landing on a card rather than in the space beside one is done in
-   HeroCinema, not here. CSS scroll snap reads a sticky element's snap
-   area at its stuck position, so with every card pinned to the top
-   the four snap points collapse onto whichever card is showing and a
-   scroll two screens down gets dragged back to the first. GSAP snaps
-   on the deck's progress instead, which is where the cards actually
-   are in the document. */
 
 /* ── Contact + footer ────────────────────────────────────────────── */
 .home__contact { margin-top: var(--space-80); }

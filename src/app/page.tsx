@@ -10,7 +10,6 @@ import StatusPill from '@/components/ui/StatusPill';
 import ImageTile from '@/components/ui/ImageTile';
 import ContactCard from '@/components/ui/ContactCard';
 import Reveal from '@/components/motion/Reveal';
-import HeroCinema from '@/components/motion/HeroCinema';
 import FeaturedProjectCard from '@/components/showcase/FeaturedProjectCard';
 import ProgressIndicator from '@/components/showcase/ProgressIndicator';
 import AllProjectsButton from '@/components/showcase/AllProjectsButton';
@@ -58,14 +57,11 @@ const FEATURED = [
   },
 ];
 
-/** The inline picture chips inside the headline. */
-function Chip({ size, label }: { size: 'a' | 'b' | 'c'; label: string }) {
+/** The inline picture chip inside the headline. One, beside the name —
+ *  the two further down the sentence are gone. */
+function Chip({ label }: { label: string }) {
   return (
-    <span
-      className={`hero__chip hero__chip--${size}`}
-      role="img"
-      aria-label={`Placeholder: ${label}`}
-    >
+    <span className="hero__chip" role="img" aria-label={`Placeholder: ${label}`}>
       <ImageIcon size={20} aria-hidden />
     </span>
   );
@@ -79,22 +75,19 @@ export default function HomePage() {
 
       {/* The hero tips away and the first project stands up, both tied
           to the scrollbar. Renders nothing. */}
-      <HeroCinema hero=".hero" deck=".home__featured" />
 
       <div className="home">
         <section className="hero" aria-labelledby="hero-heading">
           <h1 id="hero-heading" className="hero__sentence t-display-home">
             <span className="hero__line">
               <span>Hi, I&rsquo;m</span>
-              <Chip size="a" label="photo of you" />
+              <Chip label="photo of you" />
               <em>Worapit M.</em>
             </span>
             <span className="hero__line">
               <span>I turn complex workflows</span>
-              <Chip size="b" label="a film you love" />
             </span>
             <span className="hero__line">
-              <Chip size="c" label="a film you love" />
               <span>into products that feel natural,</span>
             </span>
           </h1>
@@ -119,13 +112,17 @@ export default function HomePage() {
 
         </section>
 
-        {/* No Reveal here. Every card's entrance is the arc in
-            HeroCinema, tied to the scrollbar rather than fired once
-            on arrival — two of them writing transform and opacity to
-            the same card is a tug of war, and the fade-up was what
-            made the deck read as cards appearing rather than cards
-            turning. */}
-        <section id="work" className="home__featured" aria-label="Featured work">
+        {/* 0.14s apart: enough that they read as a sequence rather
+            than one block, short enough that the last card is not
+            still waiting when you reach it. batch, so each card
+            waits its own turn down the page. */}
+        <Reveal
+          as="section"
+          id="work"
+          className="home__featured"
+          aria-label="Featured work"
+          stagger={0.14}
+        >
           {FEATURED.map(({ meta, title, href, cover }) => (
             <div key={href} id={sectionId(href)}>
               <FeaturedProjectCard
@@ -136,7 +133,7 @@ export default function HomePage() {
               />
             </div>
           ))}
-        </section>
+        </Reveal>
 
         {/* Floats bottom-right from the first project until the
             contact card comes into view. */}
