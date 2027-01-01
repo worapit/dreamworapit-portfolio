@@ -1,0 +1,583 @@
+/* ═══════════════════════════════════════════════════
+   Case study — /work/[slug]
+
+   One stylesheet for every case study, because every case study is
+   the same handful of blocks in a different order. The block names
+   here match the `Block` union in src/content/cases/types.ts.
+═══════════════════════════════════════════════════ */
+
+/* ── Bands ───────────────────────────────────────────────────────── */
+
+/* Full bleed. The page's own padding lives on .case-band__inner, which
+   is a .wrap, so a band's background reaches both edges while its
+   content still lines up with every other page on the site. */
+.case-band {
+  padding-block: var(--space-80);
+}
+.case-band--plain {
+  background: var(--bg-default);
+}
+.case-band--tint {
+  background: var(--surface-2);
+}
+.case-band--dark {
+  background: var(--band-dark);
+  color: var(--on-image-text);
+}
+
+.case-band__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+/* The dark band's own text colours. Set once here rather than on every
+   piece, since the same blocks appear on light bands too. */
+.case-band--dark .case-section__eyebrow,
+.case-band--dark .case-card__tag,
+.case-band--dark .case-figure__caption {
+  color: var(--on-image-text-2);
+}
+.case-band--dark .case-section__title,
+.case-band--dark .case-card__title,
+.case-band--dark .case-statement {
+  color: var(--on-image-text);
+}
+.case-band--dark .case-section__body p,
+.case-band--dark .case-card__body {
+  color: var(--on-image-text-2);
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+
+/* Its own dark band, starting at the navbar's bottom edge rather than
+   behind it — margin, not padding, so the strip the navbar sits on
+   keeps the page background and the navbar's own dark text stays
+   legible on first paint. */
+.case-band--dark:first-child {
+  margin-top: var(--navbar-h);
+}
+
+.case-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+.case-hero__eyebrow {
+  color: var(--on-image-text-2);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.case-hero__title {
+  max-width: 20ch;
+  color: var(--on-image-text);
+}
+/* Italic in the same white, not the accent — the hero already carries
+   all the contrast it needs against the navy. */
+.case-hero__title em {
+  font-style: italic;
+}
+
+/* Three screens, the recommended one wider and so taller, all sitting
+   on the same baseline. */
+.case-hero__mockups {
+  display: grid;
+  /* A row even on a phone. Stacked, three portrait screens are 2,000px
+     of empty placeholder before the first sentence of the case study —
+     side by side they are the one picture the hero is making. */
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: var(--space-8);
+  width: 100%;
+  margin-top: var(--space-48);
+}
+.case-hero__mockups[data-count='5'] {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* At a third of a phone's width there is no room for the slot name
+   under the icon. The tile keeps it as its aria-label. */
+@media (max-width: 767px) {
+  .case-hero__mockups .image-tile {
+    padding: var(--space-8);
+  }
+  .case-hero__mockups .image-tile__label,
+  .case-hero__mockups .image-tile__ratio {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .case-hero__mockups[data-count='3'] {
+    grid-template-columns: 1fr 1.28fr 1fr;
+    gap: var(--space-12);
+  }
+  .case-hero__mockups[data-count='5'] {
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+/* ── Lede ────────────────────────────────────────────────────────── */
+
+.case-lede {
+  max-width: 34ch;
+  color: var(--text-primary);
+}
+/* Italic in the body colour, not the accent — the same choice the
+   contact card's second line makes. The lede is one sentence; a
+   coloured phrase in the middle of it would read as a link. */
+.case-lede em {
+  font-style: italic;
+}
+@media (min-width: 768px) {
+  .case-lede {
+    max-width: 46ch;
+  }
+}
+
+/* ── Meta row ────────────────────────────────────────────────────── */
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-32) var(--space-24);
+  margin: 0;
+  padding-block: var(--space-32);
+  border-block: 1px solid var(--border-subtle);
+}
+@media (min-width: 768px) {
+  .case-meta {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+.case-meta__label {
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-8);
+}
+.case-meta__value {
+  margin: 0;
+  color: var(--text-primary);
+  /* TEAM runs to two lines in the design — the value carries its own
+     break rather than the content file carrying markup. */
+  white-space: pre-line;
+}
+
+/* ── Section head ────────────────────────────────────────────────── */
+
+/* Eyebrow and heading left, the paragraphs in a column to their right.
+   One column on a phone, heading first. */
+.case-section {
+  display: grid;
+  gap: var(--space-24);
+}
+@media (min-width: 1024px) {
+  .case-section {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-64);
+    align-items: start;
+  }
+}
+.case-section__eyebrow {
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-16);
+}
+.case-section__title {
+  margin: 0;
+  color: var(--text-primary);
+}
+.case-section__title em {
+  font-style: italic;
+}
+.case-section__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+.case-section__body p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* A section that is only a heading — the dark "From tokens to
+   components" band — centres instead of splitting. */
+.case-section:not(:has(.case-section__body)) {
+  justify-items: center;
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .case-section:not(:has(.case-section__body)) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tiles panel ─────────────────────────────────────────────────── */
+
+/* One rounded panel divided by hairlines, not a row of separate cards.
+   The 1px grid gap showing the panel's background is the divider. */
+.case-tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .case-tiles[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .case-tiles[data-count='2'] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.case-tiles__item {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  background: var(--surface-2);
+}
+/* The cell is the tile. The placeholder inside it keeps its icon and
+   its label but drops its own box, so the panel does not read as a
+   card inside a card. */
+.case-tiles .image-tile {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.case-tiles__note-label {
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-8);
+}
+.case-tiles__note-text {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+
+.case-cards {
+  display: grid;
+  gap: var(--space-32);
+}
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.case-card__title {
+  margin: 0;
+  color: var(--text-primary);
+}
+.case-card__title em {
+  font-style: italic;
+}
+.case-card__body {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.case-card__tag {
+  color: var(--text-tertiary);
+}
+
+/* Steps — picture on top, then 01, then the title. */
+@media (min-width: 768px) {
+  .case-cards--steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .case-cards--steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-24);
+  }
+}
+.case-cards--steps .case-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.case-cards--steps .case-card__num {
+  color: var(--text-tertiary);
+}
+
+/* Groups — a bordered card with the picture inset at the top. On the
+   dark band it is a pane of lifted navy rather than a light card. */
+@media (min-width: 768px) {
+  .case-cards--groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .case-cards--groups[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.case-cards--groups .case-card {
+  gap: var(--space-24);
+  padding: var(--space-24);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-2);
+}
+.case-band--dark .case-cards--groups .case-card {
+  border-color: #ffffff1f;
+  background: #ffffff0a;
+}
+.case-cards--groups .case-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Callouts — two screens in the middle, their notes on the outside.
+   The cards are display: contents so their halves can be placed on the
+   parent's grid: note, screen, screen, note. */
+@media (min-width: 1024px) {
+  .case-cards--callouts {
+    grid-template-columns: 1fr minmax(0, 260px) minmax(0, 260px) 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: var(--space-32);
+    justify-content: center;
+  }
+  .case-cards--callouts .case-card {
+    display: contents;
+  }
+  /* First card: note left of the screens, at the top. */
+  .case-cards--callouts .case-card:nth-child(1) .case-card__text {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    align-items: flex-end;
+  }
+  .case-cards--callouts .case-card:nth-child(1) .case-card__media {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  /* Second card: screen beside the first, note out to the right and a
+     row down, so the two notes do not sit level with each other. */
+  .case-cards--callouts .case-card:nth-child(2) .case-card__media {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+  .case-cards--callouts .case-card:nth-child(2) .case-card__text {
+    grid-column: 4;
+    grid-row: 2;
+  }
+}
+.case-cards--callouts .case-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  /* The dashed leader and its numbered dot are drawn on the side of
+     the note that faces the screen. */
+  position: relative;
+}
+.case-cards--callouts .case-card__tag {
+  color: var(--status-error);
+}
+
+/* ── Showcase ────────────────────────────────────────────────────── */
+
+/* A screen held in a panel, its points called out around it. The dots
+   sit at the panel-facing edge of each point rather than pinned to a
+   coordinate inside the picture — the real screenshots are not in yet,
+   and a leader line to a guessed pixel would be wrong the day they
+   land. */
+.case-showcase {
+  display: grid;
+  gap: var(--space-40);
+  padding: var(--space-32);
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(180deg, var(--surface-2), var(--bg-default));
+  border: 1px solid var(--border-subtle);
+}
+@media (min-width: 1024px) {
+  .case-showcase {
+    grid-template-columns: 1fr minmax(0, 320px) 1fr;
+    align-items: center;
+    gap: var(--space-48);
+    padding: var(--space-64);
+  }
+  /* No flank: the screen sits left of centre and every point stacks
+     down the right. */
+  .case-showcase:not([data-flank]) {
+    grid-template-columns: minmax(0, 2fr) 1fr;
+  }
+  .case-showcase:not([data-flank]) .case-showcase__stage {
+    grid-column: 1;
+  }
+}
+
+.case-showcase__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+}
+.case-showcase__screen {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 320px;
+}
+.case-showcase__before {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 320px;
+  margin: 0;
+  /* The old screen is the one being left behind. */
+  opacity: 0.6;
+}
+.case-showcase__caption {
+  margin-top: var(--space-12);
+  text-align: center;
+  color: var(--text-secondary);
+}
+.case-showcase__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--strong-default);
+  color: var(--on-strong);
+}
+
+.case-showcase__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-40);
+}
+/* One column below the flank breakpoint: the screen first, then every
+   point in its own order. The sides stop being boxes so their points
+   can interleave. */
+@media (max-width: 1023px) {
+  .case-showcase {
+    display: flex;
+    flex-direction: column;
+  }
+  .case-showcase__side {
+    display: contents;
+  }
+  .case-showcase__stage {
+    order: -1;
+  }
+}
+@media (min-width: 1024px) {
+  .case-showcase__side--left {
+    text-align: right;
+  }
+}
+.case-point__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-8);
+  color: var(--text-primary);
+}
+@media (min-width: 1024px) {
+  .case-showcase__side--left .case-point__title {
+    flex-direction: row-reverse;
+  }
+}
+/* The dot, and the dash running from it toward the screen. */
+.case-point__num {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--strong-default);
+  box-shadow: 0 0 0 4px var(--bg-default);
+}
+.case-point__body {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* ── Statement ───────────────────────────────────────────────────── */
+
+.case-statement {
+  max-width: 28ch;
+  margin-inline: auto;
+  text-align: center;
+  color: var(--text-primary);
+}
+@media (min-width: 768px) {
+  .case-statement {
+    max-width: 44ch;
+  }
+}
+.case-statement em {
+  font-style: italic;
+}
+
+/* ── Stats ───────────────────────────────────────────────────────── */
+
+.case-stats {
+  display: grid;
+  gap: var(--space-24);
+}
+@media (min-width: 768px) {
+  .case-stats[data-count='2'] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .case-stats[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.case-stat {
+  padding: var(--space-32);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-2);
+}
+.case-stat--highlight {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+.case-stat__value {
+  margin: 0 0 var(--space-8);
+  color: var(--text-primary);
+}
+.case-stat__label {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* ── Figures ─────────────────────────────────────────────────────── */
+
+.case-figure {
+  display: grid;
+  gap: var(--space-24);
+}
+@media (min-width: 768px) {
+  .case-figure[data-count='2'] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .case-figure[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.case-figure__item {
+  margin: 0;
+}
+.case-figure__caption {
+  margin-top: var(--space-16);
+  text-align: center;
+  color: var(--text-secondary);
+}
+.case-band--dark .case-figure__caption {
+  color: var(--on-image-text);
+}
+
+/* ── Foot of the page ────────────────────────────────────────────── */
+
+/* More projects and the contact card keep the site's own background,
+   so the last band does not run into them. */
+.case-foot {
+  padding-bottom: var(--space-40);
+}

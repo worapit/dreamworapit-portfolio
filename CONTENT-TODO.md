@@ -111,3 +111,27 @@ live in `src/content/<project>.ts`.
    other three cards each carry one, so this card shows a bracketed slot until
    you send yours. The anchor id and the progress indicator follow the href,
    so nothing else needs touching.
+8. **Design System case study — three meta values and a stat.** The Figma
+   frame ships these as placeholders, so the renderer drops each one rather
+   than print the brackets. Fill them in `src/content/cases/design-system.ts`
+   and they appear:
+   - `TEAM` — `[Who you worked with]`
+   - `PLATFORM` — `[Web / Mobile]`. Credit & Package says "Web and mobile";
+     say the word and I will match it rather than leave the row out.
+   - The third result stat — `[Metric]`, labelled "Handoff time, before and
+     after". Two stats show in the meantime and the row still balances.
+
+   `TIMELINE` is already filled: the frame said `[Year]`, you said 2025 to
+   2026, so it reads **2025–2026**.
+9. **Credit & Package — two labels cut off in the export.** The Solution 01
+   frame has a side note and a flow caption that run past the right edge of
+   the image you sent, so I have only their beginnings and have left both
+   out rather than invent the endings:
+   - `SHOW THE BENEFITS OF CREDITS BEFORE…`
+   - `Not enough credits → tap Publish → see what cr…`
+
+   Send the full two lines, or a re-export with the right edge included.
+10. **Credit & Package — the year does not match the card.** The frame's
+   `TIMELINE` reads **5 days · 2025**; the work card's badge reads **2026**,
+   which is what you asked for. The page shows 2025 because that is what the
+   design says. Tell me which is right and I will make both agree.
